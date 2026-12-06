@@ -1015,3 +1015,148 @@ fieldset.field[data-invalid="true"] .option {
   background: var(--white);
   border: 1.5px solid var(--line);
 }
+
+/* ── Fila virtual ────────────────────────────────────── */
+.row-gap {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.code-inline {
+  font-family: var(--font-display);
+}
+
+.status-page {
+  display: grid;
+  gap: 20px;
+  padding-top: 24px;
+}
+
+.ticket {
+  display: grid;
+  justify-items: center;
+  text-align: center;
+  gap: 6px;
+  padding: 24px 20px 20px;
+  background: var(--white);
+  border-radius: var(--radius-l);
+  border: 2px solid var(--cocoa);
+}
+
+.ticket-label {
+  font-size: var(--step--1);
+  color: var(--cocoa-soft);
+  font-weight: 600;
+}
+
+.ticket-code {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(3rem, 16vw, 4.5rem);
+  line-height: 1;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+}
+
+.ticket.is-called {
+  border-color: var(--magenta);
+  box-shadow: 0 0 0 4px rgba(179, 43, 89, 0.15);
+}
+
+.ticket.is-called .ticket-status {
+  color: var(--magenta);
+}
+
+.ticket-status {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: var(--step-1);
+  max-width: 26ch;
+}
+
+.ticket-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  width: 100%;
+  margin: 10px 0 4px;
+  border-top: 1px dashed var(--line);
+  padding-top: 14px;
+}
+
+.ticket-stats div + div {
+  border-left: 1px dashed var(--line);
+}
+
+.ticket-stats dt {
+  font-size: 0.8125rem;
+  color: var(--cocoa-soft);
+}
+
+.ticket-stats dd {
+  margin: 2px 0 0;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: var(--step-2);
+  font-variant-numeric: tabular-nums;
+}
+
+.ticket-stats small {
+  font-size: var(--step--1);
+  font-weight: 600;
+}
+
+.cake {
+  width: min(220px, 62vw);
+  height: auto;
+  margin: 10px 0 4px;
+}
+
+.cake-layer {
+  stroke: var(--cocoa);
+  stroke-width: 2;
+  stroke-dasharray: 6 6;
+  transition: fill 420ms var(--ease-out), stroke-dasharray 420ms;
+}
+
+.cake-layer.is-filled {
+  stroke: transparent;
+}
+
+.cake-heart {
+  fill: transparent;
+  stroke: var(--magenta);
+  stroke-width: 2.5;
+  transform-origin: 110px 60px;
+  transition: fill 300ms var(--ease-out);
+}
+
+.cake.is-ready .cake-heart {
+  fill: var(--magenta);
+  animation: heart-beat 400ms cubic-bezier(0.22, 1, 0.36, 1) 300ms 1;
+}
+
+@keyframes heart-beat {
+  50% {
+    transform: scale(1.18);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cake.is-ready .cake-heart {
+    animation: none;
+  }
+}
+
+.status-actions {
+  display: grid;
+  gap: 10px;
+}
+
+.confirm {
+  display: grid;
+  gap: 10px;
+  padding: 14px 16px;
+  border-radius: var(--radius-m);
+  background: var(--cream-2);
+}
