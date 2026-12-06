@@ -1,6 +1,7 @@
 import { Hono } from "hono";
 import type { Env } from "./env";
 import { publicRoutes } from "./routes/public";
+import { adminRoutes } from "./routes/admin";
 
 const app = new Hono<{ Bindings: Env }>();
 
@@ -12,6 +13,7 @@ app.use("*", async (c, next) => {
 });
 
 app.route("/api", publicRoutes);
+app.route("/api/admin", adminRoutes);
 
 app.notFound((c) =>
   c.req.path.startsWith("/api/") ? c.json({ error: "not_found" }, 404) : c.env.ASSETS.fetch(c.req.raw),
