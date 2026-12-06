@@ -10,23 +10,9 @@ import { buildOrderMessage, waLink } from "@/lib/whatsapp";
 import { localNow } from "@shared/time";
 import { useLang } from "../LangProvider";
 import { Sheet, Stepper } from "../Sheet";
+import { Field } from "../Field";
 
 const CUSTOMER_KEY = "cc_customer";
-
-function Field({ id, label, error, hint, children }: { id: string; label: string; error?: string; hint?: string; children: React.ReactNode }) {
-  return (
-    <div className="field" data-invalid={!!error}>
-      <label htmlFor={id}>{label}</label>
-      {children}
-      {hint && !error && <p className="hint" id={`${id}-hint`}>{hint}</p>}
-      {error && (
-        <p className="field-error" id={`${id}-err`}>
-          {error}
-        </p>
-      )}
-    </div>
-  );
-}
 
 export function BagSheet({
   open,
