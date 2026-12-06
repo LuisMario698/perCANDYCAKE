@@ -57,7 +57,7 @@ El usuario eligió **A**.
 ### 7.1 Arquitectura
 
 - Un Worker en TypeScript (`candycake-demo`) con:
-  - **Archivos estáticos** (`public/`) servidos por el binding de assets: HTML, CSS y JavaScript sin framework ni paso de compilación en el frontend, para que se parezca al sitio actual y sea fácil de integrar después.
+  - **Archivos estáticos** servidos por el binding de assets: las páginas se hacen con **Next.js 16** (App Router, React) exportado como sitio estático (`output: "export"`) y el Worker sirve esa carpeta. *(Cambio pedido por el usuario el 2026-12-06, opción A: Next solo para las páginas; la API, D1 y la publicación no cambian. Sustituye a "HTML y JavaScript sin framework".)*
   - **API JSON** bajo `/api/*` con el enrutador Hono.
   - **D1** (`candycake-demo-db`) con migraciones SQL versionadas.
 - URL inicial: `candycake-demo.<subdominio>.workers.dev`.
@@ -136,13 +136,28 @@ Panel (cookie de sesión):
 
 - Unitarias (Vitest) para funciones puras: espera estimada, posición, armado de mensajes de WhatsApp, validación de entradas, hash de contraseña.
 - Integración con `@cloudflare/vitest-pool-workers` contra D1 local: unirse a la fila, posición tras llamar y sentar, cancelar, sesión del panel, CRUD de platillos, bloqueo por intentos.
-- Revisión en navegador con `wrangler dev`: flujo del cliente en ancho de teléfono y del panel en ancho de tablet.
+- Unitarias (Vitest) también para la lógica del cliente en `web/lib` (bolsa, horarios, mensajes, estrategia del service worker).
+- Revisión en navegador con `wrangler dev` sirviendo el build de Next: flujo del cliente en ancho de teléfono, panel en ancho de tablet, e instalabilidad de las dos PWA.
 
 ### 7.7 Publicación
 
 1. El usuario corre `npx wrangler login` (inicio de sesión que solo él puede aprobar).
 2. Se crea la base D1, se aplican migraciones remotas, se despliega el Worker.
 3. Se entrega la URL y se recomienda cambiar la contraseña de prueba antes de compartirla.
+
+### 7.8 PWA (agregado 2026-12-06)
+
+Todas las páginas son instalables como app:
+
+- **Candy Cake** (clientes): manifiesto `/manifest.webmanifest`, `start_url` y `scope` `/`. Cubre menú, reservar y fila.
+- **Candy Cake Staff** (personal): manifiesto `/admin.webmanifest`, `start_url` y `scope` `/admin`. Se instala aparte en la tablet o el celular del personal.
+- Un solo service worker en `/` para las dos:
+  - Páginas: red primero, copia guardada si no hay señal; sin copia, página "Sin conexión".
+  - Archivos de `/_next/static/` e imágenes: caché primero.
+  - `/api/menu` y `/api/config`: copia guardada al instante y se actualiza por detrás (el menú abre sin señal).
+  - Todo lo demás de `/api/*` (fila, panel, sesión): siempre red, nunca caché.
+- Íconos 192 y 512 px (también "maskable") y `apple-touch-icon`, con color de tema café `#4E2C20` y fondo crema `#FFF9F0`.
+- La fila y el panel muestran un aviso claro cuando no hay conexión en lugar de datos viejos.
 
 ## 8. Lo que queda al constructor
 
