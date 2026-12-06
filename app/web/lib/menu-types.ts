@@ -32,3 +32,7 @@ export function matches(i: MenuItem, q: string): boolean {
     .filter(Boolean)
     .every((w) => hay.includes(w));
 }
+
+/** Lo que devuelve /api/admin/menu: incluye ocultos y el orden. */
+export type AdminItem = MenuItem & { visible: boolean; sort: number; updated_at: string };
+export type AdminCategory = Omit<MenuCategory, "items"> & { visible: boolean; sort: number; items: AdminItem[] };
