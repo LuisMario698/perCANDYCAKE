@@ -1,0 +1,660 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pasteles Artesanales · 11 sabores · Candy Cake Puerto Peñasco</title>
+<meta name="description" content="Pasteles artesanales por encargo en Puerto Peñasco. 11 sabores: tres leches, red velvet, zanahoria, chocolate alemán, snicker, piña colada, oreo y más. Tamaños MED $500 y GDE $700.">
+<meta name="theme-color" content="#B32B59">
+<link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32.png">
+<link rel="icon" type="image/png" sizes="256x256" href="img/favicon-256.png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800&family=Inter:wght@400;500;600;700&family=Allura&family=Cormorant+Garamond:ital,wght@1,500;1,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+
+<!-- ====================================================== -->
+<!-- Google Analytics 4 (GA4) - Candy Cake                  -->
+<!-- ====================================================== -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-4HM913T149"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-4HM913T149', {
+    'page_title': document.title,
+    'page_location': window.location.href
+  });
+
+  // ====== EVENTOS PERSONALIZADOS CANDY CAKE ======
+  
+  document.addEventListener('DOMContentLoaded', function() {
+    
+    // 1. Click en cualquier link de WhatsApp
+    document.querySelectorAll('a[href*="wa.me"], a[href*="whatsapp"]').forEach(function(link) {
+      link.addEventListener('click', function() {
+        gtag('event', 'click_whatsapp', {
+          'event_category': 'conversion',
+          'event_label': link.href,
+          'page_location': window.location.pathname
+        });
+      });
+    });
+    
+    // 2. Click en botón "Reservar" (cualquier link a reservaciones)
+    document.querySelectorAll('a[href*="reservaciones"], a.btn-reservar, a[href*="reservation"]').forEach(function(link) {
+      link.addEventListener('click', function() {
+        gtag('event', 'click_reservar', {
+          'event_category': 'engagement',
+          'event_label': 'boton_reservacion'
+        });
+      });
+    });
+    
+    // 3. Click en links del menú/navegación
+    document.querySelectorAll('nav a, .nav-link, header a').forEach(function(link) {
+      link.addEventListener('click', function() {
+        gtag('event', 'click_nav', {
+          'event_category': 'navigation',
+          'event_label': link.textContent.trim() || link.href
+        });
+      });
+    });
+    
+    // 4. Click en cualquier botón importante (CTA)
+    document.querySelectorAll('button, .btn, .cta-btn').forEach(function(btn) {
+      btn.addEventListener('click', function() {
+        gtag('event', 'click_cta', {
+          'event_category': 'engagement',
+          'event_label': btn.textContent.trim().substring(0, 50)
+        });
+      });
+    });
+    
+    // 5. Tracking del chat de Tidio (cuando abren el chat)
+    window.tidioChatApi = window.tidioChatApi || {};
+    var checkTidio = setInterval(function() {
+      if (window.tidioChatApi && window.tidioChatApi.on) {
+        clearInterval(checkTidio);
+        window.tidioChatApi.on('open', function() {
+          gtag('event', 'chat_open', {
+            'event_category': 'engagement',
+            'event_label': 'tidio_chat'
+          });
+        });
+        window.tidioChatApi.on('messageFromVisitor', function() {
+          gtag('event', 'chat_message_sent', {
+            'event_category': 'conversion',
+            'event_label': 'tidio_user_message'
+          });
+        });
+      }
+    }, 1000);
+    
+    // 6. Scroll profundo (más del 75% de la página)
+    var maxScroll = 0;
+    var scrollMilestonesSent = {};
+    window.addEventListener('scroll', function() {
+      var scrollPercent = Math.round((window.scrollY + window.innerHeight) / document.body.scrollHeight * 100);
+      if (scrollPercent > maxScroll) maxScroll = scrollPercent;
+      
+      [25, 50, 75, 90].forEach(function(milestone) {
+        if (scrollPercent >= milestone && !scrollMilestonesSent[milestone]) {
+          scrollMilestonesSent[milestone] = true;
+          gtag('event', 'scroll_depth', {
+            'event_category': 'engagement',
+            'event_label': milestone + '%',
+            'value': milestone
+          });
+        }
+      });
+    });
+    
+    // 7. Click en teléfono (tel:)
+    document.querySelectorAll('a[href^="tel:"]').forEach(function(link) {
+      link.addEventListener('click', function() {
+        gtag('event', 'click_phone', {
+          'event_category': 'conversion',
+          'event_label': link.href.replace('tel:', '')
+        });
+      });
+    });
+    
+    // 8. Click en email (mailto:)
+    document.querySelectorAll('a[href^="mailto:"]').forEach(function(link) {
+      link.addEventListener('click', function() {
+        gtag('event', 'click_email', {
+          'event_category': 'conversion',
+          'event_label': link.href.replace('mailto:', '')
+        });
+      });
+    });
+    
+  });
+</script>
+<!-- Fin Google Analytics 4 -->
+
+
+<!-- Schema.org Structured Data -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Menu",
+  "@id": "https://candycakepco.com/pasteles.html#menu",
+  "name": "Pasteles Artesanales Candy Cake",
+  "description": "11 sabores de pasteles artesanales hechos en casa. Pedidos con 2 días de anticipación. Tamaño Mediano ($500) y Grande ($700).",
+  "url": "https://candycakepco.com/pasteles.html",
+  "inLanguage": "es-MX",
+  "provider": {
+    "@type": "Restaurant",
+    "@id": "https://candycakepco.com/#restaurant",
+    "name": "Candy Cake"
+  },
+  "hasMenuSection": [
+    {
+      "@type": "MenuSection",
+      "name": "Pasteles Artesanales",
+      "description": "11 sabores diferentes, todos hechos en casa con ingredientes premium",
+      "hasMenuItem": [
+        {
+          "@type": "MenuItem",
+          "name": "Tres Leches",
+          "description": "El clásico favorito, esponjoso y empapado en tres leches",
+          "offers": {
+            "@type": "Offer",
+            "price": "500",
+            "priceCurrency": "MXN"
+          }
+        },
+        {
+          "@type": "MenuItem",
+          "name": "Red Velvet",
+          "description": "Pastel rojo con cobertura blanca, impacto visual elegante",
+          "offers": {
+            "@type": "Offer",
+            "price": "500",
+            "priceCurrency": "MXN"
+          }
+        },
+        {
+          "@type": "MenuItem",
+          "name": "Zanahoria",
+          "description": "Pastel artesanal con zanahoria fresca, especiado y cremoso",
+          "offers": {
+            "@type": "Offer",
+            "price": "550",
+            "priceCurrency": "MXN"
+          }
+        },
+        {
+          "@type": "MenuItem",
+          "name": "Chocolate Alemán",
+          "description": "Rico chocolate con cobertura de coco y caramelo",
+          "offers": {
+            "@type": "Offer",
+            "price": "550",
+            "priceCurrency": "MXN"
+          }
+        },
+        {
+          "@type": "MenuItem",
+          "name": "Snicker",
+          "description": "Chocolate con cacahuate caramelizado, inspirado en el dulce clásico",
+          "offers": {
+            "@type": "Offer",
+            "price": "500",
+            "priceCurrency": "MXN"
+          }
+        },
+        {
+          "@type": "MenuItem",
+          "name": "Cacahuate con Caramelo",
+          "description": "Combinación dulce y crujiente",
+          "offers": {
+            "@type": "Offer",
+            "price": "500",
+            "priceCurrency": "MXN"
+          }
+        },
+        {
+          "@type": "MenuItem",
+          "name": "Coco con Chocolate",
+          "description": "Tropical, suave y dulce",
+          "offers": {
+            "@type": "Offer",
+            "price": "500",
+            "priceCurrency": "MXN"
+          }
+        },
+        {
+          "@type": "MenuItem",
+          "name": "Crema de Frutas",
+          "description": "Suave crema con frutas frescas de temporada",
+          "offers": {
+            "@type": "Offer",
+            "price": "500",
+            "priceCurrency": "MXN"
+          }
+        },
+        {
+          "@type": "MenuItem",
+          "name": "Mermelada de Fresa",
+          "description": "Pastel ligero con mermelada de fresa artesanal",
+          "offers": {
+            "@type": "Offer",
+            "price": "500",
+            "priceCurrency": "MXN"
+          }
+        },
+        {
+          "@type": "MenuItem",
+          "name": "Tres Leches de Chocolate",
+          "description": "El tres leches con un giro de chocolate",
+          "offers": {
+            "@type": "Offer",
+            "price": "500",
+            "priceCurrency": "MXN"
+          }
+        },
+        {
+          "@type": "MenuItem",
+          "name": "Oreo",
+          "description": "Galletas Oreo trituradas con crema vainilla",
+          "offers": {
+            "@type": "Offer",
+            "price": "500",
+            "priceCurrency": "MXN"
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap nav-inner">
+    <a href="index.html" class="brand"><img src="img/logo.png" alt="Candy Cake — Breakfast & Dessert" width="240"></a>
+    <nav class="nav-links">
+      <a href="menu.html">Menú</a>
+      <a href="galeria.html">Galería</a>
+      <a href="pasteles.html">Pasteles</a>
+      <a href="nosotros.html">Nosotros</a>
+      <a href="contacto.html">Contacto</a>
+      <a href="trabaja.html">Trabaja</a>
+      <a href="#" class="btn" data-open-reserva style="padding: 0.5rem 1.25rem; font-size: 0.875rem;">Reservar</a>
+    </nav>
+    <button class="nav-burger" aria-label="Abrir menú" type="button"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<!-- ========== PAGE HERO ========== -->
+<section class="page-hero">
+  <div class="wrap page-hero-inner">
+    <div class="breadcrumb"><a href="index.html">Inicio</a> <span>/</span> Pasteles</div>
+    <span class="eyebrow">Cake flavors · 11 sabores</span>
+    <h1>Pasteles para los <span class="script-accent">momentos</span> que importan.</h1>
+    <p>
+      Hechos a mano en nuestra cocina con recetas que llevan más de
+      dos décadas perfeccionándose. Mediano (10-15 personas) o
+      Grande (20-30 personas).
+    </p>
+  </div>
+</section>
+
+<!-- ========== CATÁLOGO ========== -->
+<section class="menu-section">
+  <div class="wrap">
+    <div class="menu-section-head">
+      <span class="eyebrow">— Nuestros 11 sabores</span>
+      <h2>Las recetas <span class="script-lg script-magenta">de la casa</span></h2>
+      <p>Pasteles recién elaborados todos los días para cualquier ocasión.<br>
+         <strong>Personalízalo con el mensaje de tu elección sin costo extra.</strong></p>
+    </div>
+
+    <div class="pasteles-grid">
+
+      <article class="cake-card">
+        <div class="cake-card-image"><div class="cake-name">Tartaleta</div></div>
+        <div class="cake-card-info">
+          <h3 class="magenta">Tartaleta</h3>
+          <p>Mermelada de fresa, durazno y un toque de queso crema.</p>
+          <div class="cake-prices">
+            <div class="cake-price-tag"><span>MED</span>$500</div>
+            <div class="cake-price-tag big"><span>GDE</span>$700</div>
+          </div>
+        </div>
+      </article>
+
+      <article class="cake-card">
+        <div class="cake-card-image" style="background: linear-gradient(135deg, #FFD0E0, #FF7BAF);"><div class="cake-name" style="color: #fff;">Fresas con<br>crema</div></div>
+        <div class="cake-card-info">
+          <h3 class="magenta">Fresas con crema</h3>
+          <p>Relleno cremoso de fresas con crema fresca.</p>
+          <div class="cake-prices">
+            <div class="cake-price-tag"><span>MED</span>$500</div>
+            <div class="cake-price-tag big"><span>GDE</span>$700</div>
+          </div>
+        </div>
+      </article>
+
+      <article class="cake-card">
+        <div class="cake-card-image" style="background: linear-gradient(135deg, #FFE5A5, #F4C200);"><div class="cake-name" style="color: var(--brown);">Frutas</div></div>
+        <div class="cake-card-info">
+          <h3>Frutas</h3>
+          <p>Relleno de crema de frutas: plátano, durazno y mermelada de fresa.</p>
+          <div class="cake-prices">
+            <div class="cake-price-tag"><span>MED</span>$500</div>
+            <div class="cake-price-tag big"><span>GDE</span>$700</div>
+          </div>
+        </div>
+      </article>
+
+      <article class="cake-card">
+        <div class="cake-card-image" style="background: linear-gradient(135deg, #FCEFDC, #EC861A);"><div class="cake-name" style="color: #fff;">Zanahoria</div></div>
+        <div class="cake-card-info">
+          <h3 class="magenta">Zanahoria</h3>
+          <p>Relleno de queso crema con un toque de nuez.</p>
+          <div class="cake-prices">
+            <div class="cake-price-tag"><span>MED</span>$550</div>
+            <div class="cake-price-tag big"><span>GDE</span>$750</div>
+          </div>
+        </div>
+      </article>
+
+      <article class="cake-card">
+        <div class="cake-card-image" style="background: linear-gradient(135deg, #FFEBE0, #D4719A);"><div class="cake-name" style="color: #fff;">Tres<br>leches</div></div>
+        <div class="cake-card-info">
+          <h3>Tres leches</h3>
+          <p>Bizcocho empapado con mermelada de fresa encima. Nuestro más pedido.</p>
+          <div class="cake-prices">
+            <div class="cake-price-tag"><span>MED</span>$500</div>
+            <div class="cake-price-tag big"><span>GDE</span>$700</div>
+          </div>
+        </div>
+      </article>
+
+      <article class="cake-card">
+        <div class="cake-card-image" style="background: linear-gradient(135deg, #6B4636, #2D1810);"><div class="cake-name" style="color: var(--yellow);">Oreo</div></div>
+        <div class="cake-card-info">
+          <h3 class="magenta">Oreo</h3>
+          <p>Relleno de crema de oreo, decorado con galleta partida.</p>
+          <div class="cake-prices">
+            <div class="cake-price-tag"><span>MED</span>$500</div>
+            <div class="cake-price-tag big"><span>GDE</span>$700</div>
+          </div>
+        </div>
+      </article>
+
+      <article class="cake-card">
+        <div class="cake-card-image" style="background: linear-gradient(135deg, #8B5A2B, #4E2C20);"><div class="cake-name" style="color: var(--yellow);">Chocolate<br>Alemán</div></div>
+        <div class="cake-card-info">
+          <h3>Chocolate Alemán</h3>
+          <p>Relleno de coco preparado en casa con chocolate intenso.</p>
+          <div class="cake-prices">
+            <div class="cake-price-tag"><span>MED</span>$550</div>
+            <div class="cake-price-tag big"><span>GDE</span>$750</div>
+          </div>
+        </div>
+      </article>
+
+      <article class="cake-card">
+        <div class="cake-card-image" style="background: linear-gradient(135deg, #FFCFD9, #C42B6F);"><div class="cake-name" style="color: #fff;">Choco<br>fresa</div></div>
+        <div class="cake-card-info">
+          <h3 class="magenta">Chocofresa</h3>
+          <p>Relleno de mermelada de fresa con cobertura de chocolate brillante.</p>
+          <div class="cake-prices">
+            <div class="cake-price-tag"><span>MED</span>$500</div>
+            <div class="cake-price-tag big"><span>GDE</span>$700</div>
+          </div>
+        </div>
+      </article>
+
+      <article class="cake-card">
+        <div class="cake-card-image" style="background: linear-gradient(135deg, #E8C39E, #8B5A2B);"><div class="cake-name" style="color: #fff;">Snicker</div></div>
+        <div class="cake-card-info">
+          <h3>Snicker</h3>
+          <p>Relleno de cacahuate con caramelo. Para los amantes del dulce intenso.</p>
+          <div class="cake-prices">
+            <div class="cake-price-tag"><span>MED</span>$500</div>
+            <div class="cake-price-tag big"><span>GDE</span>$700</div>
+          </div>
+        </div>
+      </article>
+
+      <article class="cake-card">
+        <div class="cake-card-image" style="background: linear-gradient(135deg, #FFF4B8, #F4C200);"><div class="cake-name" style="color: var(--brown);">Piña<br>Colada</div></div>
+        <div class="cake-card-info">
+          <h3 class="magenta">Piña Colada</h3>
+          <p>Relleno de crema de piña colada. Tropical y refrescante.</p>
+          <div class="cake-prices">
+            <div class="cake-price-tag"><span>MED</span>$500</div>
+            <div class="cake-price-tag big"><span>GDE</span>$700</div>
+          </div>
+        </div>
+      </article>
+
+      <article class="cake-card">
+        <div class="cake-card-image" style="background: linear-gradient(135deg, #FFDADB, #6B4636);"><div class="cake-name" style="color: var(--yellow);">Choco<br>leche</div></div>
+        <div class="cake-card-info">
+          <h3>Chocoleche</h3>
+          <p>Tres leches de chocolate con mermelada de fresa encima.</p>
+          <div class="cake-prices">
+            <div class="cake-price-tag"><span>MED</span>$500</div>
+            <div class="cake-price-tag big"><span>GDE</span>$700</div>
+          </div>
+        </div>
+      </article>
+
+      <article class="cake-card" style="background: linear-gradient(135deg, var(--magenta), var(--magenta-deep)); color: #fff;">
+        <div class="cake-card-image" style="background: rgba(255,255,255,0.1);">
+          <div class="cake-name" style="color: #fff; font-size: 1.5rem; line-height: 1;">Mensaje<br>sin costo<br>extra ✨</div>
+        </div>
+        <div class="cake-card-info">
+          <h3 style="color: #fff;">Personalízalo con tu mensaje</h3>
+          <p style="color: rgba(255,255,255,0.9);">Cualquiera de nuestros 11 sabores puede llevar <strong>el mensaje de tu elección</strong> — cumpleaños, aniversario, agradecimiento — sin costo adicional.</p>
+          <a href="https://wa.me/5216381270505?text=Hola%2C%20quiero%20pedir%20un%20pastel" target="_blank" rel="noopener" class="btn" style="background: var(--yellow); color: var(--brown); margin-top: auto;">
+            Pedir por WhatsApp
+          </a>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- ========== PROCESO ========== -->
+<section class="process-section" id="pedido">
+  <div class="wrap">
+    <div class="menu-section-head">
+      <span class="eyebrow">— Cómo pedir</span>
+      <h2>Tu pastel en <span class="script-lg script-orange">cuatro pasos</span></h2>
+      <p>Recomendamos hacer el pedido con al menos <strong>48 horas de anticipación</strong> para eventos grandes.</p>
+    </div>
+
+    <div class="process-grid">
+      <div class="process-step">
+        <span class="num">01</span>
+        <h3><span class="script">Escríbenos</span> por WhatsApp</h3>
+        <p>Cuéntanos el sabor, tamaño (cuántas personas) y fecha en que lo necesitas.</p>
+      </div>
+      <div class="process-step">
+        <span class="num">02</span>
+        <h3><span class="script">Confirmamos</span> tu pedido</h3>
+        <p>Te confirmamos disponibilidad y el mensaje que quieres que lleve el pastel — sin costo adicional.</p>
+      </div>
+      <div class="process-step">
+        <span class="num">03</span>
+        <h3>Lo <span class="script">elaboramos</span></h3>
+        <p>Lo preparamos fresco el día acordado, con todo el cariño de la casa.</p>
+      </div>
+      <div class="process-step">
+        <span class="num">04</span>
+        <h3><span class="script">Recoge</span> en tienda</h3>
+        <p>Pasa por tu pastel el día acordado. Pagos solo en efectivo.</p>
+      </div>
+    </div>
+
+    <div style="text-align: center; margin-top: 4rem;">
+      <a class="btn btn-whatsapp" href="https://wa.me/5216381270505?text=%C2%A1Hola!%20Quiero%20cotizar%20un%20pastel.%20Detalles%3A%20" target="_blank" rel="noopener">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413"/></svg>
+        Pedir cotización por WhatsApp
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ========== TAMAÑOS ========== -->
+<section class="menu-section">
+  <div class="wrap">
+    <div class="menu-section-head">
+      <span class="eyebrow">— Guía de tamaños</span>
+      <h2>¿Para cuántas <span class="script-lg">personas</span>?</h2>
+    </div>
+
+    <div class="menu-list">
+
+      <div class="menu-item">
+        <div class="menu-item-info">
+          <div class="menu-item-name">Mediano (MED)</div>
+          <div class="menu-item-desc">Un piso. Ideal para reuniones íntimas, cumpleaños familiares, oficinas.</div>
+        </div>
+        <div class="menu-item-price range">10 — 15 <small>personas</small></div>
+      </div>
+
+      <div class="menu-item">
+        <div class="menu-item-info">
+          <div class="menu-item-name">Grande (GDE)</div>
+          <div class="menu-item-desc">Un piso grande. Para fiestas medianas y celebraciones especiales.</div>
+        </div>
+        <div class="menu-item-price range">20 — 30 <small>personas</small></div>
+      </div>
+
+      <div class="menu-item">
+        <div class="menu-item-info">
+          <div class="menu-item-name dish-magenta">¿Pedido para evento grande?</div>
+          <div class="menu-item-desc">Para eventos de 40+ personas, recomendamos varios pasteles grandes (GDE) de distintos sabores. Pregúntanos por disponibilidad para tu fecha.</div>
+          <span class="menu-item-tag">Consultar</span>
+        </div>
+        <div class="menu-item-price range">40+ <small>personas</small></div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ========== CTA ========== -->
+<section class="cta">
+  <div class="wrap cta-inner">
+    <span class="eyebrow">— ¿Tienes una fecha en mente?</span>
+    <h2>Empecemos tu <span class="script-lg">pastel</span>.</h2>
+    <p>Mándanos un mensaje con la fecha, sabor y número de personas. Te respondemos con cotización.</p>
+    <div class="cta-actions">
+      <a class="btn" href="https://wa.me/5216381270505?text=%C2%A1Hola!%20Quiero%20cotizar%20un%20pastel." target="_blank" rel="noopener">
+        Cotizar por WhatsApp
+      </a>
+      <a class="btn btn-ghost" href="contacto.html">Página de contacto</a>
+    </div>
+  </div>
+</section>
+
+<!-- ========== FOOTER ========== -->
+<footer>
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-brand-block">
+        <img src="img/logo-on-brown.png" alt="Candy Cake" width="240">
+        <p>Pastelería boutique y desayunos artesanales en Puerto Peñasco. Endulzando mañanas desde el año 2000.</p>
+      </div>
+      <div>
+        <h4>Navegar</h4>
+        <ul>
+          <li><a href="index.html">Inicio</a></li>
+          <li><a href="menu.html">Menú</a></li>
+          <li><a href="galeria.html">Galería</a></li>
+        <li><a href="pasteles.html">Pasteles</a></li>
+          <li><a href="nosotros.html">Nosotros</a></li>
+          <li><a href="contacto.html">Contacto</a></li>
+        <li><a href="trabaja.html">Bolsa de trabajo</a></li>
+      </ul>
+      </div>
+      <div>
+        <h4>Contacto</h4>
+        <ul>
+          <li><a href="tel:+526381270505">+52 638 127 0505</a></li>
+          <li><a href="tel:+526383832673">+52 638 383 2673</a></li>
+          <li><a href="https://wa.me/5216381270505" target="_blank" rel="noopener">WhatsApp directo</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Síguenos</h4>
+        <ul>
+          <li><a href="https://www.instagram.com/candycakepco" target="_blank" rel="noopener">Instagram</a></li>
+<li><a href="https://www.facebook.com/p/Candy-Cake-100064567514767/" target="_blank" rel="noopener">Facebook</a></li>
+<li><a href="https://www.tiktok.com/@candycake_pco" target="_blank" rel="noopener">TikTok</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span id="current-year">2026</span> Candy Cake</span>
+      
+    </div>
+  </div>
+</footer>
+
+<div class="modal-overlay" id="reserva-modal" aria-hidden="true" role="dialog">
+  <div class="modal">
+    <button class="modal-close" aria-label="Cerrar" type="button">✕</button>
+    <div class="modal-morning" id="modal-morning" style="display: none;">
+      <div class="icon">🌅</div>
+      <h3>¡Las mañanas son sin <span class="script script-magenta">reservación</span>!</h3>
+      <p>De 7:30 a.m. a 1:00 p.m. atendemos por orden de llegada.</p>
+      <div style="display: flex; gap: 0.75rem; justify-content: center; margin-top: 1.5rem; flex-wrap: wrap;">
+        <a class="btn" href="https://maps.google.com/?q=Candy+Cake+Puerto+Penasco" target="_blank" rel="noopener">Cómo llegar</a>
+        <a class="btn btn-ghost" href="https://wa.me/5216381270505" target="_blank" rel="noopener">WhatsApp</a>
+      </div>
+    </div>
+    <div id="modal-form-view">
+      <span class="eyebrow">— Reservación</span>
+      <h3>Aparta tu <span class="script script-magenta">mesa</span></h3>
+      <p class="modal-sub">Reservaciones de 1:00 p.m. a 9:00 p.m.</p>
+      <form class="modal-form" id="reserva-form" autocomplete="on">
+        <div class="field"><label for="reserva-nombre">Nombre completo</label><input type="text" id="reserva-nombre" name="nombre" required></div>
+        <div class="field-row">
+          <div class="field"><label for="reserva-fecha">Fecha</label><input type="date" id="reserva-fecha" name="fecha" required></div>
+          <div class="field"><label for="reserva-hora">Hora</label><input type="time" id="reserva-hora" name="hora" min="13:00" max="20:30" step="900" required></div>
+        </div>
+        <span class="field-hint" id="reserva-hora-hint">Horario: 1:00 p.m. – 9:00 p.m.</span>
+        <div class="field-row">
+          <div class="field"><label for="reserva-personas">Personas</label>
+            <select id="reserva-personas" name="personas" required>
+              <option value="">— Selecciona —</option>
+              <option value="1">1</option><option value="2">2</option><option value="3">3</option>
+              <option value="4">4</option><option value="5">5</option><option value="6">6</option>
+              <option value="7-10">7 a 10</option><option value="10+">Más de 10</option>
+            </select></div>
+          <div class="field"><label for="reserva-ocasion">Ocasión</label>
+            <select id="reserva-ocasion" name="ocasion">
+              <option value="ninguna">— Ninguna —</option><option value="cumpleanos">Cumpleaños</option>
+              <option value="aniversario">Aniversario</option><option value="familiar">Familiar</option>
+              <option value="negocios">Negocios</option><option value="otra">Otra</option>
+            </select></div>
+        </div>
+        <div class="field"><label for="reserva-notas">Notas</label><textarea id="reserva-notas" name="notas"></textarea></div>
+        <button type="submit" class="btn">Enviar reservación por WhatsApp</button>
+      </form>
+    </div>
+  </div>
+</div>
+
+<script src="js/main.js"></script>
+<script src="js/lang.js"></script>
+
+  <!-- Tidio Chat - Candy Cake -->
+  <script src="//code.tidio.co/adsdjvh4ahqqixcpvxefsosqifmt33vm.js" async></script>
+</body>
+<script>'undefined'=== typeof _trfq || (window._trfq = []);'undefined'=== typeof _trfd && (window._trfd=[]),_trfd.push({'tccl.baseHost':'secureserver.net'},{'ap':'cpsh-oh'},{'server':'p3plzcpnl506867'},{'dcenter':'p3'},{'cp_id':'10487683'},{'cp_cl':'8'}) // Monitoring performance to make your website faster. If you want to opt-out, please contact web hosting support.</script><script src='https://img1.wsimg.com/traffic-assets/js/tccl.min.js'></script></html>

@@ -2,6 +2,9 @@ declare namespace Cloudflare {
   interface Env {
     DB: D1Database;
     ASSETS: Fetcher;
-    TEST_MIGRATIONS: D1Migration[];
+    TEST_MIGRATIONS: import("cloudflare:test").D1Migration[];
+  }
+  interface Exports {
+    default: { fetch(input: RequestInfo | URL, init?: RequestInit): Promise<Response> };
   }
 }

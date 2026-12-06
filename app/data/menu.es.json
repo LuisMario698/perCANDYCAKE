@@ -1,0 +1,1362 @@
+{
+  "sections": [
+    {
+      "id": "desayunos",
+      "eyebrow": "— 01 · 8:00 a.m. a 1:00 p.m.",
+      "title": "Desayunos",
+      "lead": "Recetas sonorenses servidas con frijoles refritos y papas de la casa.",
+      "subheads": [
+        "— Emparedados —"
+      ],
+      "items": [
+        {
+          "name": "Huevos divorciados",
+          "desc": "Exquisitos huevos estrellados en tortilla, bañados en salsa verde con un toque de crema y salsa ranchera. Con papa de la casa y frijoles.",
+          "extra": [],
+          "subitems": [],
+          "tags": [],
+          "price_raw": "$165",
+          "price": 165,
+          "from": false
+        },
+        {
+          "name": "Huevos a la mexicana",
+          "desc": "— Estilo Candy Cake — Morrones con un toque de cebolla y queso monterrey jack sobre huevo revuelto. Con salchicha italiana, salsa a su elección, frijoles y papa.",
+          "extra": [],
+          "subitems": [],
+          "tags": [
+            "Favorito"
+          ],
+          "price_raw": "$205",
+          "price": 205,
+          "from": false
+        },
+        {
+          "name": "Huevos al gusto",
+          "desc": "Huevo revuelto o estrellado con vegetales o carnes frías (salchicha, jamón, chorizo, tocino o salchicha italiana). Con salsa a elección, papa y frijoles.",
+          "extra": [],
+          "subitems": [
+            {
+              "name": "Machaca con verdura y huevo",
+              "price": 205
+            },
+            {
+              "name": "Machaca con verdura",
+              "price": 205
+            }
+          ],
+          "tags": [],
+          "price_raw": "$159",
+          "price": 159,
+          "from": false
+        },
+        {
+          "name": "Arrachera Sonora",
+          "desc": "Arrachera marinada, chile relleno de queso, chilaquiles, panela fresca, huevo, aguacate, frijolitos y papa de la casa. Nuestro platillo más completo.",
+          "extra": [],
+          "subitems": [],
+          "tags": [
+            "★ Signature"
+          ],
+          "price_raw": "$355",
+          "price": 355,
+          "from": false
+        },
+        {
+          "name": "Grand Slam",
+          "desc": "Pan cakes, salchicha italiana, tocino, huevo revuelto, fruta de temporada y papa de la casa.",
+          "extra": [],
+          "subitems": [],
+          "tags": [
+            "Favorito"
+          ],
+          "price_raw": "$289",
+          "price": 289,
+          "from": false
+        },
+        {
+          "name": "Combinación mexicana",
+          "desc": "Chilaquiles con salsa de su elección, dos huevos estrellados y machaca con verdura. Con rajas de aguacate, papa y frijoles.",
+          "extra": [],
+          "subitems": [
+            {
+              "name": "Con arrachera y verdura",
+              "price": 255
+            }
+          ],
+          "tags": [
+            "Favorito"
+          ],
+          "price_raw": "$245",
+          "price": 245,
+          "from": false
+        },
+        {
+          "name": "Chilaquiles",
+          "desc": "Crujiente tortilla en salsa de su elección con queso gratinado, cremas de cilantro y cebolla asada. Con papa y frijoles. Salsas: roja, habanero-morita, verde, chipotle con crema chipotle.",
+          "extra": [],
+          "subitems": [
+            {
+              "name": "Sencillos",
+              "price": 115
+            },
+            {
+              "name": "Con huevo",
+              "price": 150
+            },
+            {
+              "name": "Con pechuga de pollo",
+              "price": 199
+            },
+            {
+              "name": "Con machaca",
+              "price": 210
+            },
+            {
+              "name": "Con arrachera y verdura",
+              "price": 220
+            },
+            {
+              "name": "Con birria",
+              "price": 210
+            },
+            {
+              "name": "Con chorizo, papa y queso gratinado",
+              "price": 199
+            },
+            {
+              "name": "Con camarón y queso gratinado",
+              "price": 275
+            }
+          ],
+          "tags": [
+            "Favorito"
+          ],
+          "price_raw": "desde $115",
+          "price": 115,
+          "from": true
+        },
+        {
+          "name": "Pan de elote",
+          "desc": "Receta tradicional con panela, chile California y poblano asados, bañado en crema especial de la casa. Con frijol y huevo revuelto con tocino y espárrago.",
+          "extra": [],
+          "subitems": [],
+          "tags": [],
+          "price_raw": "$275",
+          "price": 275,
+          "from": false
+        },
+        {
+          "name": "Mollete Candy Cake",
+          "desc": "Pan hecho en casa con frijoles, chorizo, jamón, queso gratinado y un toque de salsa roja. Con salsa bandera de la casa.",
+          "extra": [],
+          "subitems": [
+            {
+              "name": "Con dos huevos estrellados",
+              "price": 165
+            },
+            {
+              "name": "Con dos huevos y aguacate",
+              "price": 199
+            }
+          ],
+          "tags": [],
+          "price_raw": "$130",
+          "price": 130,
+          "from": false
+        },
+        {
+          "name": "Emparedado clásico",
+          "desc": "Pan de la casa con jamón, tocino, queso gratinado y aderezo picosito. Con papa de la casa.",
+          "extra": [],
+          "subitems": [],
+          "tags": [],
+          "price_raw": "$115",
+          "price": 115,
+          "from": false
+        },
+        {
+          "name": "Emparedado Mike",
+          "desc": "Pan de la casa con pollo, jamón, tocino, tomate, espinaca, chile güerito y cebolla salteados en aceite de ajo, queso crema, queso monterrey jack y aderezo. Con aguacate y papa.",
+          "extra": [],
+          "subitems": [],
+          "tags": [],
+          "price_raw": "$225",
+          "price": 225,
+          "from": false
+        },
+        {
+          "name": "Sandwich de birria",
+          "desc": "Pan brioche, birria, queso monterrey jack, cebolla y habanero curtido.",
+          "extra": [],
+          "subitems": [],
+          "tags": [],
+          "price_raw": "$199",
+          "price": 199,
+          "from": false
+        },
+        {
+          "name": "Emparedado de huevo",
+          "desc": "Pan de la casa con jamón, tocino, queso gratinado, torta de huevo, aderezo picosito y salsa ranchera. Con papa.",
+          "extra": [],
+          "subitems": [],
+          "tags": [],
+          "price_raw": "$175",
+          "price": 175,
+          "from": false
+        },
+        {
+          "name": "Emparedado especial",
+          "desc": "Pan de la casa con chile verde y cebolla salteados en aceite de ajo y un toque de paprika, jamón, tocino, queso gratinado, espinaca, rajas de aguacate y aderezo. Con papa.",
+          "extra": [],
+          "subitems": [],
+          "tags": [],
+          "price_raw": "$165",
+          "price": 165,
+          "from": false
+        }
+      ]
+    },
+    {
+      "id": "omelettes",
+      "eyebrow": "— 02 · Candy Cake Lover",
+      "title": "Omelettes",
+      "lead": "Tortilla crujiente con queso gratinado. Lo recomendamos con las dos salsas.",
+      "subheads": [],
+      "items": [
+        {
+          "name": "Omelette de la casa",
+          "desc": "Tocino, chorizo, jamón y salchicha bañado en salsa ranchera. Con papa y frijoles.",
+          "extra": [],
+          "subitems": [
+            {
+              "name": "Con salchicha italiana",
+              "price": 210
+            }
+          ],
+          "tags": [
+            "Favorito"
+          ],
+          "price_raw": "$199",
+          "price": 199,
+          "from": false
+        },
+        {
+          "name": "Omelette abuelita",
+          "desc": "Las famosas rajas con crema de la abuelita (chile asado y elote) con pollo y queso gratinado. Con papa y frijoles.",
+          "extra": [],
+          "subitems": [],
+          "tags": [
+            "Favorito"
+          ],
+          "price_raw": "$245",
+          "price": 245,
+          "from": false
+        },
+        {
+          "name": "Omelette chilaquiles",
+          "desc": "Tortilla crujiente con salsa de elección (roja o verde) y queso gratinado, bañado en su misma salsa con crema de cilantro y cebolla asada. \"Lo recomendamos con las dos salsas\".",
+          "extra": [],
+          "subitems": [],
+          "tags": [
+            "Favorito"
+          ],
+          "price_raw": "$189",
+          "price": 189,
+          "from": false
+        },
+        {
+          "name": "Omelette carmelita",
+          "desc": "Chorizo, chile morrón, cebolla, queso crema, salsa especial de la casa, tocino, cebollín y crema agria. Con chilaquiles mixtos.",
+          "extra": [],
+          "subitems": [],
+          "tags": [],
+          "price_raw": "$299",
+          "price": 299,
+          "from": false
+        },
+        {
+          "name": "Omelette al gusto",
+          "desc": "Elige tres ingredientes, incluye queso y salsa: chile poblano, cebolla cambray, tomate, jamón, chorizo, tocino, salchicha, nopal, salchicha italiana, champiñón, espinaca o chile morrón.",
+          "extra": [],
+          "subitems": [
+            {
+              "name": "Con queso crema, panela o parmesano",
+              "price": 215
+            }
+          ],
+          "tags": [],
+          "price_raw": "$205",
+          "price": 205,
+          "from": false
+        },
+        {
+          "name": "Omelette de machaca",
+          "desc": "Machaca con verduras y queso gratinado, bañado en salsa verde con chile poblano asado y crema de aguacate. Con papa y frijoles.",
+          "extra": [],
+          "subitems": [],
+          "tags": [],
+          "price_raw": "$225",
+          "price": 225,
+          "from": false
+        },
+        {
+          "name": "Especial de la casa",
+          "desc": "Huevos estrellados o estilo omelette con chile poblano asado, espinaca y cebolla salteados, queso, jamón, tocino y un toque de nuestras salsas (verde, roja y ranchera) sobre english muffin. Con papa.",
+          "extra": [],
+          "subitems": [],
+          "tags": [],
+          "price_raw": "$199",
+          "price": 199,
+          "from": false
+        },
+        {
+          "name": "Omelette pararosa",
+          "desc": "Camarones con verdura, queso parmesano, cocinados en crema con un toque de salsa pomodoro. ¡Combinación perfecta! Con ensalada de la casa.",
+          "extra": [],
+          "subitems": [],
+          "tags": [],
+          "price_raw": "$285",
+          "price": 285,
+          "from": false
+        },
+        {
+          "name": "Omelette de camarones",
+          "desc": "Camarones con verdura flameados y cocinados en salsa verde con queso gratinado, bañado en salsa ranchera y crema. Con papa y frijoles.",
+          "extra": [],
+          "subitems": [],
+          "tags": [],
+          "price_raw": "$275",
+          "price": 275,
+          "from": false
+        },
+        {
+          "name": "Joe's omelette",
+          "desc": "Espinaca, cebolla y champiñón salteados en aceite de ajo, con un toque de queso gratinado. Bañado en salsa roja y verde. Con papa y frijoles.",
+          "extra": [],
+          "subitems": [],
+          "tags": [],
+          "price_raw": "$189",
+          "price": 189,
+          "from": false
+        }
+      ]
+    },
+    {
+      "id": "hot-cakes",
+      "eyebrow": "— 03 · Dulce apetito",
+      "title": "Hot cakes, waffles y pan francés",
+      "lead": "Elige tus ingredientes: plátano, manzana, papaya, melón, jamón, tocino, cajeta, chocolate, nutella, queso crema, mermelada, crema batida o crema de frutas.",
+      "subheads": [],
+      "items": [
+        {
+          "name": "Hot cakes",
+          "desc": "Orden de dos hot cakes con dos ingredientes a elegir.",
+          "extra": [],
+          "subitems": [
+            {
+              "name": "Sencillos",
+              "price": 99
+            },
+            {
+              "name": "Plátano flameado / caramelizado",
+              "price": 175
+            },
+            {
+              "name": "Con nieve",
+              "price": 175
+            }
+          ],
+          "tags": [],
+          "price_raw": "$175",
+          "price": 175,
+          "from": false
+        },
+        {
+          "name": "Recomendación del chef",
+          "desc": "Con frosting de chocolate hecho en casa, queso crema especial y plátano flameado.",
+          "extra": [],
+          "subitems": [],
+          "tags": [
+            "Chef's pick"
+          ],
+          "price_raw": "$235",
+          "price": 235,
+          "from": false
+        },
+        {
+          "name": "Waffles",
+          "desc": "Elige tus dos ingredientes preferidos.",
+          "extra": [],
+          "subitems": [
+            {
+              "name": "Sencillo",
+              "price": 89
+            },
+            {
+              "name": "Plátano flameado / caramelizado",
+              "price": 150
+            },
+            {
+              "name": "Con nieve de vainilla, fresa o chocolate",
+              "price": 150
+            }
+          ],
+          "tags": [],
+          "price_raw": "$150",
+          "price": 150,
+          "from": false
+        },
+        {
+          "name": "Waffle Mickey",
+          "desc": "Huevo revuelto, tiras de tocino, plátano y piña. El favorito de los niños.",
+          "extra": [],
+          "subitems": [],
+          "tags": [
+            "El favorito de los niños"
+          ],
+          "price_raw": "$175",
+          "price": 175,
+          "from": false
+        },
+        {
+          "name": "Pan francés",
+          "desc": "Pan de la casa espolvoreado con azúcares y canela, un toque de queso crema, caramelo y nieve de vainilla.",
+          "extra": [],
+          "subitems": [
+            {
+              "name": "Media orden",
+              "price": 145
+            }
+          ],
+          "tags": [],
+          "price_raw": "$250",
+          "price": 250,
+          "from": false
+        },
+        {
+          "name": "Pan francés Brioche",
+          "desc": "Pan brioche de la casa, queso crema, nutella, frutos rojos, nuez y nieve de vainilla.",
+          "extra": [],
+          "subitems": [],
+          "tags": [
+            "Signature"
+          ],
+          "price_raw": "$250",
+          "price": 250,
+          "from": false
+        },
+        {
+          "name": "Candy Lover",
+          "desc": "Nuestro nuevo pan francés + chilaquiles + huevo revuelto + tocino. La combinación dulce/salado más pedida.",
+          "extra": [],
+          "subitems": [],
+          "tags": [
+            "★ Signature"
+          ],
+          "price_raw": "$320",
+          "price": 320,
+          "from": false
+        },
+        {
+          "name": "Mr. Envuelto (Burrito)",
+          "desc": "Machaca con verdura y huevo, cebolla y chile poblano asado, queso monterrey jack gratinado y papa, envuelto en tortilla de harina. Con salsa verde y frijoles.",
+          "extra": [],
+          "subitems": [],
+          "tags": [],
+          "price_raw": "$165",
+          "price": 165,
+          "from": false
+        },
+        {
+          "name": "Beignet",
+          "desc": "Dona glaseada con combinación de cremas, jamón y jalapeño. ¡Riquísima explosión de sabores!",
+          "extra": [],
+          "subitems": [],
+          "tags": [],
+          "price_raw": "$65",
+          "price": 65,
+          "from": false
+        },
+        {
+          "name": "Fruta de temporada",
+          "desc": "Acompañada con yoghurt natural, granola y miel de abeja.",
+          "extra": [],
+          "subitems": [],
+          "tags": [
+            "Opción ligera"
+          ],
+          "price_raw": "$150",
+          "price": 150,
+          "from": false
+        },
+        {
+          "name": "Avena Juanita",
+          "desc": "Avena con un toque de crema de trigo y manzana. Endúlzala con splenda, azúcar mascabado, miel o lechera.",
+          "extra": [],
+          "subitems": [],
+          "tags": [],
+          "price_raw": "$145",
+          "price": 145,
+          "from": false
+        }
+      ]
+    },
+    {
+      "id": "hamburguesas",
+      "eyebrow": "— 04 · Solo sábados y domingos · 1:00 p.m. – 9:00 p.m.",
+      "title": "Hamburguesas signature",
+      "lead": "Pan artesanal recién horneado en casa. Tres variedades exclusivas del fin de semana.",
+      "subheads": [],
+      "items": [
+        {
+          "name": "La Argentina",
+          "desc": "Pan artesanal con carne de la casa cocinada al chimichurri, baconesa (opcional), chorizo español, tiras crujientes de papa frita, cebolla doradita, tomate asado y hojas frescas de espinaca.",
+          "extra": [],
+          "subitems": [],
+          "tags": [],
+          "price_raw": "$260",
+          "price": 260,
+          "from": false
+        },
+        {
+          "name": "La Sonora",
+          "desc": "Pan artesanal con carne de la casa, baconesa (opcional), tiras de tocino, mezcla de cebolla, chile California y champiñones salteados, guacamole, queso Monterey Jack gratinado, lechuga y tomate frescos.",
+          "extra": [],
+          "subitems": [],
+          "tags": [],
+          "price_raw": "$260",
+          "price": 260,
+          "from": false
+        },
+        {
+          "name": "La Candy Cake",
+          "desc": "Pan artesanal con jugosa carne de la casa, baconesa (opcional), mezcla de cebolla y champiñones salteados, tiras de tocino y queso Monterey Jack, finalizada al calor sobre nuestra salsa especial de queso cheddar.",
+          "extra": [],
+          "subitems": [],
+          "tags": [
+            "★ La casa"
+          ],
+          "price_raw": "$270",
+          "price": 270,
+          "from": false
+        }
+      ]
+    },
+    {
+      "id": "lunch",
+      "eyebrow": "— 05 · Lunch & cena · 1:00 p.m. – 9:00 p.m.",
+      "title": "Signature de la casa",
+      "lead": "Platillos de autor para almuerzo, comida o cena.",
+      "subheads": [],
+      "items": [
+        {
+          "name": "Arrachera de la Casa",
+          "desc": "Jugosa arrachera bañada en salsa obscura de la casa con champiñones, servida sobre papas trufadas con un toque de parmesano. Al estilo Candy Cake.",
+          "extra": [],
+          "subitems": [],
+          "tags": [
+            "Signature"
+          ],
+          "price_raw": "$399",
+          "price": 399,
+          "from": false
+        },
+        {
+          "name": "Pasta Stroganoff",
+          "desc": "Pasta farfalle con salsa oscura de la casa, trozos de arrachera, champiñones y cebolla.",
+          "extra": [],
+          "subitems": [],
+          "tags": [],
+          "price_raw": "$370",
+          "price": 370,
+          "from": false
+        },
+        {
+          "name": "Pollo Caprese",
+          "desc": "Pollo marinado con pesto de albahaca del huerto, gratinado con mozzarella y coronado con tomate cherry y cebollín al vino blanco, sobre puré de coliflor. Con ensalada verde, pasta y vinagreta de cilantro.",
+          "extra": [],
+          "subitems": [],
+          "tags": [],
+          "price_raw": "$390",
+          "price": 390,
+          "from": false
+        },
+        {
+          "name": "Pasta con Salmón",
+          "desc": "Pasta fetuccini con salsa de vino blanco, alcaparras y limón, cocinada con salmón.",
+          "extra": [],
+          "subitems": [],
+          "tags": [],
+          "price_raw": "$360",
+          "price": 360,
+          "from": false
+        },
+        {
+          "name": "Ensalada con Salmón",
+          "desc": "Filete de salmón a la plancha acompañado de ensalada tropical con vinagreta de frutos rojos.",
+          "extra": [],
+          "subitems": [],
+          "tags": [
+            "Opción ligera"
+          ],
+          "price_raw": "$350",
+          "price": 350,
+          "from": false
+        },
+        {
+          "name": "Avo Toast con Salmón",
+          "desc": "Pan de la casa tostado con queso mascarpone, aguacate machacado con verdura, salmón marinado, pesto, reducción balsámica y queso feta. Con ensalada y vinagreta dijon-limón.",
+          "extra": [],
+          "subitems": [],
+          "tags": [],
+          "price_raw": "$250",
+          "price": 250,
+          "from": false
+        },
+        {
+          "name": "Sándwich Búfalo-Ajo",
+          "desc": "Pan brioche con pollo empanizado, salsa búfalo con ajo, queso Monterey Jack y lechuga con aderezo ranch. Con papas gajo.",
+          "extra": [],
+          "subitems": [],
+          "tags": [],
+          "price_raw": "$225",
+          "price": 225,
+          "from": false
+        },
+        {
+          "name": "Pan Francés \"Dulce de Leche\"",
+          "desc": "Pan brioche de la casa con dulce de leche, queso mascarpone, dulce especial, plátano flameado y crumble.",
+          "extra": [],
+          "subitems": [],
+          "tags": [],
+          "price_raw": "$165",
+          "price": 165,
+          "from": false
+        },
+        {
+          "name": "Papas Especiales",
+          "desc": "Papas gajo fritas bañadas en salsa especial de queso cheddar, con crema agria, tocino y cebollín.",
+          "extra": [],
+          "subitems": [],
+          "tags": [],
+          "price_raw": "$145",
+          "price": 145,
+          "from": false
+        },
+        {
+          "name": "Orden de Maple Bacon",
+          "desc": "Receta especial de la casa: tocino con maple picosito.",
+          "extra": [],
+          "subitems": [],
+          "tags": [],
+          "price_raw": "$85",
+          "price": 85,
+          "from": false
+        },
+        {
+          "name": "Rajas con elote y pollo",
+          "desc": "Una deliciosa combinación de nuestras famosas rajas con elote en crema y pollo. Acompañado de frijoles y papas de la casa.",
+          "extra": [],
+          "subitems": [],
+          "tags": [
+            "★ Favorito"
+          ],
+          "price_raw": "$—",
+          "price": null,
+          "from": false
+        }
+      ]
+    },
+    {
+      "id": "pastas",
+      "eyebrow": "Pastas italianas",
+      "title": "Pastas",
+      "lead": "Recetas italianas con un giro Candy Cake. Todas se pueden pedir solas o con pollo / camarón.",
+      "subheads": [],
+      "items": [
+        {
+          "name": "Linguine Di Mari vodka",
+          "desc": "Salsa de la casa + toque de pesto + tocino + espinaca + champiñón. Pollo $250 · Camarón $315",
+          "extra": [],
+          "subitems": [],
+          "tags": [],
+          "price_raw": "$199",
+          "price": 199,
+          "from": false
+        },
+        {
+          "name": "Fettuccini Alfredo",
+          "desc": "Cremoso y clásico. Pollo $215 · Camarón $305",
+          "extra": [],
+          "subitems": [],
+          "tags": [],
+          "price_raw": "$179",
+          "price": 179,
+          "from": false
+        },
+        {
+          "name": "Penne pomodoro",
+          "desc": "Salsa de tomate fresco, albahaca y aceite de oliva. Pollo $215 · Camarón $305",
+          "extra": [],
+          "subitems": [],
+          "tags": [],
+          "price_raw": "$179",
+          "price": 179,
+          "from": false
+        },
+        {
+          "name": "Penne arrabiata",
+          "desc": "Salsa de tomate con chile y ajo, picosito como debe ser. Pollo $215 · Camarón $305",
+          "extra": [],
+          "subitems": [],
+          "tags": [],
+          "price_raw": "$179",
+          "price": 179,
+          "from": false
+        },
+        {
+          "name": "Penne panna rosa",
+          "desc": "Cremosa salsa rosa, equilibrio perfecto entre Alfredo y pomodoro. Pollo $215 · Camarón $305",
+          "extra": [],
+          "subitems": [],
+          "tags": [],
+          "price_raw": "$179",
+          "price": 179,
+          "from": false
+        },
+        {
+          "name": "Penne panna rosa (Renovada)",
+          "desc": "Tocino + champiñón + tomate cherry. La versión más elaborada. Pollo $250 · Camarón $315",
+          "extra": [],
+          "subitems": [],
+          "tags": [],
+          "price_raw": "$199",
+          "price": 199,
+          "from": false
+        },
+        {
+          "name": "Pollo a la parmegiana",
+          "desc": "Pollo empanizado con salsa pomodoro, queso parmesano y un toque de albahaca. Acompañado de ensalada César.",
+          "extra": [],
+          "subitems": [],
+          "tags": [],
+          "price_raw": "$275",
+          "price": 275,
+          "from": false
+        },
+        {
+          "name": "Lasagna",
+          "desc": "A la bolognesa con un espejo de salsa panna rosa. Acompañada de ensalada César.",
+          "extra": [],
+          "subitems": [],
+          "tags": [],
+          "price_raw": "$305",
+          "price": 305,
+          "from": false
+        }
+      ]
+    },
+    {
+      "id": "ensaladas",
+      "eyebrow": "Frescas y ligeras",
+      "title": "Ensaladas y sopas",
+      "lead": "Vegetales de temporada, aderezos hechos en casa y porciones que sí satisfacen.",
+      "subheads": [],
+      "items": [
+        {
+          "name": "Sopa de tortilla",
+          "desc": "Caldo de tomate especiado, tortilla crujiente, aguacate, queso fresco y crema.",
+          "extra": [],
+          "subitems": [],
+          "tags": [],
+          "price_raw": "$150",
+          "price": 150,
+          "from": false
+        },
+        {
+          "name": "Ensalada de la casa",
+          "desc": "Pechuga de pollo en tiras + vegetales de temporada + queso Monterrey jack + tiritas crujientes + aderezo de tu elección. Camarón $275",
+          "extra": [],
+          "subitems": [],
+          "tags": [],
+          "price_raw": "$199",
+          "price": 199,
+          "from": false
+        },
+        {
+          "name": "Ensalada pesto",
+          "desc": "Pollo al pesto, vegetales de temporada, queso panela y tiritas crujientes con el aderezo que prefieras.",
+          "extra": [],
+          "subitems": [],
+          "tags": [],
+          "price_raw": "$215",
+          "price": 215,
+          "from": false
+        },
+        {
+          "name": "Ensalada griega",
+          "desc": "Vegetales + manzana verde + fresa + almendra tostada + queso feta + tiritas + balsámico de la casa. Pollo $245 · Camarón $275",
+          "extra": [],
+          "subitems": [],
+          "tags": [],
+          "price_raw": "$210",
+          "price": 210,
+          "from": false
+        },
+        {
+          "name": "Ensalada César",
+          "desc": "Receta clásica con aderezo César de la casa, pollo a la parrilla y crutones.",
+          "extra": [],
+          "subitems": [],
+          "tags": [],
+          "price_raw": "$189",
+          "price": 189,
+          "from": false
+        },
+        {
+          "name": "Beignet",
+          "desc": "Dona glaseada + jamón + combinación de cremas + jalapeño. Dulce y salado en un solo bocado.",
+          "extra": [],
+          "subitems": [],
+          "tags": [],
+          "price_raw": "$65",
+          "price": 65,
+          "from": false
+        }
+      ]
+    },
+    {
+      "id": "pizzas",
+      "eyebrow": "Pizzas de horno",
+      "title": "Pizzas",
+      "lead": "Masa hecha en casa, ingredientes frescos. ¿Quieres orilla rellena de queso? Pídela a tu mesera por $25 extra.",
+      "subheads": [],
+      "items": [
+        {
+          "name": "Pizza de la casa",
+          "desc": "Pepperoni + salchicha italiana + tocino + queso crema + jamón.",
+          "extra": [],
+          "subitems": [],
+          "tags": [],
+          "price_raw": "$120",
+          "price": 120,
+          "from": false
+        },
+        {
+          "name": "Italiana",
+          "desc": "Pesto + salami + tomate cherry + cebolla morada + albahaca.",
+          "extra": [],
+          "subitems": [],
+          "tags": [],
+          "price_raw": "$120",
+          "price": 120,
+          "from": false
+        },
+        {
+          "name": "Suprema",
+          "desc": "Pepperoni + morrón + cebolla morada + champiñón.",
+          "extra": [],
+          "subitems": [],
+          "tags": [],
+          "price_raw": "$105",
+          "price": 105,
+          "from": false
+        },
+        {
+          "name": "Hawaiana",
+          "desc": "Jamón + piña.",
+          "extra": [],
+          "subitems": [],
+          "tags": [],
+          "price_raw": "$105",
+          "price": 105,
+          "from": false
+        },
+        {
+          "name": "Mexicana",
+          "desc": "Chorizo + cebolla + jalapeño.",
+          "extra": [],
+          "subitems": [],
+          "tags": [],
+          "price_raw": "$105",
+          "price": 105,
+          "from": false
+        },
+        {
+          "name": "Pepperoni",
+          "desc": "El clásico, sin más.",
+          "extra": [],
+          "subitems": [],
+          "tags": [],
+          "price_raw": "$105",
+          "price": 105,
+          "from": false
+        }
+      ]
+    },
+    {
+      "id": "sandwiches-gourmet",
+      "eyebrow": "Para comer fuerte",
+      "title": "Sandwiches gourmet",
+      "lead": "Todos acompañados con papa de la casa estilo curly.",
+      "subheads": [],
+      "items": [
+        {
+          "name": "Pesto",
+          "desc": "Pechuga de pollo al pesto + queso mozzarella fresco + tomate asado + espinaca.",
+          "extra": [],
+          "subitems": [],
+          "tags": [],
+          "price_raw": "$205",
+          "price": 205,
+          "from": false
+        },
+        {
+          "name": "Italiano",
+          "desc": "Jamón de pavo + salami + mozzarella fresco + tomate fresco + espinaca + balsámico.",
+          "extra": [],
+          "subitems": [],
+          "tags": [],
+          "price_raw": "$199",
+          "price": 199,
+          "from": false
+        },
+        {
+          "name": "De la casa",
+          "desc": "Carne con chimichurri + queso Monterrey jack + tomate asado + chorizo español + espinaca.",
+          "extra": [],
+          "subitems": [],
+          "tags": [],
+          "price_raw": "$205",
+          "price": 205,
+          "from": false
+        },
+        {
+          "name": "Búfalo",
+          "desc": "Pollo con salsa búfalo + zanahoria + queso Monterrey + espinaca + tomate fresco + ranch.",
+          "extra": [],
+          "subitems": [],
+          "tags": [],
+          "price_raw": "$199",
+          "price": 199,
+          "from": false
+        },
+        {
+          "name": "Emparedado Sonora",
+          "desc": "Carne con un toque de cebolla, chile California relleno de queso Monterrey jack, guacamole y cebolla morada. Versión pollo $215",
+          "extra": [],
+          "subitems": [],
+          "tags": [],
+          "price_raw": "$225",
+          "price": 225,
+          "from": false
+        },
+        {
+          "name": "Sandwich brioche",
+          "desc": "Pan brioche de la casa con pollo a la parmigiana y ensalada César. Acompañado de pasta farfalle.",
+          "extra": [],
+          "subitems": [],
+          "tags": [],
+          "price_raw": "$250",
+          "price": 250,
+          "from": false
+        },
+        {
+          "name": "Arrachera Sonora",
+          "desc": "Chile California verde relleno de queso sobre arrachera marinada, acompañado de chilaquiles con salsa de tu elección, guacamole y ensalada con tu aderezo favorito.",
+          "extra": [],
+          "subitems": [],
+          "tags": [],
+          "price_raw": "$360",
+          "price": 360,
+          "from": false
+        },
+        {
+          "name": "Sartén especial",
+          "desc": "Carne + pollo + camarón + queso gratinado + cebolla asada + nopal asado + chiles toreados + salsa habanero + salsa verde. Para compartir.",
+          "extra": [],
+          "subitems": [],
+          "tags": [],
+          "price_raw": "$365",
+          "price": 365,
+          "from": false
+        }
+      ]
+    },
+    {
+      "id": "sweet",
+      "eyebrow": "Lo más dulce de Candy Cake",
+      "title": "Sweet",
+      "lead": "Pan francés artesanal, waffles especiales y nuestras versiones renovadas. Pídelos como postre o como antojo a cualquier hora.",
+      "subheads": [],
+      "items": [
+        {
+          "name": "Pan francés tradicional",
+          "desc": "4 piezas con queso crema de la casa + caramelo + nuez + nieve de vainilla. Media orden (2 piezas) $150",
+          "extra": [],
+          "subitems": [],
+          "tags": [],
+          "price_raw": "$250",
+          "price": 250,
+          "from": false
+        },
+        {
+          "name": "Nuevo pan francés",
+          "desc": "3 piezas de pan brioche con queso crema + nutella + nuez + frutos rojos + nieve de vainilla.",
+          "extra": [],
+          "subitems": [],
+          "tags": [],
+          "price_raw": "$250",
+          "price": 250,
+          "from": false
+        },
+        {
+          "name": "Waffle especial",
+          "desc": "Queso crema + nutella + plátano flameado. El más pedido de la casa.",
+          "extra": [],
+          "subitems": [],
+          "tags": [],
+          "price_raw": "$215",
+          "price": 215,
+          "from": false
+        },
+        {
+          "name": "Waffle tropical",
+          "desc": "Kiwi + blueberry + ganache de chocolate.",
+          "extra": [],
+          "subitems": [],
+          "tags": [],
+          "price_raw": "$195",
+          "price": 195,
+          "from": false
+        },
+        {
+          "name": "Waffle banana",
+          "desc": "Fresa + plátano flameado + queso crema + ganache de chocolate.",
+          "extra": [],
+          "subitems": [],
+          "tags": [],
+          "price_raw": "$245",
+          "price": 245,
+          "from": false
+        }
+      ]
+    },
+    {
+      "id": "especiales",
+      "eyebrow": "— 06 · Edición especial",
+      "title": "Especiales del menú",
+      "lead": "Esta edición fue creada para mejorar nuestro menú junto contigo. Tú decides qué platillos se ganan su lugar.",
+      "subheads": [],
+      "items": [
+        {
+          "name": "Candy Fest",
+          "desc": "Un desayuno que lo tiene todo: pancakes con nuestra signature maple picosito, French toast, Nutella, queso crema, dulce especial, plátano, manzana, papas con chorizo, huevo revuelto, chilaquiles (salsa a elección), y bowl de chía pudding con yogurt, granola y berries frescos. ¡Perfecto para compartir!",
+          "extra": [],
+          "subitems": [],
+          "tags": [
+            "★ El más grande"
+          ],
+          "price_raw": "$620",
+          "price": 620,
+          "from": false
+        },
+        {
+          "name": "Nuestra versión de chilaquiles",
+          "desc": "Chilaquiles bañados en salsa de habanero-morita, acompañados de chicharrón en salsa verde.",
+          "extra": [],
+          "subitems": [],
+          "tags": [],
+          "price_raw": "$210",
+          "price": 210,
+          "from": false
+        },
+        {
+          "name": "Avo Toast",
+          "desc": "Pan tostado con mascarpone, aguacate machacado con verdura, huevo revuelto, pesto, reducción balsámica y feta. Con ensalada y vinagreta dijon-limón.",
+          "extra": [],
+          "subitems": [],
+          "tags": [],
+          "price_raw": "$199",
+          "price": 199,
+          "from": false
+        },
+        {
+          "name": "Maple Bacon Pancakes",
+          "desc": "Pancakes esponjosos coronados con nuestra signature maple bacon picosito.",
+          "extra": [],
+          "subitems": [],
+          "tags": [],
+          "price_raw": "$175",
+          "price": 175,
+          "from": false
+        }
+      ]
+    },
+    {
+      "id": "bebidas",
+      "eyebrow": "— 07 · Para acompañar",
+      "title": "Bebidas y cafetería",
+      "lead": "Servidas todo el día. Pregunta por sabores de temporada.",
+      "subheads": [],
+      "items": [
+        {
+          "name": "Horchata Latte",
+          "desc": "Espresso fresco sobre horchata cremosa con un toque inconfundible de canela. Caliente o frío. Nuestra firma.",
+          "extra": [],
+          "subitems": [],
+          "tags": [
+            "★ Especialidad de la casa"
+          ],
+          "price_raw": "$—",
+          "price": null,
+          "from": false
+        },
+        {
+          "name": "Dona Latte",
+          "desc": "Tu latte favorito acompañado de uno de nuestros productos estrella. La combinación ideal para disfrutar cualquier momento del día.",
+          "extra": [],
+          "subitems": [],
+          "tags": [
+            "★ Nuevo signature"
+          ],
+          "price_raw": "$—",
+          "price": null,
+          "from": false
+        },
+        {
+          "name": "Café de olla",
+          "desc": "Servido en jarrito de barro. Auténtico, tradicional y delicioso.",
+          "extra": [],
+          "subitems": [],
+          "tags": [],
+          "price_raw": "$—",
+          "price": null,
+          "from": false
+        },
+        {
+          "name": "Espresso · Americano · Capuchino · Latte",
+          "desc": "Café 100% mexicano de altura, molido al momento.",
+          "extra": [],
+          "subitems": [],
+          "tags": [],
+          "price_raw": "$—",
+          "price": null,
+          "from": false
+        },
+        {
+          "name": "Chocolate caliente",
+          "desc": "Chocolate mexicano espumoso con canela.",
+          "extra": [],
+          "subitems": [],
+          "tags": [],
+          "price_raw": "$—",
+          "price": null,
+          "from": false
+        },
+        {
+          "name": "Cafés helados",
+          "desc": "Variedad de cafés fríos con leche, hielo y opciones de saborizantes.",
+          "extra": [],
+          "subitems": [],
+          "tags": [],
+          "price_raw": "$—",
+          "price": null,
+          "from": false
+        },
+        {
+          "name": "Jugo de naranja natural",
+          "desc": "Recién exprimido, sin azúcar añadida.",
+          "extra": [],
+          "subitems": [],
+          "tags": [],
+          "price_raw": "$—",
+          "price": null,
+          "from": false
+        },
+        {
+          "name": "Jugo verde",
+          "desc": "Espinaca, apio, manzana verde, jengibre y limón. Recién licuado.",
+          "extra": [],
+          "subitems": [],
+          "tags": [],
+          "price_raw": "$—",
+          "price": null,
+          "from": false
+        },
+        {
+          "name": "Aguas frescas del día",
+          "desc": "Jamaica, horchata, limón con chía, fresa, melón. Pregunta por los sabores.",
+          "extra": [],
+          "subitems": [],
+          "tags": [],
+          "price_raw": "$—",
+          "price": null,
+          "from": false
+        }
+      ]
+    }
+  ],
+  "cakes": [
+    {
+      "name": "Tartaleta",
+      "desc": "Mermelada de fresa, durazno y un toque de queso crema.",
+      "sizes": [
+        {
+          "size": "MED",
+          "price": 500
+        },
+        {
+          "size": "GDE",
+          "price": 700
+        }
+      ]
+    },
+    {
+      "name": "Fresas con crema",
+      "desc": "Relleno cremoso de fresas con crema fresca.",
+      "sizes": [
+        {
+          "size": "MED",
+          "price": 500
+        },
+        {
+          "size": "GDE",
+          "price": 700
+        }
+      ]
+    },
+    {
+      "name": "Frutas",
+      "desc": "Relleno de crema de frutas: plátano, durazno y mermelada de fresa.",
+      "sizes": [
+        {
+          "size": "MED",
+          "price": 500
+        },
+        {
+          "size": "GDE",
+          "price": 700
+        }
+      ]
+    },
+    {
+      "name": "Zanahoria",
+      "desc": "Relleno de queso crema con un toque de nuez.",
+      "sizes": [
+        {
+          "size": "MED",
+          "price": 550
+        },
+        {
+          "size": "GDE",
+          "price": 750
+        }
+      ]
+    },
+    {
+      "name": "Tres leches",
+      "desc": "Bizcocho empapado con mermelada de fresa encima. Nuestro más pedido.",
+      "sizes": [
+        {
+          "size": "MED",
+          "price": 500
+        },
+        {
+          "size": "GDE",
+          "price": 700
+        }
+      ]
+    },
+    {
+      "name": "Oreo",
+      "desc": "Relleno de crema de oreo, decorado con galleta partida.",
+      "sizes": [
+        {
+          "size": "MED",
+          "price": 500
+        },
+        {
+          "size": "GDE",
+          "price": 700
+        }
+      ]
+    },
+    {
+      "name": "Chocolate Alemán",
+      "desc": "Relleno de coco preparado en casa con chocolate intenso.",
+      "sizes": [
+        {
+          "size": "MED",
+          "price": 550
+        },
+        {
+          "size": "GDE",
+          "price": 750
+        }
+      ]
+    },
+    {
+      "name": "Chocofresa",
+      "desc": "Relleno de mermelada de fresa con cobertura de chocolate brillante.",
+      "sizes": [
+        {
+          "size": "MED",
+          "price": 500
+        },
+        {
+          "size": "GDE",
+          "price": 700
+        }
+      ]
+    },
+    {
+      "name": "Snicker",
+      "desc": "Relleno de cacahuate con caramelo. Para los amantes del dulce intenso.",
+      "sizes": [
+        {
+          "size": "MED",
+          "price": 500
+        },
+        {
+          "size": "GDE",
+          "price": 700
+        }
+      ]
+    },
+    {
+      "name": "Piña Colada",
+      "desc": "Relleno de crema de piña colada. Tropical y refrescante.",
+      "sizes": [
+        {
+          "size": "MED",
+          "price": 500
+        },
+        {
+          "size": "GDE",
+          "price": 700
+        }
+      ]
+    },
+    {
+      "name": "Chocoleche",
+      "desc": "Tres leches de chocolate con mermelada de fresa encima.",
+      "sizes": [
+        {
+          "size": "MED",
+          "price": 500
+        },
+        {
+          "size": "GDE",
+          "price": 700
+        }
+      ]
+    },
+    {
+      "name": "Personalízalo con tu mensaje",
+      "desc": "Cualquiera de nuestros 11 sabores puede llevar el mensaje de tu elección — cumpleaños, aniversario, agradecimiento — sin costo adicional.",
+      "sizes": []
+    }
+  ]
+}

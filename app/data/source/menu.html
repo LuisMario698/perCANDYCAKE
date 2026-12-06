@@ -1,0 +1,1335 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Menú · Desayunos, Omelettes, Hamburguesas · Candy Cake Puerto Peñasco</title>
+<meta name="description" content="Menú completo de Candy Cake: desayunos de la casa, omelettes, hot cakes, hamburguesas signature, lunch & cena. Precios actualizados. Puerto Peñasco, Sonora.">
+<meta name="theme-color" content="#B32B59">
+<link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32.png">
+<link rel="icon" type="image/png" sizes="256x256" href="img/favicon-256.png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800&family=Inter:wght@400;500;600;700&family=Allura&family=Cormorant+Garamond:ital,wght@1,500;1,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+
+<!-- ====================================================== -->
+<!-- Google Analytics 4 (GA4) - Candy Cake                  -->
+<!-- ====================================================== -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-4HM913T149"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-4HM913T149', {
+    'page_title': document.title,
+    'page_location': window.location.href
+  });
+
+  // ====== EVENTOS PERSONALIZADOS CANDY CAKE ======
+  
+  document.addEventListener('DOMContentLoaded', function() {
+    
+    // 1. Click en cualquier link de WhatsApp
+    document.querySelectorAll('a[href*="wa.me"], a[href*="whatsapp"]').forEach(function(link) {
+      link.addEventListener('click', function() {
+        gtag('event', 'click_whatsapp', {
+          'event_category': 'conversion',
+          'event_label': link.href,
+          'page_location': window.location.pathname
+        });
+      });
+    });
+    
+    // 2. Click en botón "Reservar" (cualquier link a reservaciones)
+    document.querySelectorAll('a[href*="reservaciones"], a.btn-reservar, a[href*="reservation"]').forEach(function(link) {
+      link.addEventListener('click', function() {
+        gtag('event', 'click_reservar', {
+          'event_category': 'engagement',
+          'event_label': 'boton_reservacion'
+        });
+      });
+    });
+    
+    // 3. Click en links del menú/navegación
+    document.querySelectorAll('nav a, .nav-link, header a').forEach(function(link) {
+      link.addEventListener('click', function() {
+        gtag('event', 'click_nav', {
+          'event_category': 'navigation',
+          'event_label': link.textContent.trim() || link.href
+        });
+      });
+    });
+    
+    // 4. Click en cualquier botón importante (CTA)
+    document.querySelectorAll('button, .btn, .cta-btn').forEach(function(btn) {
+      btn.addEventListener('click', function() {
+        gtag('event', 'click_cta', {
+          'event_category': 'engagement',
+          'event_label': btn.textContent.trim().substring(0, 50)
+        });
+      });
+    });
+    
+    // 5. Tracking del chat de Tidio (cuando abren el chat)
+    window.tidioChatApi = window.tidioChatApi || {};
+    var checkTidio = setInterval(function() {
+      if (window.tidioChatApi && window.tidioChatApi.on) {
+        clearInterval(checkTidio);
+        window.tidioChatApi.on('open', function() {
+          gtag('event', 'chat_open', {
+            'event_category': 'engagement',
+            'event_label': 'tidio_chat'
+          });
+        });
+        window.tidioChatApi.on('messageFromVisitor', function() {
+          gtag('event', 'chat_message_sent', {
+            'event_category': 'conversion',
+            'event_label': 'tidio_user_message'
+          });
+        });
+      }
+    }, 1000);
+    
+    // 6. Scroll profundo (más del 75% de la página)
+    var maxScroll = 0;
+    var scrollMilestonesSent = {};
+    window.addEventListener('scroll', function() {
+      var scrollPercent = Math.round((window.scrollY + window.innerHeight) / document.body.scrollHeight * 100);
+      if (scrollPercent > maxScroll) maxScroll = scrollPercent;
+      
+      [25, 50, 75, 90].forEach(function(milestone) {
+        if (scrollPercent >= milestone && !scrollMilestonesSent[milestone]) {
+          scrollMilestonesSent[milestone] = true;
+          gtag('event', 'scroll_depth', {
+            'event_category': 'engagement',
+            'event_label': milestone + '%',
+            'value': milestone
+          });
+        }
+      });
+    });
+    
+    // 7. Click en teléfono (tel:)
+    document.querySelectorAll('a[href^="tel:"]').forEach(function(link) {
+      link.addEventListener('click', function() {
+        gtag('event', 'click_phone', {
+          'event_category': 'conversion',
+          'event_label': link.href.replace('tel:', '')
+        });
+      });
+    });
+    
+    // 8. Click en email (mailto:)
+    document.querySelectorAll('a[href^="mailto:"]').forEach(function(link) {
+      link.addEventListener('click', function() {
+        gtag('event', 'click_email', {
+          'event_category': 'conversion',
+          'event_label': link.href.replace('mailto:', '')
+        });
+      });
+    });
+    
+  });
+</script>
+<!-- Fin Google Analytics 4 -->
+
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap nav-inner">
+    <a href="index.html" class="brand"><img src="img/logo.png" alt="Candy Cake — Breakfast & Dessert" width="240"></a>
+    <nav class="nav-links">
+      <a href="menu.html">Menú</a>
+      <a href="galeria.html">Galería</a>
+      <a href="pasteles.html">Pasteles</a>
+      <a href="nosotros.html">Nosotros</a>
+      <a href="contacto.html">Contacto</a>
+      <a href="trabaja.html">Trabaja</a>
+      <a href="#" class="btn" data-open-reserva style="padding: 0.5rem 1.25rem; font-size: 0.875rem;">Reservar</a>
+    </nav>
+    <button class="nav-burger" aria-label="Abrir menú" type="button"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<!-- ========== PAGE HERO ========== -->
+<section class="page-hero">
+  <div class="wrap page-hero-inner">
+    <div class="breadcrumb"><a href="index.html">Inicio</a> <span>/</span> Menú</div>
+    <span class="eyebrow">La carta completa</span>
+    <h1>Más de 60 platillos. <span class="script-accent">Una</span> sola pasión.</h1>
+    <p>
+      Recetas que llevan más de dos décadas afinándose en nuestra cocina.
+      Precios en pesos mexicanos. Solo aceptamos efectivo.
+    </p>
+  </div>
+</section>
+
+<!-- ========== STICKY NAV CATEGORÍAS ========== -->
+<nav class="menu-nav" aria-label="Categorías del menú">
+  <div class="wrap menu-nav-inner">
+    <a href="#desayunos">Desayunos</a>
+    <a href="#omelettes">Omelettes</a>
+    <a href="#hot-cakes">Hot Cakes & Waffles</a>
+    <a href="#hamburguesas">Hamburguesas</a>
+    <a href="#lunch">Lunch</a>
+    <a href="#pastas">Pastas</a>
+    <a href="#ensaladas">Ensaladas</a>
+    <a href="#pizzas">Pizzas</a>
+    <a href="#sandwiches-gourmet">Sandwiches</a>
+    <a href="#sweet">Sweet</a>
+    <a href="#especiales">Especiales</a>
+    <a href="#bebidas">Bebidas</a>
+  </div>
+</nav>
+
+<main>
+
+  <!-- ========== DESAYUNOS ========== -->
+  <section class="menu-section" id="desayunos">
+    <div class="wrap">
+      <div class="menu-section-head">
+        <span class="eyebrow">— 01 · 8:00 a.m. a 1:00 p.m.</span>
+        <h2><span class="script-lg">Desayunos</span></h2>
+        <p>Recetas sonorenses servidas con frijoles refritos y papas de la casa.</p>
+      </div>
+
+      <div class="menu-list">
+
+        <div class="menu-item">
+          <div class="menu-item-info">
+            <div class="menu-item-name">Huevos divorciados</div>
+            <div class="menu-item-desc">Exquisitos huevos estrellados en tortilla, bañados en salsa verde con un toque de crema y salsa ranchera. Con papa de la casa y frijoles.</div>
+          </div>
+          <div class="menu-item-price"><span class="currency">$</span>165</div>
+        </div>
+
+        <div class="menu-item">
+          <div class="menu-item-info">
+            <div class="menu-item-name dish-magenta">Huevos a la mexicana</div>
+            <div class="menu-item-desc">— Estilo Candy Cake — Morrones con un toque de cebolla y queso monterrey jack sobre huevo revuelto. Con salchicha italiana, salsa a su elección, frijoles y papa.</div>
+            <span class="menu-item-tag heart">Favorito</span>
+          </div>
+          <div class="menu-item-price"><span class="currency">$</span>205</div>
+        </div>
+
+        <div class="menu-item">
+          <div class="menu-item-info">
+            <div class="menu-item-name">Huevos al gusto</div>
+            <div class="menu-item-desc">Huevo revuelto o estrellado con vegetales o carnes frías (salchicha, jamón, chorizo, tocino o salchicha italiana). Con salsa a elección, papa y frijoles.</div>
+            <div class="menu-subitems">
+              <div class="menu-subitem"><span class="name">Machaca con verdura y huevo</span><span class="price">$205</span></div>
+              <div class="menu-subitem"><span class="name">Machaca con verdura</span><span class="price">$205</span></div>
+            </div>
+          </div>
+          <div class="menu-item-price"><span class="currency">$</span>159</div>
+        </div>
+
+        <div class="menu-item">
+          <div class="menu-item-info">
+            <div class="menu-item-name dish-magenta">Arrachera Sonora</div>
+            <div class="menu-item-desc">Arrachera marinada, chile relleno de queso, chilaquiles, panela fresca, huevo, aguacate, frijolitos y papa de la casa. Nuestro platillo más completo.</div>
+            <span class="menu-item-tag heart">★ Signature</span>
+          </div>
+          <div class="menu-item-price"><span class="currency">$</span>355</div>
+        </div>
+
+        <div class="menu-item">
+          <div class="menu-item-info">
+            <div class="menu-item-name dish-magenta">Grand Slam</div>
+            <div class="menu-item-desc">Pan cakes, salchicha italiana, tocino, huevo revuelto, fruta de temporada y papa de la casa.</div>
+            <span class="menu-item-tag heart">Favorito</span>
+          </div>
+          <div class="menu-item-price"><span class="currency">$</span>289</div>
+        </div>
+
+        <div class="menu-item">
+          <div class="menu-item-info">
+            <div class="menu-item-name dish-magenta">Combinación mexicana</div>
+            <div class="menu-item-desc">Chilaquiles con salsa de su elección, dos huevos estrellados y machaca con verdura. Con rajas de aguacate, papa y frijoles.</div>
+            <div class="menu-subitems">
+              <div class="menu-subitem"><span class="name">Con arrachera y verdura</span><span class="price">$255</span></div>
+            </div>
+            <span class="menu-item-tag heart">Favorito</span>
+          </div>
+          <div class="menu-item-price"><span class="currency">$</span>245</div>
+        </div>
+
+        <div class="menu-item">
+          <div class="menu-item-info">
+            <div class="menu-item-name dish-magenta">Chilaquiles</div>
+            <div class="menu-item-desc">Crujiente tortilla en salsa de su elección con queso gratinado, cremas de cilantro y cebolla asada. Con papa y frijoles. <em>Salsas: roja, habanero-morita, verde, chipotle con crema chipotle.</em></div>
+            <div class="menu-subitems">
+              <div class="menu-subitem"><span class="name">Sencillos</span><span class="price">$115</span></div>
+              <div class="menu-subitem"><span class="name">Con huevo</span><span class="price">$150</span></div>
+              <div class="menu-subitem"><span class="name">Con pechuga de pollo</span><span class="price">$199</span></div>
+              <div class="menu-subitem"><span class="name">Con machaca</span><span class="price">$210</span></div>
+              <div class="menu-subitem"><span class="name">Con arrachera y verdura</span><span class="price">$220</span></div>
+              <div class="menu-subitem"><span class="name">Con birria</span><span class="price">$210</span></div>
+              <div class="menu-subitem"><span class="name">Con chorizo, papa y queso gratinado</span><span class="price">$199</span></div>
+              <div class="menu-subitem"><span class="name">Con camarón y queso gratinado</span><span class="price">$275</span></div>
+            </div>
+            <span class="menu-item-tag heart">Favorito</span>
+          </div>
+          <div class="menu-item-price range">desde <span class="currency">$</span>115</div>
+        </div>
+
+        <div class="menu-item">
+          <div class="menu-item-info">
+            <div class="menu-item-name">Pan de elote</div>
+            <div class="menu-item-desc">Receta tradicional con panela, chile California y poblano asados, bañado en crema especial de la casa. Con frijol y huevo revuelto con tocino y espárrago.</div>
+          </div>
+          <div class="menu-item-price"><span class="currency">$</span>275</div>
+        </div>
+
+        <div class="menu-item">
+          <div class="menu-item-info">
+            <div class="menu-item-name">Mollete Candy Cake</div>
+            <div class="menu-item-desc">Pan hecho en casa con frijoles, chorizo, jamón, queso gratinado y un toque de salsa roja. Con salsa bandera de la casa.</div>
+            <div class="menu-subitems">
+              <div class="menu-subitem"><span class="name">Con dos huevos estrellados</span><span class="price">$165</span></div>
+              <div class="menu-subitem"><span class="name">Con dos huevos y aguacate</span><span class="price">$199</span></div>
+            </div>
+          </div>
+          <div class="menu-item-price"><span class="currency">$</span>130</div>
+        </div>
+
+      </div>
+
+      <!-- Subsección emparedados -->
+      <div class="menu-section-head" style="margin-top: 4rem;">
+        <h2 style="font-size: 2rem;"><span class="script-lg" style="font-size: 0.7em;">— Emparedados —</span></h2>
+      </div>
+
+      <div class="menu-list">
+
+        <div class="menu-item">
+          <div class="menu-item-info">
+            <div class="menu-item-name">Emparedado clásico</div>
+            <div class="menu-item-desc">Pan de la casa con jamón, tocino, queso gratinado y aderezo picosito. Con papa de la casa.</div>
+          </div>
+          <div class="menu-item-price"><span class="currency">$</span>115</div>
+        </div>
+
+        <div class="menu-item">
+          <div class="menu-item-info">
+            <div class="menu-item-name">Emparedado Mike</div>
+            <div class="menu-item-desc">Pan de la casa con pollo, jamón, tocino, tomate, espinaca, chile güerito y cebolla salteados en aceite de ajo, queso crema, queso monterrey jack y aderezo. Con aguacate y papa.</div>
+          </div>
+          <div class="menu-item-price"><span class="currency">$</span>225</div>
+        </div>
+
+        <div class="menu-item">
+          <div class="menu-item-info">
+            <div class="menu-item-name">Sandwich de birria</div>
+            <div class="menu-item-desc">Pan brioche, birria, queso monterrey jack, cebolla y habanero curtido.</div>
+          </div>
+          <div class="menu-item-price"><span class="currency">$</span>199</div>
+        </div>
+
+        <div class="menu-item">
+          <div class="menu-item-info">
+            <div class="menu-item-name">Emparedado de huevo</div>
+            <div class="menu-item-desc">Pan de la casa con jamón, tocino, queso gratinado, torta de huevo, aderezo picosito y salsa ranchera. Con papa.</div>
+          </div>
+          <div class="menu-item-price"><span class="currency">$</span>175</div>
+        </div>
+
+        <div class="menu-item">
+          <div class="menu-item-info">
+            <div class="menu-item-name">Emparedado especial</div>
+            <div class="menu-item-desc">Pan de la casa con chile verde y cebolla salteados en aceite de ajo y un toque de paprika, jamón, tocino, queso gratinado, espinaca, rajas de aguacate y aderezo. Con papa.</div>
+          </div>
+          <div class="menu-item-price"><span class="currency">$</span>165</div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== OMELETTES ========== -->
+  <section class="menu-section featured-magenta" id="omelettes">
+    <div class="wrap">
+      <div class="menu-section-head">
+        <span class="eyebrow">— 02 · Candy Cake Lover</span>
+        <h2><span class="script-lg" style="color: var(--yellow);">Omelettes</span></h2>
+        <p>Tortilla crujiente con queso gratinado. Lo recomendamos con las dos salsas.</p>
+      </div>
+
+      <div class="menu-list">
+
+        <div class="menu-item">
+          <div class="menu-item-info">
+            <div class="menu-item-name">Omelette de la casa</div>
+            <div class="menu-item-desc">Tocino, chorizo, jamón y salchicha bañado en salsa ranchera. Con papa y frijoles.</div>
+            <div class="menu-subitems" style="border-color: rgba(255,255,255,0.2);">
+              <div class="menu-subitem" style="color: rgba(255,255,255,0.8);"><span class="name">Con salchicha italiana</span><span class="price" style="color: #fff;">$210</span></div>
+            </div>
+            <span class="menu-item-tag heart">Favorito</span>
+          </div>
+          <div class="menu-item-price"><span class="currency">$</span>199</div>
+        </div>
+
+        <div class="menu-item">
+          <div class="menu-item-info">
+            <div class="menu-item-name">Omelette abuelita</div>
+            <div class="menu-item-desc">Las famosas rajas con crema de la abuelita (chile asado y elote) con pollo y queso gratinado. Con papa y frijoles.</div>
+            <span class="menu-item-tag heart">Favorito</span>
+          </div>
+          <div class="menu-item-price"><span class="currency">$</span>245</div>
+        </div>
+
+        <div class="menu-item">
+          <div class="menu-item-info">
+            <div class="menu-item-name">Omelette chilaquiles</div>
+            <div class="menu-item-desc">Tortilla crujiente con salsa de elección (roja o verde) y queso gratinado, bañado en su misma salsa con crema de cilantro y cebolla asada. <em>"Lo recomendamos con las dos salsas".</em></div>
+            <span class="menu-item-tag heart">Favorito</span>
+          </div>
+          <div class="menu-item-price"><span class="currency">$</span>189</div>
+        </div>
+
+        <div class="menu-item">
+          <div class="menu-item-info">
+            <div class="menu-item-name">Omelette carmelita</div>
+            <div class="menu-item-desc">Chorizo, chile morrón, cebolla, queso crema, salsa especial de la casa, tocino, cebollín y crema agria. Con chilaquiles mixtos.</div>
+          </div>
+          <div class="menu-item-price"><span class="currency">$</span>299</div>
+        </div>
+
+        <div class="menu-item">
+          <div class="menu-item-info">
+            <div class="menu-item-name">Omelette al gusto</div>
+            <div class="menu-item-desc">Elige tres ingredientes, incluye queso y salsa: chile poblano, cebolla cambray, tomate, jamón, chorizo, tocino, salchicha, nopal, salchicha italiana, champiñón, espinaca o chile morrón.</div>
+            <div class="menu-subitems" style="border-color: rgba(255,255,255,0.2);">
+              <div class="menu-subitem" style="color: rgba(255,255,255,0.8);"><span class="name">Con queso crema, panela o parmesano</span><span class="price" style="color: #fff;">$215</span></div>
+            </div>
+          </div>
+          <div class="menu-item-price"><span class="currency">$</span>205</div>
+        </div>
+
+        <div class="menu-item">
+          <div class="menu-item-info">
+            <div class="menu-item-name">Omelette de machaca</div>
+            <div class="menu-item-desc">Machaca con verduras y queso gratinado, bañado en salsa verde con chile poblano asado y crema de aguacate. Con papa y frijoles.</div>
+          </div>
+          <div class="menu-item-price"><span class="currency">$</span>225</div>
+        </div>
+
+        <div class="menu-item">
+          <div class="menu-item-info">
+            <div class="menu-item-name">Especial de la casa</div>
+            <div class="menu-item-desc">Huevos estrellados o estilo omelette con chile poblano asado, espinaca y cebolla salteados, queso, jamón, tocino y un toque de nuestras salsas (verde, roja y ranchera) sobre english muffin. Con papa.</div>
+          </div>
+          <div class="menu-item-price"><span class="currency">$</span>199</div>
+        </div>
+
+        <div class="menu-item">
+          <div class="menu-item-info">
+            <div class="menu-item-name">Omelette pararosa</div>
+            <div class="menu-item-desc">Camarones con verdura, queso parmesano, cocinados en crema con un toque de salsa pomodoro. ¡Combinación perfecta! Con ensalada de la casa.</div>
+          </div>
+          <div class="menu-item-price"><span class="currency">$</span>285</div>
+        </div>
+
+        <div class="menu-item">
+          <div class="menu-item-info">
+            <div class="menu-item-name">Omelette de camarones</div>
+            <div class="menu-item-desc">Camarones con verdura flameados y cocinados en salsa verde con queso gratinado, bañado en salsa ranchera y crema. Con papa y frijoles.</div>
+          </div>
+          <div class="menu-item-price"><span class="currency">$</span>275</div>
+        </div>
+
+        <div class="menu-item">
+          <div class="menu-item-info">
+            <div class="menu-item-name">Joe's omelette</div>
+            <div class="menu-item-desc">Espinaca, cebolla y champiñón salteados en aceite de ajo, con un toque de queso gratinado. Bañado en salsa roja y verde. Con papa y frijoles.</div>
+          </div>
+          <div class="menu-item-price"><span class="currency">$</span>189</div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== HOT CAKES, WAFFLES, PAN FRANCÉS ========== -->
+  <section class="menu-section" id="hot-cakes">
+    <div class="wrap">
+      <div class="menu-section-head">
+        <span class="eyebrow">— 03 · Dulce apetito</span>
+        <h2><span class="script-lg">Hot cakes</span>, waffles y pan francés</h2>
+        <p>Elige tus ingredientes: plátano, manzana, papaya, melón, jamón, tocino, cajeta, chocolate, nutella, queso crema, mermelada, crema batida o crema de frutas.</p>
+      </div>
+
+      <div class="menu-list">
+
+        <div class="menu-item">
+          <div class="menu-item-info">
+            <div class="menu-item-name">Hot cakes</div>
+            <div class="menu-item-desc">Orden de dos hot cakes con dos ingredientes a elegir.</div>
+            <div class="menu-subitems">
+              <div class="menu-subitem"><span class="name">Sencillos</span><span class="price">$99</span></div>
+              <div class="menu-subitem"><span class="name">Plátano flameado / caramelizado</span><span class="price">$175</span></div>
+              <div class="menu-subitem"><span class="name">Con nieve</span><span class="price">$175</span></div>
+            </div>
+          </div>
+          <div class="menu-item-price"><span class="currency">$</span>175</div>
+        </div>
+
+        <div class="menu-item">
+          <div class="menu-item-info">
+            <div class="menu-item-name dish-magenta">Recomendación del chef</div>
+            <div class="menu-item-desc">Con frosting de chocolate hecho en casa, queso crema especial y plátano flameado.</div>
+            <span class="menu-item-tag star">Chef's pick</span>
+          </div>
+          <div class="menu-item-price"><span class="currency">$</span>235</div>
+        </div>
+
+        <div class="menu-item">
+          <div class="menu-item-info">
+            <div class="menu-item-name">Waffles</div>
+            <div class="menu-item-desc">Elige tus dos ingredientes preferidos.</div>
+            <div class="menu-subitems">
+              <div class="menu-subitem"><span class="name">Sencillo</span><span class="price">$89</span></div>
+              <div class="menu-subitem"><span class="name">Plátano flameado / caramelizado</span><span class="price">$150</span></div>
+              <div class="menu-subitem"><span class="name">Con nieve de vainilla, fresa o chocolate</span><span class="price">$150</span></div>
+            </div>
+          </div>
+          <div class="menu-item-price"><span class="currency">$</span>150</div>
+        </div>
+
+        <div class="menu-item">
+          <div class="menu-item-info">
+            <div class="menu-item-name dish-magenta">Waffle Mickey</div>
+            <div class="menu-item-desc">Huevo revuelto, tiras de tocino, plátano y piña. El favorito de los niños.</div>
+            <span class="menu-item-tag heart">El favorito de los niños</span>
+          </div>
+          <div class="menu-item-price"><span class="currency">$</span>175</div>
+        </div>
+
+        <div class="menu-item">
+          <div class="menu-item-info">
+            <div class="menu-item-name">Pan francés</div>
+            <div class="menu-item-desc">Pan de la casa espolvoreado con azúcares y canela, un toque de queso crema, caramelo y nieve de vainilla.</div>
+            <div class="menu-subitems">
+              <div class="menu-subitem"><span class="name">Media orden</span><span class="price">$145</span></div>
+            </div>
+          </div>
+          <div class="menu-item-price"><span class="currency">$</span>250</div>
+        </div>
+
+        <div class="menu-item">
+          <div class="menu-item-info">
+            <div class="menu-item-name dish-magenta">Pan francés Brioche</div>
+            <div class="menu-item-desc">Pan brioche de la casa, queso crema, nutella, frutos rojos, nuez y nieve de vainilla.</div>
+            <span class="menu-item-tag heart">Signature</span>
+          </div>
+          <div class="menu-item-price"><span class="currency">$</span>250</div>
+        </div>
+
+        <div class="menu-item">
+          <div class="menu-item-info">
+            <div class="menu-item-name dish-magenta">Candy Lover</div>
+            <div class="menu-item-desc">Nuestro nuevo pan francés + chilaquiles + huevo revuelto + tocino. La combinación dulce/salado más pedida.</div>
+            <span class="menu-item-tag heart">★ Signature</span>
+          </div>
+          <div class="menu-item-price"><span class="currency">$</span>320</div>
+        </div>
+
+        <div class="menu-item">
+          <div class="menu-item-info">
+            <div class="menu-item-name">Mr. Envuelto (Burrito)</div>
+            <div class="menu-item-desc">Machaca con verdura y huevo, cebolla y chile poblano asado, queso monterrey jack gratinado y papa, envuelto en tortilla de harina. Con salsa verde y frijoles.</div>
+          </div>
+          <div class="menu-item-price"><span class="currency">$</span>165</div>
+        </div>
+
+        <div class="menu-item">
+          <div class="menu-item-info">
+            <div class="menu-item-name">Beignet</div>
+            <div class="menu-item-desc">Dona glaseada con combinación de cremas, jamón y jalapeño. ¡Riquísima explosión de sabores!</div>
+          </div>
+          <div class="menu-item-price"><span class="currency">$</span>65</div>
+        </div>
+
+        <div class="menu-item">
+          <div class="menu-item-info">
+            <div class="menu-item-name">Fruta de temporada</div>
+            <div class="menu-item-desc">Acompañada con yoghurt natural, granola y miel de abeja.</div>
+            <span class="menu-item-tag" style="background: #2A8F3F;">Opción ligera</span>
+          </div>
+          <div class="menu-item-price"><span class="currency">$</span>150</div>
+        </div>
+
+        <div class="menu-item">
+          <div class="menu-item-info">
+            <div class="menu-item-name">Avena Juanita</div>
+            <div class="menu-item-desc">Avena con un toque de crema de trigo y manzana. Endúlzala con splenda, azúcar mascabado, miel o lechera.</div>
+          </div>
+          <div class="menu-item-price"><span class="currency">$</span>145</div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== HAMBURGUESAS — SOLO FIN DE SEMANA ========== -->
+  <section class="menu-section featured-yellow" id="hamburguesas">
+    <div class="wrap">
+      <div class="menu-section-head">
+        <span class="eyebrow" style="color: var(--magenta);">— 04 · Solo sábados y domingos · 1:00 p.m. – 9:00 p.m.</span>
+        <h2 style="color: var(--brown);"><span class="script-lg script-magenta">Hamburguesas</span> signature</h2>
+        <p style="color: var(--brown);">Pan artesanal recién horneado en casa. Tres variedades exclusivas del fin de semana.</p>
+      </div>
+
+      <div class="menu-list">
+
+        <div class="menu-item" style="border-bottom-color: rgba(78,44,32,0.2);">
+          <div class="menu-item-info">
+            <div class="menu-item-name" style="color: var(--magenta);">La Argentina</div>
+            <div class="menu-item-desc" style="color: var(--brown);">Pan artesanal con carne de la casa cocinada al chimichurri, baconesa (opcional), chorizo español, tiras crujientes de papa frita, cebolla doradita, tomate asado y hojas frescas de espinaca.</div>
+          </div>
+          <div class="menu-item-price"><span class="currency">$</span>260</div>
+        </div>
+
+        <div class="menu-item" style="border-bottom-color: rgba(78,44,32,0.2);">
+          <div class="menu-item-info">
+            <div class="menu-item-name" style="color: var(--magenta);">La Sonora</div>
+            <div class="menu-item-desc" style="color: var(--brown);">Pan artesanal con carne de la casa, baconesa (opcional), tiras de tocino, mezcla de cebolla, chile California y champiñones salteados, guacamole, queso Monterey Jack gratinado, lechuga y tomate frescos.</div>
+          </div>
+          <div class="menu-item-price"><span class="currency">$</span>260</div>
+        </div>
+
+        <div class="menu-item">
+          <div class="menu-item-info">
+            <div class="menu-item-name" style="color: var(--magenta);">La Candy Cake</div>
+            <div class="menu-item-desc" style="color: var(--brown);">Pan artesanal con jugosa carne de la casa, baconesa (opcional), mezcla de cebolla y champiñones salteados, tiras de tocino y queso Monterey Jack, finalizada al calor sobre nuestra salsa especial de queso cheddar.</div>
+            <span class="menu-item-tag heart">★ La casa</span>
+          </div>
+          <div class="menu-item-price"><span class="currency">$</span>270</div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== LUNCH & CENA (1pm-9pm) ========== -->
+  <section class="menu-section" id="lunch">
+    <div class="wrap">
+      <div class="menu-section-head">
+        <span class="eyebrow">— 05 · Lunch & cena · 1:00 p.m. – 9:00 p.m.</span>
+        <h2><span class="script-lg">Signature</span> de la casa</h2>
+        <p>Platillos de autor para almuerzo, comida o cena.</p>
+      </div>
+
+      <!-- Banner Pizzas — nuevo en el menú -->
+      <div style="background: linear-gradient(135deg, var(--magenta), var(--magenta-deep)); color: var(--white); border-radius: 14px; padding: 2rem; margin-bottom: 3rem; display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 1.5rem; align-items: center;" class="pizzas-banner">
+        <div>
+          <span class="eyebrow" style="color: var(--yellow);">— ¡Nuevo en el menú!</span>
+          <h3 style="color: var(--white); font-size: 1.875rem; margin: 0.25rem 0 0.625rem;">Prueba nuestras <span class="script" style="color: var(--yellow); font-size: 1.5em;">pizzas</span></h3>
+          <p style="color: rgba(255,255,255,0.9); font-size: 0.9375rem;">"Nuestro menú de lunch y cena también te puede sorprender." Disponibles de 1 p.m. a 9 p.m. todos los días.</p>
+          <a href="https://wa.me/5216381270505?text=Hola%2C%20quiero%20saber%20los%20sabores%20y%20precios%20de%20las%20pizzas" target="_blank" rel="noopener" style="display: inline-flex; align-items: center; gap: 0.5rem; margin-top: 1rem; padding: 0.625rem 1.25rem; background: var(--yellow); color: var(--brown); text-decoration: none; border-radius: 999px; font-family: var(--f-body); font-weight: 600; font-size: 0.8125rem;">
+            Pregunta por sabores y precios →
+          </a>
+        </div>
+        <div style="border-radius: 10px; overflow: hidden; aspect-ratio: 4/3;">
+          <img src="img/galeria/g-pizzas.jpg" alt="Pizzas de Candy Cake" style="width: 100%; height: 100%; object-fit: cover;">
+        </div>
+      </div>
+      <style>@media (max-width: 720px) { .pizzas-banner { grid-template-columns: 1fr !important; } }</style>
+
+      <div class="menu-list">
+
+        <div class="menu-item">
+          <div class="menu-item-info">
+            <div class="menu-item-name dish-magenta">Arrachera de la Casa</div>
+            <div class="menu-item-desc">Jugosa arrachera bañada en salsa obscura de la casa con champiñones, servida sobre papas trufadas con un toque de parmesano. Al estilo Candy Cake.</div>
+            <span class="menu-item-tag heart">Signature</span>
+          </div>
+          <div class="menu-item-price"><span class="currency">$</span>399</div>
+        </div>
+
+        <div class="menu-item">
+          <div class="menu-item-info">
+            <div class="menu-item-name">Pasta Stroganoff</div>
+            <div class="menu-item-desc">Pasta farfalle con salsa oscura de la casa, trozos de arrachera, champiñones y cebolla.</div>
+          </div>
+          <div class="menu-item-price"><span class="currency">$</span>370</div>
+        </div>
+
+        <div class="menu-item">
+          <div class="menu-item-info">
+            <div class="menu-item-name">Pollo Caprese</div>
+            <div class="menu-item-desc">Pollo marinado con pesto de albahaca del huerto, gratinado con mozzarella y coronado con tomate cherry y cebollín al vino blanco, sobre puré de coliflor. Con ensalada verde, pasta y vinagreta de cilantro.</div>
+          </div>
+          <div class="menu-item-price"><span class="currency">$</span>390</div>
+        </div>
+
+        <div class="menu-item">
+          <div class="menu-item-info">
+            <div class="menu-item-name">Pasta con Salmón</div>
+            <div class="menu-item-desc">Pasta fetuccini con salsa de vino blanco, alcaparras y limón, cocinada con salmón.</div>
+          </div>
+          <div class="menu-item-price"><span class="currency">$</span>360</div>
+        </div>
+
+        <div class="menu-item">
+          <div class="menu-item-info">
+            <div class="menu-item-name">Ensalada con Salmón</div>
+            <div class="menu-item-desc">Filete de salmón a la plancha acompañado de ensalada tropical con vinagreta de frutos rojos.</div>
+            <span class="menu-item-tag" style="background: #2A8F3F;">Opción ligera</span>
+          </div>
+          <div class="menu-item-price"><span class="currency">$</span>350</div>
+        </div>
+
+        <div class="menu-item">
+          <div class="menu-item-info">
+            <div class="menu-item-name">Avo Toast con Salmón</div>
+            <div class="menu-item-desc">Pan de la casa tostado con queso mascarpone, aguacate machacado con verdura, salmón marinado, pesto, reducción balsámica y queso feta. Con ensalada y vinagreta dijon-limón.</div>
+          </div>
+          <div class="menu-item-price"><span class="currency">$</span>250</div>
+        </div>
+
+        <div class="menu-item">
+          <div class="menu-item-info">
+            <div class="menu-item-name">Sándwich Búfalo-Ajo</div>
+            <div class="menu-item-desc">Pan brioche con pollo empanizado, salsa búfalo con ajo, queso Monterey Jack y lechuga con aderezo ranch. Con papas gajo.</div>
+          </div>
+          <div class="menu-item-price"><span class="currency">$</span>225</div>
+        </div>
+
+        <div class="menu-item">
+          <div class="menu-item-info">
+            <div class="menu-item-name">Pan Francés "Dulce de Leche"</div>
+            <div class="menu-item-desc">Pan brioche de la casa con dulce de leche, queso mascarpone, dulce especial, plátano flameado y crumble.</div>
+          </div>
+          <div class="menu-item-price"><span class="currency">$</span>165</div>
+        </div>
+
+        <div class="menu-item">
+          <div class="menu-item-info">
+            <div class="menu-item-name">Papas Especiales</div>
+            <div class="menu-item-desc">Papas gajo fritas bañadas en salsa especial de queso cheddar, con crema agria, tocino y cebollín.</div>
+          </div>
+          <div class="menu-item-price"><span class="currency">$</span>145</div>
+        </div>
+
+        <div class="menu-item">
+          <div class="menu-item-info">
+            <div class="menu-item-name">Orden de Maple Bacon</div>
+            <div class="menu-item-desc">Receta especial de la casa: tocino con maple picosito.</div>
+          </div>
+          <div class="menu-item-price"><span class="currency">$</span>85</div>
+        </div>
+
+        <div class="menu-item">
+          <div class="menu-item-info">
+            <div class="menu-item-name dish-magenta">Rajas con elote y pollo</div>
+            <div class="menu-item-desc">Una deliciosa combinación de nuestras famosas rajas con elote en crema y pollo. Acompañado de frijoles y papas de la casa.</div>
+            <span class="menu-item-tag heart">★ Favorito</span>
+          </div>
+          <div class="menu-item-price"><span class="currency">$</span>—</div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== ESPECIALES (8am-1pm) ========== -->
+  
+  <!-- ========== PASTAS ========== -->
+  <section class="menu-section featured-magenta" id="pastas">
+    <div class="wrap">
+      <div class="menu-section-head">
+        <span class="eyebrow" style="color: var(--yellow);">Pastas italianas</span>
+        <h2><span class="script-lg" style="color: var(--yellow);">Pastas</span></h2>
+        <p class="menu-section-lead" style="color: var(--cream);">Recetas italianas con un giro Candy Cake. Todas se pueden pedir solas o con pollo / camarón.</p>
+      </div>
+
+      <div class="menu-list">
+
+        <div class="menu-item">
+          <div class="menu-item-info">
+            <div class="menu-item-name">Linguine Di Mari vodka</div>
+            <div class="menu-item-desc">Salsa de la casa + toque de pesto + tocino + espinaca + champiñón. <strong style="color: var(--yellow-soft);">Pollo $250 · Camarón $315</strong></div>
+          </div>
+          <div class="menu-item-price"><span class="currency">$</span>199</div>
+        </div>
+
+        <div class="menu-item">
+          <div class="menu-item-info">
+            <div class="menu-item-name">Fettuccini Alfredo</div>
+            <div class="menu-item-desc">Cremoso y clásico. <strong style="color: var(--yellow-soft);">Pollo $215 · Camarón $305</strong></div>
+          </div>
+          <div class="menu-item-price"><span class="currency">$</span>179</div>
+        </div>
+
+        <div class="menu-item">
+          <div class="menu-item-info">
+            <div class="menu-item-name">Penne pomodoro</div>
+            <div class="menu-item-desc">Salsa de tomate fresco, albahaca y aceite de oliva. <strong style="color: var(--yellow-soft);">Pollo $215 · Camarón $305</strong></div>
+          </div>
+          <div class="menu-item-price"><span class="currency">$</span>179</div>
+        </div>
+
+        <div class="menu-item">
+          <div class="menu-item-info">
+            <div class="menu-item-name">Penne arrabiata</div>
+            <div class="menu-item-desc">Salsa de tomate con chile y ajo, picosito como debe ser. <strong style="color: var(--yellow-soft);">Pollo $215 · Camarón $305</strong></div>
+          </div>
+          <div class="menu-item-price"><span class="currency">$</span>179</div>
+        </div>
+
+        <div class="menu-item">
+          <div class="menu-item-info">
+            <div class="menu-item-name">Penne panna rosa</div>
+            <div class="menu-item-desc">Cremosa salsa rosa, equilibrio perfecto entre Alfredo y pomodoro. <strong style="color: var(--yellow-soft);">Pollo $215 · Camarón $305</strong></div>
+          </div>
+          <div class="menu-item-price"><span class="currency">$</span>179</div>
+        </div>
+
+        <div class="menu-item">
+          <div class="menu-item-info">
+            <div class="menu-item-name">Penne panna rosa <em style="font-size: 0.85em; opacity: 0.85;">(Renovada)</em></div>
+            <div class="menu-item-desc">Tocino + champiñón + tomate cherry. La versión más elaborada. <strong style="color: var(--yellow-soft);">Pollo $250 · Camarón $315</strong></div>
+          </div>
+          <div class="menu-item-price"><span class="currency">$</span>199</div>
+        </div>
+
+        <div class="menu-item">
+          <div class="menu-item-info">
+            <div class="menu-item-name">Pollo a la parmegiana</div>
+            <div class="menu-item-desc">Pollo empanizado con salsa pomodoro, queso parmesano y un toque de albahaca. Acompañado de ensalada César.</div>
+          </div>
+          <div class="menu-item-price"><span class="currency">$</span>275</div>
+        </div>
+
+        <div class="menu-item">
+          <div class="menu-item-info">
+            <div class="menu-item-name">Lasagna</div>
+            <div class="menu-item-desc">A la bolognesa con un espejo de salsa panna rosa. Acompañada de ensalada César.</div>
+          </div>
+          <div class="menu-item-price"><span class="currency">$</span>305</div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  
+  <!-- ========== ENSALADAS Y SOPAS ========== -->
+  <section class="menu-section" id="ensaladas" style="background: var(--cream-deep);">
+    <div class="wrap">
+      <div class="menu-section-head">
+        <span class="eyebrow">Frescas y ligeras</span>
+        <h2><span class="script-lg script-orange">Ensaladas</span> y sopas</h2>
+        <p class="menu-section-lead">Vegetales de temporada, aderezos hechos en casa y porciones que sí satisfacen.</p>
+      </div>
+
+      <div class="menu-list">
+
+        <div class="menu-item">
+          <div class="menu-item-info">
+            <div class="menu-item-name">Sopa de tortilla</div>
+            <div class="menu-item-desc">Caldo de tomate especiado, tortilla crujiente, aguacate, queso fresco y crema.</div>
+          </div>
+          <div class="menu-item-price"><span class="currency">$</span>150</div>
+        </div>
+
+        <div class="menu-item">
+          <div class="menu-item-info">
+            <div class="menu-item-name">Ensalada de la casa</div>
+            <div class="menu-item-desc">Pechuga de pollo en tiras + vegetales de temporada + queso Monterrey jack + tiritas crujientes + aderezo de tu elección. <strong style="color: var(--magenta);">Camarón $275</strong></div>
+          </div>
+          <div class="menu-item-price"><span class="currency">$</span>199</div>
+        </div>
+
+        <div class="menu-item">
+          <div class="menu-item-info">
+            <div class="menu-item-name">Ensalada pesto</div>
+            <div class="menu-item-desc">Pollo al pesto, vegetales de temporada, queso panela y tiritas crujientes con el aderezo que prefieras.</div>
+          </div>
+          <div class="menu-item-price"><span class="currency">$</span>215</div>
+        </div>
+
+        <div class="menu-item">
+          <div class="menu-item-info">
+            <div class="menu-item-name">Ensalada griega</div>
+            <div class="menu-item-desc">Vegetales + manzana verde + fresa + almendra tostada + queso feta + tiritas + balsámico de la casa. <strong style="color: var(--magenta);">Pollo $245 · Camarón $275</strong></div>
+          </div>
+          <div class="menu-item-price"><span class="currency">$</span>210</div>
+        </div>
+
+        <div class="menu-item">
+          <div class="menu-item-info">
+            <div class="menu-item-name">Ensalada César</div>
+            <div class="menu-item-desc">Receta clásica con aderezo César de la casa, pollo a la parrilla y crutones.</div>
+          </div>
+          <div class="menu-item-price"><span class="currency">$</span>189</div>
+        </div>
+
+        <div class="menu-item">
+          <div class="menu-item-info">
+            <div class="menu-item-name">Beignet</div>
+            <div class="menu-item-desc">Dona glaseada + jamón + combinación de cremas + jalapeño. Dulce y salado en un solo bocado.</div>
+          </div>
+          <div class="menu-item-price"><span class="currency">$</span>65</div>
+        </div>
+
+      </div>
+
+      <p style="text-align: center; margin-top: 2.5rem; color: var(--brown-soft); font-size: 0.9375rem;">
+        <strong>Aderezos de la casa:</strong> Ranch · Búfalo ranch · Chipotle · Aderezo de la casa (mix chiles) · César · Balsámico
+      </p>
+    </div>
+  </section>
+
+  <!-- ========== PIZZAS ========== -->
+  <section class="menu-section" id="pizzas">
+    <div class="wrap">
+      <div class="menu-section-head">
+        <span class="eyebrow">Pizzas de horno</span>
+        <h2><span class="script-lg script-magenta">Pizzas</span></h2>
+        <p class="menu-section-lead">Masa hecha en casa, ingredientes frescos. <em>¿Quieres orilla rellena de queso? Pídela a tu mesera por $25 extra.</em></p>
+      </div>
+
+      <div class="menu-list">
+
+        <div class="menu-item">
+          <div class="menu-item-info">
+            <div class="menu-item-name">Pizza de la casa</div>
+            <div class="menu-item-desc">Pepperoni + salchicha italiana + tocino + queso crema + jamón.</div>
+          </div>
+          <div class="menu-item-price"><span class="currency">$</span>120</div>
+        </div>
+
+        <div class="menu-item">
+          <div class="menu-item-info">
+            <div class="menu-item-name">Italiana</div>
+            <div class="menu-item-desc">Pesto + salami + tomate cherry + cebolla morada + albahaca.</div>
+          </div>
+          <div class="menu-item-price"><span class="currency">$</span>120</div>
+        </div>
+
+        <div class="menu-item">
+          <div class="menu-item-info">
+            <div class="menu-item-name">Suprema</div>
+            <div class="menu-item-desc">Pepperoni + morrón + cebolla morada + champiñón.</div>
+          </div>
+          <div class="menu-item-price"><span class="currency">$</span>105</div>
+        </div>
+
+        <div class="menu-item">
+          <div class="menu-item-info">
+            <div class="menu-item-name">Hawaiana</div>
+            <div class="menu-item-desc">Jamón + piña.</div>
+          </div>
+          <div class="menu-item-price"><span class="currency">$</span>105</div>
+        </div>
+
+        <div class="menu-item">
+          <div class="menu-item-info">
+            <div class="menu-item-name">Mexicana</div>
+            <div class="menu-item-desc">Chorizo + cebolla + jalapeño.</div>
+          </div>
+          <div class="menu-item-price"><span class="currency">$</span>105</div>
+        </div>
+
+        <div class="menu-item">
+          <div class="menu-item-info">
+            <div class="menu-item-name">Pepperoni</div>
+            <div class="menu-item-desc">El clásico, sin más.</div>
+          </div>
+          <div class="menu-item-price"><span class="currency">$</span>105</div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== SANDWICHES GOURMET ========== -->
+  <section class="menu-section featured-yellow" id="sandwiches-gourmet">
+    <div class="wrap">
+      <div class="menu-section-head">
+        <span class="eyebrow" style="color: var(--magenta);">Para comer fuerte</span>
+        <h2 style="color: var(--brown);"><span class="script-lg script-magenta">Sandwiches</span> gourmet</h2>
+        <p class="menu-section-lead" style="color: var(--brown-soft);">Todos acompañados con papa de la casa estilo curly.</p>
+      </div>
+
+      <div class="menu-list">
+
+        <div class="menu-item">
+          <div class="menu-item-info">
+            <div class="menu-item-name">Pesto</div>
+            <div class="menu-item-desc">Pechuga de pollo al pesto + queso mozzarella fresco + tomate asado + espinaca.</div>
+          </div>
+          <div class="menu-item-price"><span class="currency">$</span>205</div>
+        </div>
+
+        <div class="menu-item">
+          <div class="menu-item-info">
+            <div class="menu-item-name">Italiano</div>
+            <div class="menu-item-desc">Jamón de pavo + salami + mozzarella fresco + tomate fresco + espinaca + balsámico.</div>
+          </div>
+          <div class="menu-item-price"><span class="currency">$</span>199</div>
+        </div>
+
+        <div class="menu-item">
+          <div class="menu-item-info">
+            <div class="menu-item-name">De la casa</div>
+            <div class="menu-item-desc">Carne con chimichurri + queso Monterrey jack + tomate asado + chorizo español + espinaca.</div>
+          </div>
+          <div class="menu-item-price"><span class="currency">$</span>205</div>
+        </div>
+
+        <div class="menu-item">
+          <div class="menu-item-info">
+            <div class="menu-item-name">Búfalo</div>
+            <div class="menu-item-desc">Pollo con salsa búfalo + zanahoria + queso Monterrey + espinaca + tomate fresco + ranch.</div>
+          </div>
+          <div class="menu-item-price"><span class="currency">$</span>199</div>
+        </div>
+
+        <div class="menu-item">
+          <div class="menu-item-info">
+            <div class="menu-item-name">Emparedado Sonora</div>
+            <div class="menu-item-desc">Carne con un toque de cebolla, chile California relleno de queso Monterrey jack, guacamole y cebolla morada. <strong style="color: var(--magenta);">Versión pollo $215</strong></div>
+          </div>
+          <div class="menu-item-price"><span class="currency">$</span>225</div>
+        </div>
+
+        <div class="menu-item">
+          <div class="menu-item-info">
+            <div class="menu-item-name">Sandwich brioche</div>
+            <div class="menu-item-desc">Pan brioche de la casa con pollo a la parmigiana y ensalada César. Acompañado de pasta farfalle.</div>
+          </div>
+          <div class="menu-item-price"><span class="currency">$</span>250</div>
+        </div>
+
+        <div class="menu-item">
+          <div class="menu-item-info">
+            <div class="menu-item-name">Arrachera Sonora</div>
+            <div class="menu-item-desc">Chile California verde relleno de queso sobre arrachera marinada, acompañado de chilaquiles con salsa de tu elección, guacamole y ensalada con tu aderezo favorito.</div>
+          </div>
+          <div class="menu-item-price"><span class="currency">$</span>360</div>
+        </div>
+
+        <div class="menu-item">
+          <div class="menu-item-info">
+            <div class="menu-item-name">Sartén especial</div>
+            <div class="menu-item-desc">Carne + pollo + camarón + queso gratinado + cebolla asada + nopal asado + chiles toreados + salsa habanero + salsa verde. <em>Para compartir.</em></div>
+          </div>
+          <div class="menu-item-price"><span class="currency">$</span>365</div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== SWEET — De la carta ========== -->
+  <section class="menu-section" id="sweet" style="background: linear-gradient(135deg, var(--cream) 0%, var(--cream-deep) 100%);">
+    <div class="wrap">
+      <div class="menu-section-head">
+        <span class="eyebrow">Lo más dulce de Candy Cake</span>
+        <h2><span class="script-lg script-magenta">Sweet</span></h2>
+        <p class="menu-section-lead">Pan francés artesanal, waffles especiales y nuestras versiones renovadas. Pídelos como postre o como antojo a cualquier hora.</p>
+      </div>
+
+      <div class="menu-list">
+
+        <div class="menu-item">
+          <div class="menu-item-info">
+            <div class="menu-item-name">Pan francés tradicional</div>
+            <div class="menu-item-desc">4 piezas con queso crema de la casa + caramelo + nuez + nieve de vainilla. <strong style="color: var(--magenta);">Media orden (2 piezas) $150</strong></div>
+          </div>
+          <div class="menu-item-price"><span class="currency">$</span>250</div>
+        </div>
+
+        <div class="menu-item">
+          <div class="menu-item-info">
+            <div class="menu-item-name">Nuevo pan francés</div>
+            <div class="menu-item-desc">3 piezas de pan brioche con queso crema + nutella + nuez + frutos rojos + nieve de vainilla.</div>
+          </div>
+          <div class="menu-item-price"><span class="currency">$</span>250</div>
+        </div>
+
+        <div class="menu-item">
+          <div class="menu-item-info">
+            <div class="menu-item-name">Waffle especial</div>
+            <div class="menu-item-desc">Queso crema + nutella + plátano flameado. El más pedido de la casa.</div>
+          </div>
+          <div class="menu-item-price"><span class="currency">$</span>215</div>
+        </div>
+
+        <div class="menu-item">
+          <div class="menu-item-info">
+            <div class="menu-item-name">Waffle tropical</div>
+            <div class="menu-item-desc">Kiwi + blueberry + ganache de chocolate.</div>
+          </div>
+          <div class="menu-item-price"><span class="currency">$</span>195</div>
+        </div>
+
+        <div class="menu-item">
+          <div class="menu-item-info">
+            <div class="menu-item-name">Waffle banana</div>
+            <div class="menu-item-desc">Fresa + plátano flameado + queso crema + ganache de chocolate.</div>
+          </div>
+          <div class="menu-item-price"><span class="currency">$</span>245</div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+<section class="menu-section" id="especiales" style="background: linear-gradient(135deg, var(--yellow) 0%, #FFD945 100%);">
+    <div class="wrap">
+      <div class="menu-section-head">
+        <span class="eyebrow" style="color: var(--magenta);">— 06 · Edición especial</span>
+        <h2 style="color: var(--brown);"><span class="script-lg script-magenta">Especiales</span> del menú</h2>
+        <p style="color: var(--brown);"><em>Esta edición fue creada para mejorar nuestro menú junto contigo. Tú decides qué platillos se ganan su lugar.</em></p>
+      </div>
+
+      <div class="menu-list">
+
+        <div class="menu-item" style="border-bottom-color: rgba(78,44,32,0.2);">
+          <div class="menu-item-info">
+            <div class="menu-item-name" style="color: var(--magenta);">Candy Fest</div>
+            <div class="menu-item-desc" style="color: var(--brown);">Un desayuno que lo tiene todo: pancakes con nuestra signature maple picosito, French toast, Nutella, queso crema, dulce especial, plátano, manzana, papas con chorizo, huevo revuelto, chilaquiles (salsa a elección), y bowl de chía pudding con yogurt, granola y berries frescos. <strong>¡Perfecto para compartir!</strong></div>
+            <span class="menu-item-tag heart">★ El más grande</span>
+          </div>
+          <div class="menu-item-price"><span class="currency">$</span>620</div>
+        </div>
+
+        <div class="menu-item" style="border-bottom-color: rgba(78,44,32,0.2);">
+          <div class="menu-item-info">
+            <div class="menu-item-name" style="color: var(--magenta);">Nuestra versión de chilaquiles</div>
+            <div class="menu-item-desc" style="color: var(--brown);">Chilaquiles bañados en salsa de habanero-morita, acompañados de chicharrón en salsa verde.</div>
+          </div>
+          <div class="menu-item-price"><span class="currency">$</span>210</div>
+        </div>
+
+        <div class="menu-item" style="border-bottom-color: rgba(78,44,32,0.2);">
+          <div class="menu-item-info">
+            <div class="menu-item-name" style="color: var(--magenta);">Avo Toast</div>
+            <div class="menu-item-desc" style="color: var(--brown);">Pan tostado con mascarpone, aguacate machacado con verdura, huevo revuelto, pesto, reducción balsámica y feta. Con ensalada y vinagreta dijon-limón.</div>
+          </div>
+          <div class="menu-item-price"><span class="currency">$</span>199</div>
+        </div>
+
+        <div class="menu-item" style="border-bottom-color: rgba(78,44,32,0.2);">
+          <div class="menu-item-info">
+            <div class="menu-item-name" style="color: var(--magenta);">Maple Bacon Pancakes</div>
+            <div class="menu-item-desc" style="color: var(--brown);">Pancakes esponjosos coronados con nuestra signature maple bacon picosito.</div>
+          </div>
+          <div class="menu-item-price"><span class="currency">$</span>175</div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== BEBIDAS ========== -->
+  <section class="menu-section" id="bebidas">
+    <div class="wrap">
+      <div class="menu-section-head">
+        <span class="eyebrow">— 07 · Para acompañar</span>
+        <h2><span class="script-lg script-orange">Bebidas</span> y cafetería</h2>
+        <p>Servidas todo el día. Pregunta por sabores de temporada.</p>
+      </div>
+
+      <div class="menu-list">
+
+        <div class="menu-item">
+          <div class="menu-item-info">
+            <div class="menu-item-name dish-magenta">Horchata Latte</div>
+            <div class="menu-item-desc">Espresso fresco sobre horchata cremosa con un toque inconfundible de canela. Caliente o frío. <em>Nuestra firma.</em></div>
+            <span class="menu-item-tag heart">★ Especialidad de la casa</span>
+          </div>
+          <div class="menu-item-price"><span class="currency">$</span>—</div>
+        </div>
+
+        <div class="menu-item">
+          <div class="menu-item-info">
+            <div class="menu-item-name dish-magenta">Dona Latte</div>
+            <div class="menu-item-desc">Tu latte favorito acompañado de uno de nuestros productos estrella. La combinación ideal para disfrutar cualquier momento del día.</div>
+            <span class="menu-item-tag heart">★ Nuevo signature</span>
+          </div>
+          <div class="menu-item-price"><span class="currency">$</span>—</div>
+        </div>
+
+        <div class="menu-item">
+          <div class="menu-item-info">
+            <div class="menu-item-name dish-magenta">Café de olla</div>
+            <div class="menu-item-desc">Servido en jarrito de barro. Auténtico, tradicional y delicioso.</div>
+          </div>
+          <div class="menu-item-price"><span class="currency">$</span>—</div>
+        </div>
+
+        <div class="menu-item">
+          <div class="menu-item-info">
+            <div class="menu-item-name">Espresso · Americano · Capuchino · Latte</div>
+            <div class="menu-item-desc">Café 100% mexicano de altura, molido al momento.</div>
+          </div>
+          <div class="menu-item-price"><span class="currency">$</span>—</div>
+        </div>
+
+        <div class="menu-item">
+          <div class="menu-item-info">
+            <div class="menu-item-name">Chocolate caliente</div>
+            <div class="menu-item-desc">Chocolate mexicano espumoso con canela.</div>
+          </div>
+          <div class="menu-item-price"><span class="currency">$</span>—</div>
+        </div>
+
+        <div class="menu-item">
+          <div class="menu-item-info">
+            <div class="menu-item-name">Cafés helados</div>
+            <div class="menu-item-desc">Variedad de cafés fríos con leche, hielo y opciones de saborizantes.</div>
+          </div>
+          <div class="menu-item-price"><span class="currency">$</span>—</div>
+        </div>
+
+        <div class="menu-item">
+          <div class="menu-item-info">
+            <div class="menu-item-name">Jugo de naranja natural</div>
+            <div class="menu-item-desc">Recién exprimido, sin azúcar añadida.</div>
+          </div>
+          <div class="menu-item-price"><span class="currency">$</span>—</div>
+        </div>
+
+        <div class="menu-item">
+          <div class="menu-item-info">
+            <div class="menu-item-name">Jugo verde</div>
+            <div class="menu-item-desc">Espinaca, apio, manzana verde, jengibre y limón. Recién licuado.</div>
+          </div>
+          <div class="menu-item-price"><span class="currency">$</span>—</div>
+        </div>
+
+        <div class="menu-item">
+          <div class="menu-item-info">
+            <div class="menu-item-name">Aguas frescas del día</div>
+            <div class="menu-item-desc">Jamaica, horchata, limón con chía, fresa, melón. Pregunta por los sabores.</div>
+          </div>
+          <div class="menu-item-price"><span class="currency">$</span>—</div>
+        </div>
+
+      </div>
+
+      <p style="text-align: center; margin: 3rem auto 0; font-style: italic; font-size: 0.875rem; color: var(--brown-soft); max-width: 540px;">
+        Los precios de bebidas pueden variar. Consulta la carta impresa al momento de tu visita.
+      </p>
+    </div>
+  </section>
+
+</main>
+
+<!-- ========== CTA ========== -->
+<section class="cta">
+  <div class="wrap cta-inner">
+    <span class="eyebrow">— ¿Listos para visitarnos?</span>
+    <h2>Te esperamos con la <span class="script-lg">mesa puesta</span>.</h2>
+    <p>Reserva por las tardes o ven sin reserva en la mañana.</p>
+    <div class="cta-actions">
+      <button class="btn" type="button" data-open-reserva>Reservar mesa</button>
+      <a class="btn btn-ghost" href="index.html#visita">Cómo llegar</a>
+    </div>
+  </div>
+</section>
+
+<!-- ========== FOOTER ========== -->
+<footer>
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-brand-block">
+        <img src="img/logo-on-brown.png" alt="Candy Cake" width="240">
+        <p>Pastelería boutique y desayunos artesanales en Puerto Peñasco. Endulzando mañanas desde el año 2000.</p>
+      </div>
+      <div>
+        <h4>Navegar</h4>
+        <ul>
+          <li><a href="index.html">Inicio</a></li>
+          <li><a href="menu.html">Menú</a></li>
+          <li><a href="galeria.html">Galería</a></li>
+        <li><a href="pasteles.html">Pasteles</a></li>
+          <li><a href="nosotros.html">Nosotros</a></li>
+          <li><a href="contacto.html">Contacto</a></li>
+        <li><a href="trabaja.html">Bolsa de trabajo</a></li>
+      </ul>
+      </div>
+      <div>
+        <h4>Contacto</h4>
+        <ul>
+          <li><a href="tel:+526381270505">+52 638 127 0505</a></li>
+          <li><a href="tel:+526383832673">+52 638 383 2673</a></li>
+          <li><a href="https://wa.me/5216381270505" target="_blank" rel="noopener">WhatsApp directo</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Síguenos</h4>
+        <ul>
+          <li><a href="https://www.instagram.com/candycakepco" target="_blank" rel="noopener">Instagram</a></li>
+<li><a href="https://www.facebook.com/p/Candy-Cake-100064567514767/" target="_blank" rel="noopener">Facebook</a></li>
+<li><a href="https://www.tiktok.com/@candycake_pco" target="_blank" rel="noopener">TikTok</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span id="current-year">2026</span> Candy Cake</span>
+      
+    </div>
+  </div>
+</footer>
+
+<!-- Modal (mismo del index) -->
+<div class="modal-overlay" id="reserva-modal" aria-hidden="true" role="dialog">
+  <div class="modal">
+    <button class="modal-close" aria-label="Cerrar" type="button">✕</button>
+    <div class="modal-morning" id="modal-morning" style="display: none;">
+      <div class="icon">🌅</div>
+      <h3>¡Las mañanas son sin <span class="script script-magenta">reservación</span>!</h3>
+      <p>De 7:30 a.m. a 1:00 p.m. atendemos por orden de llegada. ¡Pasa al restaurante y siéntate!</p>
+      <div style="display: flex; gap: 0.75rem; justify-content: center; margin-top: 1.5rem; flex-wrap: wrap;">
+        <a class="btn" href="https://maps.google.com/?q=Candy+Cake+Puerto+Penasco" target="_blank" rel="noopener">Cómo llegar</a>
+        <a class="btn btn-ghost" href="https://wa.me/5216381270505" target="_blank" rel="noopener">WhatsApp</a>
+      </div>
+    </div>
+    <div id="modal-form-view">
+      <span class="eyebrow">— Reservación</span>
+      <h3>Aparta tu <span class="script script-magenta">mesa</span></h3>
+      <p class="modal-sub">Reservaciones de 1:00 p.m. a 9:00 p.m.</p>
+      <form class="modal-form" id="reserva-form" autocomplete="on">
+        <div class="field"><label for="reserva-nombre">Nombre completo</label><input type="text" id="reserva-nombre" name="nombre" required></div>
+        <div class="field-row">
+          <div class="field"><label for="reserva-fecha">Fecha</label><input type="date" id="reserva-fecha" name="fecha" required></div>
+          <div class="field"><label for="reserva-hora">Hora</label><input type="time" id="reserva-hora" name="hora" min="13:00" max="20:30" step="900" required></div>
+        </div>
+        <span class="field-hint" id="reserva-hora-hint">Horario: 1:00 p.m. – 9:00 p.m.</span>
+        <div class="field-row">
+          <div class="field"><label for="reserva-personas">Personas</label>
+            <select id="reserva-personas" name="personas" required>
+              <option value="">— Selecciona —</option>
+              <option value="1">1</option><option value="2">2</option><option value="3">3</option>
+              <option value="4">4</option><option value="5">5</option><option value="6">6</option>
+              <option value="7-10">7 a 10</option><option value="10+">Más de 10</option>
+            </select></div>
+          <div class="field"><label for="reserva-ocasion">Ocasión</label>
+            <select id="reserva-ocasion" name="ocasion">
+              <option value="ninguna">— Ninguna —</option><option value="cumpleanos">Cumpleaños 🎂</option>
+              <option value="aniversario">Aniversario 💐</option><option value="familiar">Familiar 👨‍👩‍👧</option>
+              <option value="negocios">Negocios 💼</option><option value="otra">Otra</option>
+            </select></div>
+        </div>
+        <div class="field"><label for="reserva-notas">Notas</label><textarea id="reserva-notas" name="notas"></textarea></div>
+        <button type="submit" class="btn">Enviar reservación por WhatsApp</button>
+      </form>
+    </div>
+  </div>
+</div>
+
+<script src="js/main.js"></script>
+<script src="js/lang.js"></script>
+
+  <!-- Tidio Chat - Candy Cake -->
+  <script src="//code.tidio.co/adsdjvh4ahqqixcpvxefsosqifmt33vm.js" async></script>
+</body>
+<script>'undefined'=== typeof _trfq || (window._trfq = []);'undefined'=== typeof _trfd && (window._trfd=[]),_trfd.push({'tccl.baseHost':'secureserver.net'},{'ap':'cpsh-oh'},{'server':'p3plzcpnl506867'},{'dcenter':'p3'},{'cp_id':'10487683'},{'cp_cl':'8'}) // Monitoring performance to make your website faster. If you want to opt-out, please contact web hosting support.</script><script src='https://img1.wsimg.com/traffic-assets/js/tccl.min.js'></script></html>

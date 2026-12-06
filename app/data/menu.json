@@ -1,0 +1,1914 @@
+{
+  "categories": [
+    {
+      "slug": "desayunos",
+      "name_es": "Desayunos",
+      "name_en": "Breakfast",
+      "note_es": "Recetas sonorenses servidas con frijoles refritos y papas de la casa. Horario: 8:00 a.m. a 1:00 p.m.",
+      "note_en": "Sonoran recipes served with refried beans and our house potatoes. Served 8:00 a.m. to 1:00 p.m.",
+      "items": [
+        {
+          "name_es": "Huevos divorciados",
+          "name_en": "Huevos Divorciados",
+          "desc_es": "Exquisitos huevos estrellados en tortilla, bañados en salsa verde con un toque de crema y salsa ranchera. Con papa de la casa y frijoles.",
+          "desc_en": "Sunny-side-up eggs on tortillas, smothered in salsa verde and ranchera sauce with a touch of cream. With house potatoes and beans.",
+          "price": 165,
+          "variants": [],
+          "badge": null,
+          "avail_days": null,
+          "avail_from": "08:00",
+          "avail_to": "13:00",
+          "image": null
+        },
+        {
+          "name_es": "Huevos a la mexicana",
+          "name_en": "Mexican-Style Scrambled Eggs",
+          "desc_es": "— Estilo Candy Cake — Morrones con un toque de cebolla y queso monterrey jack sobre huevo revuelto. Con salchicha italiana, salsa a su elección, frijoles y papa.",
+          "desc_en": "Candy Cake style: sweet peppers and a hint of onion over scrambled eggs, topped with Monterey Jack. With Italian sausage, your choice of salsa, beans and potatoes.",
+          "price": 205,
+          "variants": [],
+          "badge": "favorito",
+          "avail_days": null,
+          "avail_from": "08:00",
+          "avail_to": "13:00",
+          "image": null
+        },
+        {
+          "name_es": "Huevos al gusto",
+          "name_en": "Eggs Your Way",
+          "desc_es": "Huevo revuelto o estrellado con vegetales o carnes frías (salchicha, jamón, chorizo, tocino o salchicha italiana). Con salsa a elección, papa y frijoles.",
+          "desc_en": "Scrambled or sunny-side up, with veggies or your pick of breakfast meats (sausage, ham, chorizo, bacon or Italian sausage). With your choice of salsa, potatoes and beans. Or make it machaca, our Sonoran shredded dried beef.",
+          "price": 159,
+          "variants": [
+            {
+              "label_es": "Al gusto",
+              "label_en": "Your way",
+              "price": 159
+            },
+            {
+              "label_es": "Machaca con verdura y huevo",
+              "label_en": "Machaca with veggies and egg",
+              "price": 205
+            },
+            {
+              "label_es": "Machaca con verdura",
+              "label_en": "Machaca with veggies",
+              "price": 205
+            }
+          ],
+          "badge": null,
+          "avail_days": null,
+          "avail_from": "08:00",
+          "avail_to": "13:00",
+          "image": null
+        },
+        {
+          "name_es": "Arrachera Sonora",
+          "name_en": "Arrachera Sonora",
+          "desc_es": "Arrachera marinada, chile relleno de queso, chilaquiles, panela fresca, huevo, aguacate, frijolitos y papa de la casa. Nuestro platillo más completo.",
+          "desc_en": "Marinated skirt steak (arrachera), a cheese-stuffed chile, chilaquiles, fresh panela cheese, egg, avocado, beans and house potatoes. Our heartiest, most loaded plate.",
+          "price": 355,
+          "variants": [],
+          "badge": "signature",
+          "avail_days": null,
+          "avail_from": "08:00",
+          "avail_to": "13:00",
+          "image": "/img/g-arrachera-completa.jpg"
+        },
+        {
+          "name_es": "Grand Slam",
+          "name_en": "Grand Slam",
+          "desc_es": "Pan cakes, salchicha italiana, tocino, huevo revuelto, fruta de temporada y papa de la casa.",
+          "desc_en": "Pancakes, Italian sausage, bacon, scrambled eggs, seasonal fruit and house potatoes.",
+          "price": 289,
+          "variants": [],
+          "badge": "favorito",
+          "avail_days": null,
+          "avail_from": "08:00",
+          "avail_to": "13:00",
+          "image": null
+        },
+        {
+          "name_es": "Combinación mexicana",
+          "name_en": "Mexican Combo",
+          "desc_es": "Chilaquiles con salsa de su elección, dos huevos estrellados y machaca con verdura. Con rajas de aguacate, papa y frijoles.",
+          "desc_en": "Chilaquiles in your choice of salsa, two sunny-side-up eggs and machaca (Sonoran shredded dried beef) with veggies. With sliced avocado, potatoes and beans.",
+          "price": 245,
+          "variants": [
+            {
+              "label_es": "Clásica",
+              "label_en": "Classic",
+              "price": 245
+            },
+            {
+              "label_es": "Con arrachera y verdura",
+              "label_en": "With skirt steak and veggies",
+              "price": 255
+            }
+          ],
+          "badge": "favorito",
+          "avail_days": null,
+          "avail_from": "08:00",
+          "avail_to": "13:00",
+          "image": null
+        },
+        {
+          "name_es": "Chilaquiles",
+          "name_en": "Chilaquiles",
+          "desc_es": "Crujiente tortilla en salsa de su elección con queso gratinado, cremas de cilantro y cebolla asada. Con papa y frijoles. Salsas: roja, habanero-morita, verde, chipotle con crema chipotle.",
+          "desc_en": "Crispy tortilla chips simmered in your choice of salsa, topped with melted cheese, cilantro cream and grilled onion. With potatoes and beans. Salsas: red, habanero-morita, green, or chipotle with chipotle cream.",
+          "price": 115,
+          "variants": [
+            {
+              "label_es": "Sencillos",
+              "label_en": "Plain",
+              "price": 115
+            },
+            {
+              "label_es": "Con huevo",
+              "label_en": "With egg",
+              "price": 150
+            },
+            {
+              "label_es": "Con pechuga de pollo",
+              "label_en": "With chicken breast",
+              "price": 199
+            },
+            {
+              "label_es": "Con machaca",
+              "label_en": "With machaca",
+              "price": 210
+            },
+            {
+              "label_es": "Con arrachera y verdura",
+              "label_en": "With skirt steak and veggies",
+              "price": 220
+            },
+            {
+              "label_es": "Con birria",
+              "label_en": "With birria",
+              "price": 210
+            },
+            {
+              "label_es": "Con chorizo, papa y queso gratinado",
+              "label_en": "With chorizo, potato and melted cheese",
+              "price": 199
+            },
+            {
+              "label_es": "Con camarón y queso gratinado",
+              "label_en": "With shrimp and melted cheese",
+              "price": 275
+            }
+          ],
+          "badge": "favorito",
+          "avail_days": null,
+          "avail_from": "08:00",
+          "avail_to": "13:00",
+          "image": null
+        },
+        {
+          "name_es": "Pan de elote",
+          "name_en": "Pan de Elote",
+          "desc_es": "Receta tradicional con panela, chile California y poblano asados, bañado en crema especial de la casa. Con frijol y huevo revuelto con tocino y espárrago.",
+          "desc_en": "Our pan de elote (tender Mexican sweet corn bread), made the traditional way with panela cheese and roasted California and poblano chiles, bathed in our special house cream. With beans and scrambled eggs with bacon and asparagus.",
+          "price": 275,
+          "variants": [],
+          "badge": null,
+          "avail_days": null,
+          "avail_from": "08:00",
+          "avail_to": "13:00",
+          "image": "/img/g-pan-elote.jpg"
+        },
+        {
+          "name_es": "Mollete Candy Cake",
+          "name_en": "Mollete Candy Cake",
+          "desc_es": "Pan hecho en casa con frijoles, chorizo, jamón, queso gratinado y un toque de salsa roja. Con salsa bandera de la casa.",
+          "desc_en": "An open-faced classic: house-baked bread topped with beans, chorizo, ham, melted cheese and a touch of red salsa. With our house salsa bandera (fresh pico de gallo).",
+          "price": 130,
+          "variants": [
+            {
+              "label_es": "Sencillo",
+              "label_en": "Plain",
+              "price": 130
+            },
+            {
+              "label_es": "Con dos huevos estrellados",
+              "label_en": "With two sunny-side-up eggs",
+              "price": 165
+            },
+            {
+              "label_es": "Con dos huevos y aguacate",
+              "label_en": "With two eggs and avocado",
+              "price": 199
+            }
+          ],
+          "badge": null,
+          "avail_days": null,
+          "avail_from": "08:00",
+          "avail_to": "13:00",
+          "image": null
+        },
+        {
+          "name_es": "Emparedado clásico",
+          "name_en": "Classic Breakfast Sandwich",
+          "desc_es": "Pan de la casa con jamón, tocino, queso gratinado y aderezo picosito. Con papa de la casa.",
+          "desc_en": "House bread with ham, bacon, melted cheese and a zesty, spicy dressing. With house potatoes.",
+          "price": 115,
+          "variants": [],
+          "badge": null,
+          "avail_days": null,
+          "avail_from": "08:00",
+          "avail_to": "13:00",
+          "image": null
+        },
+        {
+          "name_es": "Emparedado Mike",
+          "name_en": "The Mike Sandwich",
+          "desc_es": "Pan de la casa con pollo, jamón, tocino, tomate, espinaca, chile güerito y cebolla salteados en aceite de ajo, queso crema, queso monterrey jack y aderezo. Con aguacate y papa.",
+          "desc_en": "House bread with chicken, ham, bacon, tomato, spinach, güero chile and onion sautéed in garlic oil, cream cheese, Monterey Jack and dressing. With avocado and potatoes.",
+          "price": 225,
+          "variants": [],
+          "badge": null,
+          "avail_days": null,
+          "avail_from": "08:00",
+          "avail_to": "13:00",
+          "image": null
+        },
+        {
+          "name_es": "Sandwich de birria",
+          "name_en": "Birria Sandwich",
+          "desc_es": "Pan brioche, birria, queso monterrey jack, cebolla y habanero curtido.",
+          "desc_en": "Brioche bun piled with birria (slow-braised, richly spiced meat), Monterey Jack, onion and pickled habanero.",
+          "price": 199,
+          "variants": [],
+          "badge": null,
+          "avail_days": null,
+          "avail_from": "08:00",
+          "avail_to": "13:00",
+          "image": null
+        },
+        {
+          "name_es": "Emparedado de huevo",
+          "name_en": "Egg Sandwich",
+          "desc_es": "Pan de la casa con jamón, tocino, queso gratinado, torta de huevo, aderezo picosito y salsa ranchera. Con papa.",
+          "desc_en": "House bread with ham, bacon, melted cheese, a fluffy egg patty, spicy dressing and ranchera sauce. With potatoes.",
+          "price": 175,
+          "variants": [],
+          "badge": null,
+          "avail_days": null,
+          "avail_from": "08:00",
+          "avail_to": "13:00",
+          "image": null
+        },
+        {
+          "name_es": "Emparedado especial",
+          "name_en": "Special Sandwich",
+          "desc_es": "Pan de la casa con chile verde y cebolla salteados en aceite de ajo y un toque de paprika, jamón, tocino, queso gratinado, espinaca, rajas de aguacate y aderezo. Con papa.",
+          "desc_en": "House bread with green chile and onion sautéed in garlic oil with a pinch of paprika, ham, bacon, melted cheese, spinach, sliced avocado and dressing. With potatoes.",
+          "price": 165,
+          "variants": [],
+          "badge": null,
+          "avail_days": null,
+          "avail_from": "08:00",
+          "avail_to": "13:00",
+          "image": null
+        }
+      ]
+    },
+    {
+      "slug": "omelettes",
+      "name_es": "Omelettes",
+      "name_en": "Omelettes",
+      "note_es": "Tortilla crujiente con queso gratinado. Lo recomendamos con las dos salsas.",
+      "note_en": "Crispy tortilla with melted cheese. We recommend it with both salsas.",
+      "items": [
+        {
+          "name_es": "Omelette de la casa",
+          "name_en": "House Omelette",
+          "desc_es": "Tocino, chorizo, jamón y salchicha bañado en salsa ranchera. Con papa y frijoles.",
+          "desc_en": "Bacon, chorizo, ham and sausage, smothered in ranchera sauce. With potatoes and beans.",
+          "price": 199,
+          "variants": [
+            {
+              "label_es": "Clásico",
+              "label_en": "Classic",
+              "price": 199
+            },
+            {
+              "label_es": "Con salchicha italiana",
+              "label_en": "With Italian sausage",
+              "price": 210
+            }
+          ],
+          "badge": "favorito",
+          "avail_days": null,
+          "avail_from": null,
+          "avail_to": null,
+          "image": null
+        },
+        {
+          "name_es": "Omelette abuelita",
+          "name_en": "Grandma's Omelette",
+          "desc_es": "Las famosas rajas con crema de la abuelita (chile asado y elote) con pollo y queso gratinado. Con papa y frijoles.",
+          "desc_en": "Grandma's famous rajas con crema (roasted chile strips and corn in cream) with chicken and melted cheese. With potatoes and beans.",
+          "price": 245,
+          "variants": [],
+          "badge": "favorito",
+          "avail_days": null,
+          "avail_from": null,
+          "avail_to": null,
+          "image": null
+        },
+        {
+          "name_es": "Omelette chilaquiles",
+          "name_en": "Chilaquiles Omelette",
+          "desc_es": "Tortilla crujiente con salsa de elección (roja o verde) y queso gratinado, bañado en su misma salsa con crema de cilantro y cebolla asada. \"Lo recomendamos con las dos salsas\".",
+          "desc_en": "Crispy tortilla chips in your choice of salsa (red or green) with melted cheese, smothered in more of the same salsa with cilantro cream and grilled onion. We recommend it with both salsas!",
+          "price": 189,
+          "variants": [],
+          "badge": "favorito",
+          "avail_days": null,
+          "avail_from": null,
+          "avail_to": null,
+          "image": null
+        },
+        {
+          "name_es": "Omelette carmelita",
+          "name_en": "Carmelita Omelette",
+          "desc_es": "Chorizo, chile morrón, cebolla, queso crema, salsa especial de la casa, tocino, cebollín y crema agria. Con chilaquiles mixtos.",
+          "desc_en": "Chorizo, bell pepper, onion, cream cheese, special house sauce, bacon, chives and sour cream. With chilaquiles in both red and green salsa.",
+          "price": 299,
+          "variants": [],
+          "badge": null,
+          "avail_days": null,
+          "avail_from": null,
+          "avail_to": null,
+          "image": null
+        },
+        {
+          "name_es": "Omelette al gusto",
+          "name_en": "Build-Your-Own Omelette",
+          "desc_es": "Elige tres ingredientes, incluye queso y salsa: chile poblano, cebolla cambray, tomate, jamón, chorizo, tocino, salchicha, nopal, salchicha italiana, champiñón, espinaca o chile morrón.",
+          "desc_en": "Pick three fillings, cheese and salsa included: poblano chile, green onion, tomato, ham, chorizo, bacon, sausage, nopal (cactus), Italian sausage, mushroom, spinach or bell pepper.",
+          "price": 205,
+          "variants": [
+            {
+              "label_es": "Clásico",
+              "label_en": "Classic",
+              "price": 205
+            },
+            {
+              "label_es": "Con queso crema, panela o parmesano",
+              "label_en": "With cream cheese, panela or Parmesan",
+              "price": 215
+            }
+          ],
+          "badge": null,
+          "avail_days": null,
+          "avail_from": null,
+          "avail_to": null,
+          "image": null
+        },
+        {
+          "name_es": "Omelette de machaca",
+          "name_en": "Machaca Omelette",
+          "desc_es": "Machaca con verduras y queso gratinado, bañado en salsa verde con chile poblano asado y crema de aguacate. Con papa y frijoles.",
+          "desc_en": "Machaca (Sonoran shredded dried beef) with veggies and melted cheese, smothered in salsa verde with roasted poblano and avocado cream. With potatoes and beans.",
+          "price": 225,
+          "variants": [],
+          "badge": null,
+          "avail_days": null,
+          "avail_from": null,
+          "avail_to": null,
+          "image": null
+        },
+        {
+          "name_es": "Especial de la casa",
+          "name_en": "House Special",
+          "desc_es": "Huevos estrellados o estilo omelette con chile poblano asado, espinaca y cebolla salteados, queso, jamón, tocino y un toque de nuestras salsas (verde, roja y ranchera) sobre english muffin. Con papa.",
+          "desc_en": "Sunny-side-up or omelette-style eggs with roasted poblano, sautéed spinach and onion, cheese, ham, bacon and a splash of our salsas (green, red and ranchera) on an English muffin. With potatoes.",
+          "price": 199,
+          "variants": [],
+          "badge": null,
+          "avail_days": null,
+          "avail_from": null,
+          "avail_to": null,
+          "image": null
+        },
+        {
+          "name_es": "Omelette pararosa",
+          "name_en": "Pararosa Omelette",
+          "desc_es": "Camarones con verdura, queso parmesano, cocinados en crema con un toque de salsa pomodoro. ¡Combinación perfecta! Con ensalada de la casa.",
+          "desc_en": "Shrimp and veggies with Parmesan, cooked in cream with a touch of pomodoro sauce. A perfect match! With house salad.",
+          "price": 285,
+          "variants": [],
+          "badge": null,
+          "avail_days": null,
+          "avail_from": null,
+          "avail_to": null,
+          "image": null
+        },
+        {
+          "name_es": "Omelette de camarones",
+          "name_en": "Shrimp Omelette",
+          "desc_es": "Camarones con verdura flameados y cocinados en salsa verde con queso gratinado, bañado en salsa ranchera y crema. Con papa y frijoles.",
+          "desc_en": "Shrimp and veggies, flambéed and simmered in salsa verde with melted cheese, then smothered in ranchera sauce and cream. With potatoes and beans.",
+          "price": 275,
+          "variants": [],
+          "badge": null,
+          "avail_days": null,
+          "avail_from": null,
+          "avail_to": null,
+          "image": null
+        },
+        {
+          "name_es": "Joe's omelette",
+          "name_en": "Joe's Omelette",
+          "desc_es": "Espinaca, cebolla y champiñón salteados en aceite de ajo, con un toque de queso gratinado. Bañado en salsa roja y verde. Con papa y frijoles.",
+          "desc_en": "Spinach, onion and mushrooms sautéed in garlic oil with a touch of melted cheese. Topped with red and green salsa. With potatoes and beans.",
+          "price": 189,
+          "variants": [],
+          "badge": null,
+          "avail_days": null,
+          "avail_from": null,
+          "avail_to": null,
+          "image": null
+        }
+      ]
+    },
+    {
+      "slug": "hot-cakes",
+      "name_es": "Hot cakes, waffles y pan francés",
+      "name_en": "Hotcakes, waffles & French toast",
+      "note_es": "Elige tus ingredientes: plátano, manzana, papaya, melón, jamón, tocino, cajeta, chocolate, nutella, queso crema, mermelada, crema batida o crema de frutas.",
+      "note_en": "Pick your toppings: banana, apple, papaya, cantaloupe, ham, bacon, cajeta (goat milk caramel), chocolate, Nutella, cream cheese, jam, whipped cream or fruit cream.",
+      "items": [
+        {
+          "name_es": "Hot cakes",
+          "name_en": "Hotcakes",
+          "desc_es": "Orden de dos hot cakes con dos ingredientes a elegir.",
+          "desc_en": "A stack of two hotcakes with two toppings of your choice.",
+          "price": 99,
+          "variants": [
+            {
+              "label_es": "Sencillos",
+              "label_en": "Plain",
+              "price": 99
+            },
+            {
+              "label_es": "Plátano flameado / caramelizado",
+              "label_en": "Flambéed or caramelized banana",
+              "price": 175
+            },
+            {
+              "label_es": "Con nieve",
+              "label_en": "With ice cream",
+              "price": 175
+            }
+          ],
+          "badge": null,
+          "avail_days": null,
+          "avail_from": null,
+          "avail_to": null,
+          "image": null
+        },
+        {
+          "name_es": "Recomendación del chef",
+          "name_en": "Chef's Pick",
+          "desc_es": "Con frosting de chocolate hecho en casa, queso crema especial y plátano flameado.",
+          "desc_en": "Topped with homemade chocolate frosting, our special cream cheese and flambéed banana.",
+          "price": 235,
+          "variants": [],
+          "badge": "signature",
+          "avail_days": null,
+          "avail_from": null,
+          "avail_to": null,
+          "image": null
+        },
+        {
+          "name_es": "Waffles",
+          "name_en": "Waffles",
+          "desc_es": "Elige tus dos ingredientes preferidos.",
+          "desc_en": "Pick your two favorite toppings.",
+          "price": 89,
+          "variants": [
+            {
+              "label_es": "Sencillo",
+              "label_en": "Plain",
+              "price": 89
+            },
+            {
+              "label_es": "Plátano flameado / caramelizado",
+              "label_en": "Flambéed or caramelized banana",
+              "price": 150
+            },
+            {
+              "label_es": "Con nieve de vainilla, fresa o chocolate",
+              "label_en": "With vanilla, strawberry or chocolate ice cream",
+              "price": 150
+            }
+          ],
+          "badge": null,
+          "avail_days": null,
+          "avail_from": null,
+          "avail_to": null,
+          "image": null
+        },
+        {
+          "name_es": "Waffle Mickey",
+          "name_en": "Waffle Mickey",
+          "desc_es": "Huevo revuelto, tiras de tocino, plátano y piña. El favorito de los niños.",
+          "desc_en": "Scrambled eggs, bacon strips, banana and pineapple. A kids' favorite.",
+          "price": 175,
+          "variants": [],
+          "badge": "ninos",
+          "avail_days": null,
+          "avail_from": null,
+          "avail_to": null,
+          "image": "/img/g-waffle-mickey.jpg"
+        },
+        {
+          "name_es": "Pan francés",
+          "name_en": "French Toast",
+          "desc_es": "Pan de la casa espolvoreado con azúcares y canela, un toque de queso crema, caramelo y nieve de vainilla.",
+          "desc_en": "House bread dusted with sugar and cinnamon, with a touch of cream cheese, caramel and vanilla ice cream.",
+          "price": 250,
+          "variants": [
+            {
+              "label_es": "Orden completa",
+              "label_en": "Full order",
+              "price": 250
+            },
+            {
+              "label_es": "Media orden",
+              "label_en": "Half order",
+              "price": 145
+            }
+          ],
+          "badge": null,
+          "avail_days": null,
+          "avail_from": null,
+          "avail_to": null,
+          "image": "/img/g-pan-frances-famoso.jpg"
+        },
+        {
+          "name_es": "Pan francés Brioche",
+          "name_en": "Brioche French Toast",
+          "desc_es": "Pan brioche de la casa, queso crema, nutella, frutos rojos, nuez y nieve de vainilla.",
+          "desc_en": "Our house-baked brioche with cream cheese, Nutella, mixed berries, pecans and vanilla ice cream.",
+          "price": 250,
+          "variants": [],
+          "badge": "signature",
+          "avail_days": null,
+          "avail_from": null,
+          "avail_to": null,
+          "image": null
+        },
+        {
+          "name_es": "Candy Lover",
+          "name_en": "Candy Lover",
+          "desc_es": "Nuestro nuevo pan francés + chilaquiles + huevo revuelto + tocino. La combinación dulce/salado más pedida.",
+          "desc_en": "Our new French toast + chilaquiles + scrambled eggs + bacon. Our most-ordered sweet-and-savory combo.",
+          "price": 320,
+          "variants": [],
+          "badge": "signature",
+          "avail_days": null,
+          "avail_from": null,
+          "avail_to": null,
+          "image": "/img/g-candy-lover.jpg"
+        },
+        {
+          "name_es": "Mr. Envuelto (Burrito)",
+          "name_en": "Mr. Envuelto (Burrito)",
+          "desc_es": "Machaca con verdura y huevo, cebolla y chile poblano asado, queso monterrey jack gratinado y papa, envuelto en tortilla de harina. Con salsa verde y frijoles.",
+          "desc_en": "Machaca with veggies and egg, onion, roasted poblano, melted Monterey Jack and potatoes, all wrapped in a flour tortilla. With salsa verde and beans.",
+          "price": 165,
+          "variants": [],
+          "badge": null,
+          "avail_days": null,
+          "avail_from": null,
+          "avail_to": null,
+          "image": null
+        },
+        {
+          "name_es": "Beignet",
+          "name_en": "Beignet",
+          "desc_es": "Dona glaseada con combinación de cremas, jamón y jalapeño. ¡Riquísima explosión de sabores!",
+          "desc_en": "Glazed donut with a blend of cream fillings, ham and jalapeño. A delicious explosion of flavor!",
+          "price": 65,
+          "variants": [],
+          "badge": null,
+          "avail_days": null,
+          "avail_from": null,
+          "avail_to": null,
+          "image": null
+        },
+        {
+          "name_es": "Fruta de temporada",
+          "name_en": "Seasonal Fruit",
+          "desc_es": "Acompañada con yoghurt natural, granola y miel de abeja.",
+          "desc_en": "Served with plain yogurt, granola and honey.",
+          "price": 150,
+          "variants": [],
+          "badge": "ligero",
+          "avail_days": null,
+          "avail_from": null,
+          "avail_to": null,
+          "image": null
+        },
+        {
+          "name_es": "Avena Juanita",
+          "name_en": "Juanita's Oatmeal",
+          "desc_es": "Avena con un toque de crema de trigo y manzana. Endúlzala con splenda, azúcar mascabado, miel o lechera.",
+          "desc_en": "Oatmeal with a touch of cream of wheat and apple. Sweeten it with Splenda, brown sugar, honey or sweetened condensed milk.",
+          "price": 145,
+          "variants": [],
+          "badge": null,
+          "avail_days": null,
+          "avail_from": null,
+          "avail_to": null,
+          "image": null
+        }
+      ]
+    },
+    {
+      "slug": "hamburguesas",
+      "name_es": "Hamburguesas signature",
+      "name_en": "Signature burgers",
+      "note_es": "Pan artesanal recién horneado en casa. Tres variedades exclusivas del fin de semana. Solo sábados y domingos, de 1:00 p.m. a 9:00 p.m.",
+      "note_en": "Artisan buns baked fresh in-house. Three burgers you can only get on the weekend. Saturdays and Sundays only, 1:00 to 9:00 p.m.",
+      "items": [
+        {
+          "name_es": "La Argentina",
+          "name_en": "La Argentina",
+          "desc_es": "Pan artesanal con carne de la casa cocinada al chimichurri, baconesa (opcional), chorizo español, tiras crujientes de papa frita, cebolla doradita, tomate asado y hojas frescas de espinaca.",
+          "desc_en": "Artisan bun with our house patty cooked in chimichurri, baconnaise (optional), Spanish chorizo, crispy shoestring potatoes, golden fried onions, roasted tomato and fresh spinach leaves.",
+          "price": 260,
+          "variants": [],
+          "badge": null,
+          "avail_days": "sat,sun",
+          "avail_from": "13:00",
+          "avail_to": "21:00",
+          "image": null
+        },
+        {
+          "name_es": "La Sonora",
+          "name_en": "La Sonora",
+          "desc_es": "Pan artesanal con carne de la casa, baconesa (opcional), tiras de tocino, mezcla de cebolla, chile California y champiñones salteados, guacamole, queso Monterey Jack gratinado, lechuga y tomate frescos.",
+          "desc_en": "Artisan bun with our house patty, baconnaise (optional), bacon strips, sautéed onion, California chile and mushrooms, guacamole, melted Monterey Jack, crisp lettuce and fresh tomato.",
+          "price": 260,
+          "variants": [],
+          "badge": null,
+          "avail_days": "sat,sun",
+          "avail_from": "13:00",
+          "avail_to": "21:00",
+          "image": null
+        },
+        {
+          "name_es": "La Candy Cake",
+          "name_en": "La Candy Cake",
+          "desc_es": "Pan artesanal con jugosa carne de la casa, baconesa (opcional), mezcla de cebolla y champiñones salteados, tiras de tocino y queso Monterey Jack, finalizada al calor sobre nuestra salsa especial de queso cheddar.",
+          "desc_en": "Artisan bun with a juicy house patty, baconnaise (optional), sautéed onion and mushrooms, bacon strips and Monterey Jack, served on a warm pool of our special cheddar cheese sauce.",
+          "price": 270,
+          "variants": [],
+          "badge": "signature",
+          "avail_days": "sat,sun",
+          "avail_from": "13:00",
+          "avail_to": "21:00",
+          "image": null
+        }
+      ]
+    },
+    {
+      "slug": "lunch",
+      "name_es": "Lunch y cena",
+      "name_en": "Lunch & dinner",
+      "note_es": "Platillos de autor para almuerzo, comida o cena. Horario: 1:00 p.m. a 9:00 p.m.",
+      "note_en": "Chef-crafted plates for lunch, a late afternoon bite or dinner. Served 1:00 to 9:00 p.m.",
+      "items": [
+        {
+          "name_es": "Arrachera de la Casa",
+          "name_en": "House Skirt Steak",
+          "desc_es": "Jugosa arrachera bañada en salsa obscura de la casa con champiñones, servida sobre papas trufadas con un toque de parmesano. Al estilo Candy Cake.",
+          "desc_en": "Juicy skirt steak in our dark house sauce with mushrooms, served over truffled potatoes with a touch of Parmesan. Candy Cake style.",
+          "price": 399,
+          "variants": [],
+          "badge": "signature",
+          "avail_days": null,
+          "avail_from": "13:00",
+          "avail_to": "21:00",
+          "image": null
+        },
+        {
+          "name_es": "Pasta Stroganoff",
+          "name_en": "Pasta Stroganoff",
+          "desc_es": "Pasta farfalle con salsa oscura de la casa, trozos de arrachera, champiñones y cebolla.",
+          "desc_en": "Farfalle in our dark house sauce with tender pieces of skirt steak, mushrooms and onion.",
+          "price": 370,
+          "variants": [],
+          "badge": null,
+          "avail_days": null,
+          "avail_from": "13:00",
+          "avail_to": "21:00",
+          "image": null
+        },
+        {
+          "name_es": "Pollo Caprese",
+          "name_en": "Chicken Caprese",
+          "desc_es": "Pollo marinado con pesto de albahaca del huerto, gratinado con mozzarella y coronado con tomate cherry y cebollín al vino blanco, sobre puré de coliflor. Con ensalada verde, pasta y vinagreta de cilantro.",
+          "desc_en": "Chicken marinated in garden basil pesto, topped with melted mozzarella, cherry tomatoes and chives sautéed in white wine, over cauliflower purée. With green salad, pasta and cilantro vinaigrette.",
+          "price": 390,
+          "variants": [],
+          "badge": null,
+          "avail_days": null,
+          "avail_from": "13:00",
+          "avail_to": "21:00",
+          "image": null
+        },
+        {
+          "name_es": "Pasta con Salmón",
+          "name_en": "Salmon Pasta",
+          "desc_es": "Pasta fetuccini con salsa de vino blanco, alcaparras y limón, cocinada con salmón.",
+          "desc_en": "Fettuccine in a white wine, caper and lemon sauce, cooked with salmon.",
+          "price": 360,
+          "variants": [],
+          "badge": null,
+          "avail_days": null,
+          "avail_from": "13:00",
+          "avail_to": "21:00",
+          "image": null
+        },
+        {
+          "name_es": "Ensalada con Salmón",
+          "name_en": "Salmon Salad",
+          "desc_es": "Filete de salmón a la plancha acompañado de ensalada tropical con vinagreta de frutos rojos.",
+          "desc_en": "Grilled salmon fillet with a tropical salad and berry vinaigrette.",
+          "price": 350,
+          "variants": [],
+          "badge": "ligero",
+          "avail_days": null,
+          "avail_from": "13:00",
+          "avail_to": "21:00",
+          "image": null
+        },
+        {
+          "name_es": "Avo Toast con Salmón",
+          "name_en": "Salmon Avo Toast",
+          "desc_es": "Pan de la casa tostado con queso mascarpone, aguacate machacado con verdura, salmón marinado, pesto, reducción balsámica y queso feta. Con ensalada y vinagreta dijon-limón.",
+          "desc_en": "Toasted house bread with mascarpone, smashed avocado with veggies, marinated salmon, pesto, balsamic reduction and feta. With salad and lemon-Dijon vinaigrette.",
+          "price": 250,
+          "variants": [],
+          "badge": null,
+          "avail_days": null,
+          "avail_from": "13:00",
+          "avail_to": "21:00",
+          "image": null
+        },
+        {
+          "name_es": "Sándwich Búfalo-Ajo",
+          "name_en": "Garlic Buffalo Sandwich",
+          "desc_es": "Pan brioche con pollo empanizado, salsa búfalo con ajo, queso Monterey Jack y lechuga con aderezo ranch. Con papas gajo.",
+          "desc_en": "Brioche bun with breaded chicken, garlicky buffalo sauce, Monterey Jack and lettuce with ranch. With potato wedges.",
+          "price": 225,
+          "variants": [],
+          "badge": null,
+          "avail_days": null,
+          "avail_from": "13:00",
+          "avail_to": "21:00",
+          "image": null
+        },
+        {
+          "name_es": "Pan Francés \"Dulce de Leche\"",
+          "name_en": "Dulce de Leche French Toast",
+          "desc_es": "Pan brioche de la casa con dulce de leche, queso mascarpone, dulce especial, plátano flameado y crumble.",
+          "desc_en": "House brioche with dulce de leche, mascarpone, our special sweet topping, flambéed banana and crumble.",
+          "price": 165,
+          "variants": [],
+          "badge": null,
+          "avail_days": null,
+          "avail_from": "13:00",
+          "avail_to": "21:00",
+          "image": null
+        },
+        {
+          "name_es": "Papas Especiales",
+          "name_en": "Loaded Potato Wedges",
+          "desc_es": "Papas gajo fritas bañadas en salsa especial de queso cheddar, con crema agria, tocino y cebollín.",
+          "desc_en": "Crispy potato wedges smothered in our special cheddar cheese sauce, with sour cream, bacon and chives.",
+          "price": 145,
+          "variants": [],
+          "badge": null,
+          "avail_days": null,
+          "avail_from": "13:00",
+          "avail_to": "21:00",
+          "image": null
+        },
+        {
+          "name_es": "Orden de Maple Bacon",
+          "name_en": "Side of Maple Bacon",
+          "desc_es": "Receta especial de la casa: tocino con maple picosito.",
+          "desc_en": "A house special: bacon glazed with spicy maple.",
+          "price": 85,
+          "variants": [],
+          "badge": null,
+          "avail_days": null,
+          "avail_from": "13:00",
+          "avail_to": "21:00",
+          "image": null
+        },
+        {
+          "name_es": "Rajas con elote y pollo",
+          "name_en": "Rajas with Corn and Chicken",
+          "desc_es": "Una deliciosa combinación de nuestras famosas rajas con elote en crema y pollo. Acompañado de frijoles y papas de la casa.",
+          "desc_en": "A delicious mix of our famous rajas (roasted chile strips) with creamy corn and chicken. Served with beans and house potatoes.",
+          "price": null,
+          "variants": [],
+          "badge": "favorito",
+          "avail_days": null,
+          "avail_from": "13:00",
+          "avail_to": "21:00",
+          "image": null
+        }
+      ]
+    },
+    {
+      "slug": "pastas",
+      "name_es": "Pastas",
+      "name_en": "Pastas",
+      "note_es": "Recetas italianas con un giro Candy Cake. Todas se pueden pedir solas o con pollo / camarón.",
+      "note_en": "Italian recipes with a Candy Cake twist. Order any of them on their own or with chicken or shrimp.",
+      "items": [
+        {
+          "name_es": "Linguine Di Mari vodka",
+          "name_en": "Linguine Di Mari Vodka",
+          "desc_es": "Salsa de la casa + toque de pesto + tocino + espinaca + champiñón.",
+          "desc_en": "House sauce + a touch of pesto + bacon + spinach + mushrooms.",
+          "price": 199,
+          "variants": [
+            {
+              "label_es": "Sola",
+              "label_en": "Plain",
+              "price": 199
+            },
+            {
+              "label_es": "Con pollo",
+              "label_en": "With chicken",
+              "price": 250
+            },
+            {
+              "label_es": "Con camarón",
+              "label_en": "With shrimp",
+              "price": 315
+            }
+          ],
+          "badge": null,
+          "avail_days": null,
+          "avail_from": null,
+          "avail_to": null,
+          "image": null
+        },
+        {
+          "name_es": "Fettuccini Alfredo",
+          "name_en": "Fettuccine Alfredo",
+          "desc_es": "Cremoso y clásico.",
+          "desc_en": "Creamy and classic.",
+          "price": 179,
+          "variants": [
+            {
+              "label_es": "Sola",
+              "label_en": "Plain",
+              "price": 179
+            },
+            {
+              "label_es": "Con pollo",
+              "label_en": "With chicken",
+              "price": 215
+            },
+            {
+              "label_es": "Con camarón",
+              "label_en": "With shrimp",
+              "price": 305
+            }
+          ],
+          "badge": null,
+          "avail_days": null,
+          "avail_from": null,
+          "avail_to": null,
+          "image": null
+        },
+        {
+          "name_es": "Penne pomodoro",
+          "name_en": "Penne Pomodoro",
+          "desc_es": "Salsa de tomate fresco, albahaca y aceite de oliva.",
+          "desc_en": "Fresh tomato sauce, basil and olive oil.",
+          "price": 179,
+          "variants": [
+            {
+              "label_es": "Sola",
+              "label_en": "Plain",
+              "price": 179
+            },
+            {
+              "label_es": "Con pollo",
+              "label_en": "With chicken",
+              "price": 215
+            },
+            {
+              "label_es": "Con camarón",
+              "label_en": "With shrimp",
+              "price": 305
+            }
+          ],
+          "badge": null,
+          "avail_days": null,
+          "avail_from": null,
+          "avail_to": null,
+          "image": null
+        },
+        {
+          "name_es": "Penne arrabiata",
+          "name_en": "Penne Arrabbiata",
+          "desc_es": "Salsa de tomate con chile y ajo, picosito como debe ser.",
+          "desc_en": "Tomato sauce with chile and garlic, spicy just the way it should be.",
+          "price": 179,
+          "variants": [
+            {
+              "label_es": "Sola",
+              "label_en": "Plain",
+              "price": 179
+            },
+            {
+              "label_es": "Con pollo",
+              "label_en": "With chicken",
+              "price": 215
+            },
+            {
+              "label_es": "Con camarón",
+              "label_en": "With shrimp",
+              "price": 305
+            }
+          ],
+          "badge": null,
+          "avail_days": null,
+          "avail_from": null,
+          "avail_to": null,
+          "image": null
+        },
+        {
+          "name_es": "Penne panna rosa",
+          "name_en": "Penne Panna Rosa",
+          "desc_es": "Cremosa salsa rosa, equilibrio perfecto entre Alfredo y pomodoro.",
+          "desc_en": "Creamy rosé sauce, the perfect balance between Alfredo and pomodoro.",
+          "price": 179,
+          "variants": [
+            {
+              "label_es": "Sola",
+              "label_en": "Plain",
+              "price": 179
+            },
+            {
+              "label_es": "Con pollo",
+              "label_en": "With chicken",
+              "price": 215
+            },
+            {
+              "label_es": "Con camarón",
+              "label_en": "With shrimp",
+              "price": 305
+            }
+          ],
+          "badge": null,
+          "avail_days": null,
+          "avail_from": null,
+          "avail_to": null,
+          "image": null
+        },
+        {
+          "name_es": "Penne panna rosa (Renovada)",
+          "name_en": "Penne Panna Rosa (Revamped)",
+          "desc_es": "Tocino + champiñón + tomate cherry. La versión más elaborada.",
+          "desc_en": "Bacon + mushrooms + cherry tomatoes. Our most loaded version.",
+          "price": 199,
+          "variants": [
+            {
+              "label_es": "Sola",
+              "label_en": "Plain",
+              "price": 199
+            },
+            {
+              "label_es": "Con pollo",
+              "label_en": "With chicken",
+              "price": 250
+            },
+            {
+              "label_es": "Con camarón",
+              "label_en": "With shrimp",
+              "price": 315
+            }
+          ],
+          "badge": null,
+          "avail_days": null,
+          "avail_from": null,
+          "avail_to": null,
+          "image": null
+        },
+        {
+          "name_es": "Pollo a la parmegiana",
+          "name_en": "Chicken Parmigiana",
+          "desc_es": "Pollo empanizado con salsa pomodoro, queso parmesano y un toque de albahaca. Acompañado de ensalada César.",
+          "desc_en": "Breaded chicken with pomodoro sauce, Parmesan and a touch of basil. Served with Caesar salad.",
+          "price": 275,
+          "variants": [],
+          "badge": null,
+          "avail_days": null,
+          "avail_from": null,
+          "avail_to": null,
+          "image": null
+        },
+        {
+          "name_es": "Lasagna",
+          "name_en": "Lasagna",
+          "desc_es": "A la bolognesa con un espejo de salsa panna rosa. Acompañada de ensalada César.",
+          "desc_en": "Bolognese-style, over a pool of panna rosa sauce. Served with Caesar salad.",
+          "price": 305,
+          "variants": [],
+          "badge": null,
+          "avail_days": null,
+          "avail_from": null,
+          "avail_to": null,
+          "image": null
+        }
+      ]
+    },
+    {
+      "slug": "ensaladas",
+      "name_es": "Ensaladas y sopas",
+      "name_en": "Salads & soups",
+      "note_es": "Vegetales de temporada, aderezos hechos en casa y porciones que sí satisfacen.",
+      "note_en": "Seasonal veggies, house-made dressings and portions that truly satisfy.",
+      "items": [
+        {
+          "name_es": "Sopa de tortilla",
+          "name_en": "Tortilla Soup",
+          "desc_es": "Caldo de tomate especiado, tortilla crujiente, aguacate, queso fresco y crema.",
+          "desc_en": "Spiced tomato broth, crispy tortilla strips, avocado, queso fresco and cream.",
+          "price": 150,
+          "variants": [],
+          "badge": null,
+          "avail_days": null,
+          "avail_from": null,
+          "avail_to": null,
+          "image": null
+        },
+        {
+          "name_es": "Ensalada de la casa",
+          "name_en": "House Salad",
+          "desc_es": "Pechuga de pollo en tiras + vegetales de temporada + queso Monterrey jack + tiritas crujientes + aderezo de tu elección.",
+          "desc_en": "Sliced chicken breast + seasonal veggies + Monterey Jack + crispy tortilla strips + your choice of dressing.",
+          "price": 199,
+          "variants": [
+            {
+              "label_es": "Con pollo",
+              "label_en": "With chicken",
+              "price": 199
+            },
+            {
+              "label_es": "Con camarón",
+              "label_en": "With shrimp",
+              "price": 275
+            }
+          ],
+          "badge": null,
+          "avail_days": null,
+          "avail_from": null,
+          "avail_to": null,
+          "image": null
+        },
+        {
+          "name_es": "Ensalada pesto",
+          "name_en": "Pesto Salad",
+          "desc_es": "Pollo al pesto, vegetales de temporada, queso panela y tiritas crujientes con el aderezo que prefieras.",
+          "desc_en": "Pesto chicken, seasonal veggies, panela cheese and crispy tortilla strips with the dressing of your choice.",
+          "price": 215,
+          "variants": [],
+          "badge": null,
+          "avail_days": null,
+          "avail_from": null,
+          "avail_to": null,
+          "image": null
+        },
+        {
+          "name_es": "Ensalada griega",
+          "name_en": "Greek Salad",
+          "desc_es": "Vegetales + manzana verde + fresa + almendra tostada + queso feta + tiritas + balsámico de la casa.",
+          "desc_en": "Greens + green apple + strawberries + toasted almonds + feta + crispy tortilla strips + house balsamic.",
+          "price": 210,
+          "variants": [
+            {
+              "label_es": "Sola",
+              "label_en": "Plain",
+              "price": 210
+            },
+            {
+              "label_es": "Con pollo",
+              "label_en": "With chicken",
+              "price": 245
+            },
+            {
+              "label_es": "Con camarón",
+              "label_en": "With shrimp",
+              "price": 275
+            }
+          ],
+          "badge": null,
+          "avail_days": null,
+          "avail_from": null,
+          "avail_to": null,
+          "image": null
+        },
+        {
+          "name_es": "Ensalada César",
+          "name_en": "Caesar Salad",
+          "desc_es": "Receta clásica con aderezo César de la casa, pollo a la parrilla y crutones.",
+          "desc_en": "The classic, with our house Caesar dressing, grilled chicken and croutons.",
+          "price": 189,
+          "variants": [],
+          "badge": null,
+          "avail_days": null,
+          "avail_from": null,
+          "avail_to": null,
+          "image": null
+        },
+        {
+          "name_es": "Beignet",
+          "name_en": "Beignet",
+          "desc_es": "Dona glaseada + jamón + combinación de cremas + jalapeño. Dulce y salado en un solo bocado.",
+          "desc_en": "Glazed donut + ham + a blend of cream fillings + jalapeño. Sweet and savory in a single bite.",
+          "price": 65,
+          "variants": [],
+          "badge": null,
+          "avail_days": null,
+          "avail_from": null,
+          "avail_to": null,
+          "image": null
+        }
+      ]
+    },
+    {
+      "slug": "pizzas",
+      "name_es": "Pizzas",
+      "name_en": "Pizzas",
+      "note_es": "Masa hecha en casa, ingredientes frescos. ¿Quieres orilla rellena de queso? Pídela a tu mesera por $25 extra.",
+      "note_en": "House-made dough, fresh ingredients. Craving a cheese-stuffed crust? Ask your server for one, just $25 extra.",
+      "items": [
+        {
+          "name_es": "Pizza de la casa",
+          "name_en": "House Pizza",
+          "desc_es": "Pepperoni + salchicha italiana + tocino + queso crema + jamón.",
+          "desc_en": "Pepperoni + Italian sausage + bacon + cream cheese + ham.",
+          "price": 120,
+          "variants": [],
+          "badge": null,
+          "avail_days": null,
+          "avail_from": "13:00",
+          "avail_to": "21:00",
+          "image": "/img/g-pizzas.jpg"
+        },
+        {
+          "name_es": "Italiana",
+          "name_en": "Italian",
+          "desc_es": "Pesto + salami + tomate cherry + cebolla morada + albahaca.",
+          "desc_en": "Pesto + salami + cherry tomatoes + red onion + basil.",
+          "price": 120,
+          "variants": [],
+          "badge": null,
+          "avail_days": null,
+          "avail_from": "13:00",
+          "avail_to": "21:00",
+          "image": null
+        },
+        {
+          "name_es": "Suprema",
+          "name_en": "Supreme",
+          "desc_es": "Pepperoni + morrón + cebolla morada + champiñón.",
+          "desc_en": "Pepperoni + bell pepper + red onion + mushrooms.",
+          "price": 105,
+          "variants": [],
+          "badge": null,
+          "avail_days": null,
+          "avail_from": "13:00",
+          "avail_to": "21:00",
+          "image": null
+        },
+        {
+          "name_es": "Hawaiana",
+          "name_en": "Hawaiian",
+          "desc_es": "Jamón + piña.",
+          "desc_en": "Ham + pineapple.",
+          "price": 105,
+          "variants": [],
+          "badge": null,
+          "avail_days": null,
+          "avail_from": "13:00",
+          "avail_to": "21:00",
+          "image": null
+        },
+        {
+          "name_es": "Mexicana",
+          "name_en": "Mexican",
+          "desc_es": "Chorizo + cebolla + jalapeño.",
+          "desc_en": "Chorizo + onion + jalapeño.",
+          "price": 105,
+          "variants": [],
+          "badge": null,
+          "avail_days": null,
+          "avail_from": "13:00",
+          "avail_to": "21:00",
+          "image": null
+        },
+        {
+          "name_es": "Pepperoni",
+          "name_en": "Pepperoni",
+          "desc_es": "El clásico, sin más.",
+          "desc_en": "The classic, plain and simple.",
+          "price": 105,
+          "variants": [],
+          "badge": null,
+          "avail_days": null,
+          "avail_from": "13:00",
+          "avail_to": "21:00",
+          "image": null
+        }
+      ]
+    },
+    {
+      "slug": "sandwiches",
+      "name_es": "Sandwiches gourmet",
+      "name_en": "Gourmet sandwiches",
+      "note_es": "Todos acompañados con papa de la casa estilo curly.",
+      "note_en": "All served with our house curly fries.",
+      "items": [
+        {
+          "name_es": "Pesto",
+          "name_en": "Pesto",
+          "desc_es": "Pechuga de pollo al pesto + queso mozzarella fresco + tomate asado + espinaca.",
+          "desc_en": "Pesto chicken breast + fresh mozzarella + roasted tomato + spinach.",
+          "price": 205,
+          "variants": [],
+          "badge": null,
+          "avail_days": null,
+          "avail_from": null,
+          "avail_to": null,
+          "image": null
+        },
+        {
+          "name_es": "Italiano",
+          "name_en": "Italian",
+          "desc_es": "Jamón de pavo + salami + mozzarella fresco + tomate fresco + espinaca + balsámico.",
+          "desc_en": "Turkey ham + salami + fresh mozzarella + fresh tomato + spinach + balsamic.",
+          "price": 199,
+          "variants": [],
+          "badge": null,
+          "avail_days": null,
+          "avail_from": null,
+          "avail_to": null,
+          "image": null
+        },
+        {
+          "name_es": "De la casa",
+          "name_en": "House Sandwich",
+          "desc_es": "Carne con chimichurri + queso Monterrey jack + tomate asado + chorizo español + espinaca.",
+          "desc_en": "Chimichurri beef + Monterey Jack + roasted tomato + Spanish chorizo + spinach.",
+          "price": 205,
+          "variants": [],
+          "badge": null,
+          "avail_days": null,
+          "avail_from": null,
+          "avail_to": null,
+          "image": null
+        },
+        {
+          "name_es": "Búfalo",
+          "name_en": "Buffalo",
+          "desc_es": "Pollo con salsa búfalo + zanahoria + queso Monterrey + espinaca + tomate fresco + ranch.",
+          "desc_en": "Buffalo chicken + carrot + Monterey Jack + spinach + fresh tomato + ranch.",
+          "price": 199,
+          "variants": [],
+          "badge": null,
+          "avail_days": null,
+          "avail_from": null,
+          "avail_to": null,
+          "image": null
+        },
+        {
+          "name_es": "Emparedado Sonora",
+          "name_en": "Sonora Sandwich",
+          "desc_es": "Carne con un toque de cebolla, chile California relleno de queso Monterrey jack, guacamole y cebolla morada.",
+          "desc_en": "Beef with a touch of onion, a California chile stuffed with Monterey Jack, guacamole and red onion.",
+          "price": 225,
+          "variants": [
+            {
+              "label_es": "Con carne",
+              "label_en": "With beef",
+              "price": 225
+            },
+            {
+              "label_es": "Versión pollo",
+              "label_en": "Chicken version",
+              "price": 215
+            }
+          ],
+          "badge": null,
+          "avail_days": null,
+          "avail_from": null,
+          "avail_to": null,
+          "image": null
+        },
+        {
+          "name_es": "Sandwich brioche",
+          "name_en": "Brioche Sandwich",
+          "desc_es": "Pan brioche de la casa con pollo a la parmigiana y ensalada César. Acompañado de pasta farfalle.",
+          "desc_en": "House brioche with chicken parmigiana and Caesar salad. Served with farfalle pasta.",
+          "price": 250,
+          "variants": [],
+          "badge": null,
+          "avail_days": null,
+          "avail_from": null,
+          "avail_to": null,
+          "image": null
+        },
+        {
+          "name_es": "Arrachera Sonora",
+          "name_en": "Arrachera Sonora",
+          "desc_es": "Chile California verde relleno de queso sobre arrachera marinada, acompañado de chilaquiles con salsa de tu elección, guacamole y ensalada con tu aderezo favorito.",
+          "desc_en": "A cheese-stuffed green California chile over marinated skirt steak, with chilaquiles in your choice of salsa, guacamole and salad with your favorite dressing.",
+          "price": 360,
+          "variants": [],
+          "badge": null,
+          "avail_days": null,
+          "avail_from": null,
+          "avail_to": null,
+          "image": null
+        },
+        {
+          "name_es": "Sartén especial",
+          "name_en": "Special Skillet",
+          "desc_es": "Carne + pollo + camarón + queso gratinado + cebolla asada + nopal asado + chiles toreados + salsa habanero + salsa verde. Para compartir.",
+          "desc_en": "Beef + chicken + shrimp + melted cheese + grilled onion + grilled nopal (cactus) + chiles toreados (blistered chiles) + habanero salsa + salsa verde. Made for sharing.",
+          "price": 365,
+          "variants": [],
+          "badge": null,
+          "avail_days": null,
+          "avail_from": null,
+          "avail_to": null,
+          "image": null
+        }
+      ]
+    },
+    {
+      "slug": "sweet",
+      "name_es": "Sweet",
+      "name_en": "Sweets",
+      "note_es": "Pan francés artesanal, waffles especiales y nuestras versiones renovadas. Pídelos como postre o como antojo a cualquier hora.",
+      "note_en": "Artisan French toast, specialty waffles and our revamped favorites. Have them for dessert or whenever the craving hits.",
+      "items": [
+        {
+          "name_es": "Pan francés tradicional",
+          "name_en": "Traditional French Toast",
+          "desc_es": "4 piezas con queso crema de la casa + caramelo + nuez + nieve de vainilla.",
+          "desc_en": "4 pieces with house cream cheese + caramel + pecans + vanilla ice cream.",
+          "price": 250,
+          "variants": [
+            {
+              "label_es": "Orden completa",
+              "label_en": "Full order",
+              "price": 250
+            },
+            {
+              "label_es": "Media orden",
+              "label_en": "Half order",
+              "price": 150
+            }
+          ],
+          "badge": null,
+          "avail_days": null,
+          "avail_from": null,
+          "avail_to": null,
+          "image": null
+        },
+        {
+          "name_es": "Nuevo pan francés",
+          "name_en": "New French Toast",
+          "desc_es": "3 piezas de pan brioche con queso crema + nutella + nuez + frutos rojos + nieve de vainilla.",
+          "desc_en": "3 pieces of brioche with cream cheese + Nutella + pecans + mixed berries + vanilla ice cream.",
+          "price": 250,
+          "variants": [],
+          "badge": null,
+          "avail_days": null,
+          "avail_from": null,
+          "avail_to": null,
+          "image": null
+        },
+        {
+          "name_es": "Waffle especial",
+          "name_en": "Special Waffle",
+          "desc_es": "Queso crema + nutella + plátano flameado. El más pedido de la casa.",
+          "desc_en": "Cream cheese + Nutella + flambéed banana. The house best-seller.",
+          "price": 215,
+          "variants": [],
+          "badge": null,
+          "avail_days": null,
+          "avail_from": null,
+          "avail_to": null,
+          "image": null
+        },
+        {
+          "name_es": "Waffle tropical",
+          "name_en": "Tropical Waffle",
+          "desc_es": "Kiwi + blueberry + ganache de chocolate.",
+          "desc_en": "Kiwi + blueberries + chocolate ganache.",
+          "price": 195,
+          "variants": [],
+          "badge": null,
+          "avail_days": null,
+          "avail_from": null,
+          "avail_to": null,
+          "image": null
+        },
+        {
+          "name_es": "Waffle banana",
+          "name_en": "Banana Waffle",
+          "desc_es": "Fresa + plátano flameado + queso crema + ganache de chocolate.",
+          "desc_en": "Strawberries + flambéed banana + cream cheese + chocolate ganache.",
+          "price": 245,
+          "variants": [],
+          "badge": null,
+          "avail_days": null,
+          "avail_from": null,
+          "avail_to": null,
+          "image": null
+        }
+      ]
+    },
+    {
+      "slug": "especiales",
+      "name_es": "Especiales",
+      "name_en": "Specials",
+      "note_es": "Esta edición fue creada para mejorar nuestro menú junto contigo. Tú decides qué platillos se ganan su lugar.",
+      "note_en": "We created this edition to make our menu better, together with you. You decide which dishes earn their spot.",
+      "items": [
+        {
+          "name_es": "Candy Fest",
+          "name_en": "Candy Fest",
+          "desc_es": "Un desayuno que lo tiene todo: pancakes con nuestra signature maple picosito, French toast, Nutella, queso crema, dulce especial, plátano, manzana, papas con chorizo, huevo revuelto, chilaquiles (salsa a elección), y bowl de chía pudding con yogurt, granola y berries frescos. ¡Perfecto para compartir!",
+          "desc_en": "A breakfast that has it all: pancakes with our signature spicy maple, French toast, Nutella, cream cheese, our special sweet topping, banana, apple, potatoes with chorizo, scrambled eggs, chilaquiles (your choice of salsa) and a chia pudding bowl with yogurt, granola and fresh berries. Perfect for sharing!",
+          "price": 620,
+          "variants": [],
+          "badge": "signature",
+          "avail_days": null,
+          "avail_from": null,
+          "avail_to": null,
+          "image": null
+        },
+        {
+          "name_es": "Nuestra versión de chilaquiles",
+          "name_en": "Our Take on Chilaquiles",
+          "desc_es": "Chilaquiles bañados en salsa de habanero-morita, acompañados de chicharrón en salsa verde.",
+          "desc_en": "Chilaquiles smothered in habanero-morita salsa, served with chicharrón (pork rinds) in salsa verde.",
+          "price": 210,
+          "variants": [],
+          "badge": null,
+          "avail_days": null,
+          "avail_from": null,
+          "avail_to": null,
+          "image": null
+        },
+        {
+          "name_es": "Avo Toast",
+          "name_en": "Avo Toast",
+          "desc_es": "Pan tostado con mascarpone, aguacate machacado con verdura, huevo revuelto, pesto, reducción balsámica y feta. Con ensalada y vinagreta dijon-limón.",
+          "desc_en": "Toast with mascarpone, smashed avocado with veggies, scrambled eggs, pesto, balsamic reduction and feta. With salad and lemon-Dijon vinaigrette.",
+          "price": 199,
+          "variants": [],
+          "badge": null,
+          "avail_days": null,
+          "avail_from": null,
+          "avail_to": null,
+          "image": null
+        },
+        {
+          "name_es": "Maple Bacon Pancakes",
+          "name_en": "Maple Bacon Pancakes",
+          "desc_es": "Pancakes esponjosos coronados con nuestra signature maple bacon picosito.",
+          "desc_en": "Fluffy pancakes crowned with our signature spicy maple bacon.",
+          "price": 175,
+          "variants": [],
+          "badge": null,
+          "avail_days": null,
+          "avail_from": null,
+          "avail_to": null,
+          "image": null
+        }
+      ]
+    },
+    {
+      "slug": "bebidas",
+      "name_es": "Bebidas y cafetería",
+      "name_en": "Drinks & coffee",
+      "note_es": "Servidas todo el día. Pregunta por sabores de temporada.",
+      "note_en": "Served all day. Ask about our seasonal flavors.",
+      "items": [
+        {
+          "name_es": "Horchata Latte",
+          "name_en": "Horchata Latte",
+          "desc_es": "Espresso fresco sobre horchata cremosa con un toque inconfundible de canela. Caliente o frío. Nuestra firma.",
+          "desc_en": "Fresh espresso over creamy horchata (a sweet Mexican rice drink) with an unmistakable hint of cinnamon. Hot or iced. Our signature.",
+          "price": null,
+          "variants": [],
+          "badge": "signature",
+          "avail_days": null,
+          "avail_from": null,
+          "avail_to": null,
+          "image": null
+        },
+        {
+          "name_es": "Dona Latte",
+          "name_en": "Donut Latte",
+          "desc_es": "Tu latte favorito acompañado de uno de nuestros productos estrella. La combinación ideal para disfrutar cualquier momento del día.",
+          "desc_en": "Your favorite latte paired with one of our star treats. The perfect combo for any moment of the day.",
+          "price": null,
+          "variants": [],
+          "badge": "nuevo",
+          "avail_days": null,
+          "avail_from": null,
+          "avail_to": null,
+          "image": null
+        },
+        {
+          "name_es": "Café de olla",
+          "name_en": "Café de olla",
+          "desc_es": "Servido en jarrito de barro. Auténtico, tradicional y delicioso.",
+          "desc_en": "Traditional Mexican spiced coffee, served in a clay jarrito. Authentic, comforting and delicious.",
+          "price": null,
+          "variants": [],
+          "badge": null,
+          "avail_days": null,
+          "avail_from": null,
+          "avail_to": null,
+          "image": "/img/g-cafe-olla.jpg"
+        },
+        {
+          "name_es": "Espresso · Americano · Capuchino · Latte",
+          "name_en": "Espresso · Americano · Cappuccino · Latte",
+          "desc_es": "Café 100% mexicano de altura, molido al momento.",
+          "desc_en": "100% Mexican high-altitude coffee, ground fresh to order.",
+          "price": null,
+          "variants": [],
+          "badge": null,
+          "avail_days": null,
+          "avail_from": null,
+          "avail_to": null,
+          "image": null
+        },
+        {
+          "name_es": "Chocolate caliente",
+          "name_en": "Hot Chocolate",
+          "desc_es": "Chocolate mexicano espumoso con canela.",
+          "desc_en": "Frothy Mexican hot chocolate with cinnamon.",
+          "price": null,
+          "variants": [],
+          "badge": null,
+          "avail_days": null,
+          "avail_from": null,
+          "avail_to": null,
+          "image": null
+        },
+        {
+          "name_es": "Cafés helados",
+          "name_en": "Iced Coffees",
+          "desc_es": "Variedad de cafés fríos con leche, hielo y opciones de saborizantes.",
+          "desc_en": "A variety of iced coffees with milk, ice and flavor shots to choose from.",
+          "price": null,
+          "variants": [],
+          "badge": null,
+          "avail_days": null,
+          "avail_from": null,
+          "avail_to": null,
+          "image": null
+        },
+        {
+          "name_es": "Jugo de naranja natural",
+          "name_en": "Fresh Orange Juice",
+          "desc_es": "Recién exprimido, sin azúcar añadida.",
+          "desc_en": "Freshly squeezed, no added sugar.",
+          "price": null,
+          "variants": [],
+          "badge": null,
+          "avail_days": null,
+          "avail_from": null,
+          "avail_to": null,
+          "image": null
+        },
+        {
+          "name_es": "Jugo verde",
+          "name_en": "Green Juice",
+          "desc_es": "Espinaca, apio, manzana verde, jengibre y limón. Recién licuado.",
+          "desc_en": "Spinach, celery, green apple, ginger and lime. Freshly blended.",
+          "price": null,
+          "variants": [],
+          "badge": null,
+          "avail_days": null,
+          "avail_from": null,
+          "avail_to": null,
+          "image": null
+        },
+        {
+          "name_es": "Aguas frescas del día",
+          "name_en": "Aguas Frescas of the Day",
+          "desc_es": "Jamaica, horchata, limón con chía, fresa, melón. Pregunta por los sabores.",
+          "desc_en": "Light, refreshing traditional Mexican drinks: hibiscus, horchata, lime with chia, strawberry, cantaloupe. Ask about today's flavors.",
+          "price": null,
+          "variants": [],
+          "badge": null,
+          "avail_days": null,
+          "avail_from": null,
+          "avail_to": null,
+          "image": null
+        }
+      ]
+    },
+    {
+      "slug": "pasteles",
+      "name_es": "Pasteles",
+      "name_en": "Cakes",
+      "note_es": "Hechos a mano todos los días. Mensaje en el pastel sin costo extra. Para eventos grandes, pide con 48 horas.",
+      "note_en": "Handmade every day. A message on your cake at no extra cost. For large events, order 48 hours ahead.",
+      "items": [
+        {
+          "name_es": "Tartaleta",
+          "name_en": "Tartaleta",
+          "desc_es": "Mermelada de fresa, durazno y un toque de queso crema.",
+          "desc_en": "Strawberry jam, peach and a touch of cream cheese.",
+          "price": null,
+          "variants": [
+            {
+              "label_es": "Mediano (10–15 personas)",
+              "label_en": "Medium (serves 10–15)",
+              "price": 500
+            },
+            {
+              "label_es": "Grande (20–30 personas)",
+              "label_en": "Large (serves 20–30)",
+              "price": 700
+            }
+          ],
+          "badge": null,
+          "avail_days": null,
+          "avail_from": null,
+          "avail_to": null,
+          "image": null
+        },
+        {
+          "name_es": "Fresas con crema",
+          "name_en": "Strawberries & Cream",
+          "desc_es": "Relleno cremoso de fresas con crema fresca.",
+          "desc_en": "A creamy filling of strawberries and fresh cream.",
+          "price": null,
+          "variants": [
+            {
+              "label_es": "Mediano (10–15 personas)",
+              "label_en": "Medium (serves 10–15)",
+              "price": 500
+            },
+            {
+              "label_es": "Grande (20–30 personas)",
+              "label_en": "Large (serves 20–30)",
+              "price": 700
+            }
+          ],
+          "badge": null,
+          "avail_days": null,
+          "avail_from": null,
+          "avail_to": null,
+          "image": null
+        },
+        {
+          "name_es": "Frutas",
+          "name_en": "Fruit",
+          "desc_es": "Relleno de crema de frutas: plátano, durazno y mermelada de fresa.",
+          "desc_en": "Fruit cream filling with banana, peach and strawberry jam.",
+          "price": null,
+          "variants": [
+            {
+              "label_es": "Mediano (10–15 personas)",
+              "label_en": "Medium (serves 10–15)",
+              "price": 500
+            },
+            {
+              "label_es": "Grande (20–30 personas)",
+              "label_en": "Large (serves 20–30)",
+              "price": 700
+            }
+          ],
+          "badge": null,
+          "avail_days": null,
+          "avail_from": null,
+          "avail_to": null,
+          "image": null
+        },
+        {
+          "name_es": "Zanahoria",
+          "name_en": "Carrot",
+          "desc_es": "Relleno de queso crema con un toque de nuez.",
+          "desc_en": "Cream cheese filling with a touch of pecans.",
+          "price": null,
+          "variants": [
+            {
+              "label_es": "Mediano (10–15 personas)",
+              "label_en": "Medium (serves 10–15)",
+              "price": 550
+            },
+            {
+              "label_es": "Grande (20–30 personas)",
+              "label_en": "Large (serves 20–30)",
+              "price": 750
+            }
+          ],
+          "badge": null,
+          "avail_days": null,
+          "avail_from": null,
+          "avail_to": null,
+          "image": null
+        },
+        {
+          "name_es": "Tres leches",
+          "name_en": "Tres Leches",
+          "desc_es": "Bizcocho empapado con mermelada de fresa encima. Nuestro más pedido.",
+          "desc_en": "Sponge cake soaked in three kinds of milk, topped with strawberry jam. Our most-ordered cake.",
+          "price": null,
+          "variants": [
+            {
+              "label_es": "Mediano (10–15 personas)",
+              "label_en": "Medium (serves 10–15)",
+              "price": 500
+            },
+            {
+              "label_es": "Grande (20–30 personas)",
+              "label_en": "Large (serves 20–30)",
+              "price": 700
+            }
+          ],
+          "badge": "favorito",
+          "avail_days": null,
+          "avail_from": null,
+          "avail_to": null,
+          "image": null
+        },
+        {
+          "name_es": "Oreo",
+          "name_en": "Oreo",
+          "desc_es": "Relleno de crema de oreo, decorado con galleta partida.",
+          "desc_en": "Oreo cream filling, decorated with broken Oreo cookies.",
+          "price": null,
+          "variants": [
+            {
+              "label_es": "Mediano (10–15 personas)",
+              "label_en": "Medium (serves 10–15)",
+              "price": 500
+            },
+            {
+              "label_es": "Grande (20–30 personas)",
+              "label_en": "Large (serves 20–30)",
+              "price": 700
+            }
+          ],
+          "badge": null,
+          "avail_days": null,
+          "avail_from": null,
+          "avail_to": null,
+          "image": null
+        },
+        {
+          "name_es": "Chocolate Alemán",
+          "name_en": "German Chocolate",
+          "desc_es": "Relleno de coco preparado en casa con chocolate intenso.",
+          "desc_en": "Homemade coconut filling with rich, intense chocolate.",
+          "price": null,
+          "variants": [
+            {
+              "label_es": "Mediano (10–15 personas)",
+              "label_en": "Medium (serves 10–15)",
+              "price": 550
+            },
+            {
+              "label_es": "Grande (20–30 personas)",
+              "label_en": "Large (serves 20–30)",
+              "price": 750
+            }
+          ],
+          "badge": null,
+          "avail_days": null,
+          "avail_from": null,
+          "avail_to": null,
+          "image": null
+        },
+        {
+          "name_es": "Chocofresa",
+          "name_en": "Chocolate Strawberry",
+          "desc_es": "Relleno de mermelada de fresa con cobertura de chocolate brillante.",
+          "desc_en": "Strawberry jam filling under a glossy chocolate coating.",
+          "price": null,
+          "variants": [
+            {
+              "label_es": "Mediano (10–15 personas)",
+              "label_en": "Medium (serves 10–15)",
+              "price": 500
+            },
+            {
+              "label_es": "Grande (20–30 personas)",
+              "label_en": "Large (serves 20–30)",
+              "price": 700
+            }
+          ],
+          "badge": null,
+          "avail_days": null,
+          "avail_from": null,
+          "avail_to": null,
+          "image": null
+        },
+        {
+          "name_es": "Snicker",
+          "name_en": "Snicker",
+          "desc_es": "Relleno de cacahuate con caramelo. Para los amantes del dulce intenso.",
+          "desc_en": "Peanut and caramel filling. For serious sweet lovers.",
+          "price": null,
+          "variants": [
+            {
+              "label_es": "Mediano (10–15 personas)",
+              "label_en": "Medium (serves 10–15)",
+              "price": 500
+            },
+            {
+              "label_es": "Grande (20–30 personas)",
+              "label_en": "Large (serves 20–30)",
+              "price": 700
+            }
+          ],
+          "badge": null,
+          "avail_days": null,
+          "avail_from": null,
+          "avail_to": null,
+          "image": null
+        },
+        {
+          "name_es": "Piña Colada",
+          "name_en": "Piña Colada",
+          "desc_es": "Relleno de crema de piña colada. Tropical y refrescante.",
+          "desc_en": "Piña colada cream filling. Tropical and refreshing.",
+          "price": null,
+          "variants": [
+            {
+              "label_es": "Mediano (10–15 personas)",
+              "label_en": "Medium (serves 10–15)",
+              "price": 500
+            },
+            {
+              "label_es": "Grande (20–30 personas)",
+              "label_en": "Large (serves 20–30)",
+              "price": 700
+            }
+          ],
+          "badge": null,
+          "avail_days": null,
+          "avail_from": null,
+          "avail_to": null,
+          "image": null
+        },
+        {
+          "name_es": "Chocoleche",
+          "name_en": "Chocoleche",
+          "desc_es": "Tres leches de chocolate con mermelada de fresa encima.",
+          "desc_en": "Chocolate tres leches topped with strawberry jam.",
+          "price": null,
+          "variants": [
+            {
+              "label_es": "Mediano (10–15 personas)",
+              "label_en": "Medium (serves 10–15)",
+              "price": 500
+            },
+            {
+              "label_es": "Grande (20–30 personas)",
+              "label_en": "Large (serves 20–30)",
+              "price": 700
+            }
+          ],
+          "badge": null,
+          "avail_days": null,
+          "avail_from": null,
+          "avail_to": null,
+          "image": null
+        }
+      ]
+    }
+  ]
+}
