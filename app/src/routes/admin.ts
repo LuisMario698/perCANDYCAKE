@@ -7,8 +7,7 @@ import {
   clearFailures,
   createSession,
   deleteSession,
-  isLocked,
-  recordFailure,
+  reserveAttempt,
   sessionUser,
   setPassword,
   userById,
@@ -51,13 +50,11 @@ const str = (v: unknown) => (typeof v === "string" ? v : "");
 
 adminRoutes.post("/login", async (c) => {
   const ip = c.req.header("CF-Connecting-IP") ?? "local";
-  if (await isLocked(c.env.DB, ip)) return c.json({ error: "locked" }, 429);
+  // El intento se aparta antes de revisar la contraseña, así peticiones simultáneas no se saltan el límite.
+  if ((await reserveAttempt(c.env.DB, ip)).locked) return c.json({ error: "locked" }, 429);
   const b = await body(c);
   const user = await checkCredentials(c.env.DB, str(b.email), str(b.password));
-  if (!user) {
-    await recordFailure(c.env.DB, ip);
-    return c.json({ error: "bad_credentials" }, 401);
-  }
+  if (!user) return c.json({ error: "bad_credentials" }, 401);
   await clearFailures(c.env.DB, ip);
   const token = await createSession(c.env.DB, user.id);
   setCookie(c, COOKIE, token, { httpOnly: true, secure: true, sameSite: "Strict", path: "/", maxAge: SESSION_HOURS * 3600 });
@@ -84,7 +81,7 @@ adminRoutes.post("/password", async (c) => {
   const user = await userById(c.env.DB, c.get("userId"));
   if (!user || !(await verifyPassword(str(b.current), { hash: user.pass_hash, salt: user.salt, iterations: user.iterations })))
     return c.json({ error: "bad_credentials" }, 401);
-  await setPassword(c.env.DB, user.id, next);
+  await setPassword(c.env.DB, user.id, next, getCookie(c, COOKIE) ?? "");
   return c.json({ ok: true });
 });
 

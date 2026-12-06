@@ -5,16 +5,37 @@ var VERSION = "cc-v1";
 var PAGES = VERSION + "-pages";
 var ASSETS = VERSION + "-assets";
 var DATA = VERSION + "-data";
-var SHELL = ["/", "/reservar", "/fila", "/fila/estado", "/offline", "/admin"];
+
+function addAll(cacheName, urls) {
+  return caches.open(cacheName).then(function (c) {
+    return Promise.all(urls.map(function (u) { return c.add(u).catch(function () {}); }));
+  });
+}
 
 self.addEventListener("install", function (event) {
   event.waitUntil(
-    caches
-      .open(PAGES)
-      .then(function (c) {
-        return Promise.all(SHELL.map(function (u) { return c.add(u).catch(function () {}); }));
-      })
-      .then(function () { return self.skipWaiting(); }),
+    Promise.all([addAll(PAGES, self.PRECACHE.pages), addAll(DATA, self.PRECACHE.data)]).then(function () {
+      return self.skipWaiting();
+    }),
+  );
+});
+
+// La primera visita carga sus archivos antes de que el SW tome control; la página le pasa la lista para guardarlos.
+self.addEventListener("message", function (event) {
+  var msg = event.data;
+  if (!msg || msg.type !== "warm" || !Array.isArray(msg.urls)) return;
+  var assets = [];
+  msg.urls.forEach(function (u) {
+    var url;
+    try { url = new URL(u); } catch (e) { return; }
+    if (self.strategyFor(url, "GET") === "cache-first") assets.push(url.pathname + url.search);
+  });
+  event.waitUntil(
+    Promise.all(
+      assets.map(function (u) {
+        return caches.match(u).then(function (hit) { return hit || addAll(ASSETS, [u]); });
+      }),
+    ),
   );
 });
 

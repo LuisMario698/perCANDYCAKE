@@ -5,6 +5,9 @@ import { useEffect, useRef, type ReactNode } from "react";
 /** Hoja inferior accesible: Escape y el fondo la cierran, bloquea el scroll y devuelve el foco al cerrar. */
 export function Sheet({ open, onClose, label, children }: { open: boolean; onClose: () => void; label: string; children: ReactNode }) {
   const ref = useRef<HTMLDivElement>(null);
+  // onClose va en una ref: si el padre se vuelve a pintar (p. ej. el refresco de la fila), el foco no se mueve.
+  const closeRef = useRef(onClose);
+  closeRef.current = onClose;
   useEffect(() => {
     if (!open) return;
     const prev = document.activeElement as HTMLElement | null;
@@ -13,7 +16,7 @@ export function Sheet({ open, onClose, label, children }: { open: boolean; onClo
     const first = ref.current?.querySelector<HTMLElement>("input, select, textarea, button:not([data-skip-focus])");
     (first ?? ref.current)?.focus({ preventScroll: true });
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") onClose();
+      if (e.key === "Escape") closeRef.current();
       if (e.key === "Tab" && ref.current) {
         const f = [...ref.current.querySelectorAll<HTMLElement>("a[href], button:not(:disabled), input, select, textarea")];
         if (!f.length) return;
@@ -32,7 +35,7 @@ export function Sheet({ open, onClose, label, children }: { open: boolean; onClo
       document.body.style.overflow = overflow;
       prev?.focus?.({ preventScroll: true });
     };
-  }, [open, onClose]);
+  }, [open]);
   if (!open) return null;
   return (
     <>

@@ -14,15 +14,18 @@ export function priceText(item: MenuItem, from: string, ask: string): string {
   return item.price === null ? ask : money(item.price);
 }
 
+/** Precio de la fila: los pasteles listan sus tamaños; sin tamaños, como cualquier platillo. */
+export function rowPrice(item: MenuItem, isCake: boolean, from: string, ask: string): string {
+  return isCake && item.variants.length ? item.variants.map((v) => money(v.price)).join(" · ") : priceText(item, from, ask);
+}
+
 export function ItemRow({ item, isCake, onPick }: { item: MenuItem; isCake: boolean; onPick: (item: MenuItem) => void }) {
   const { lang, t } = useLang();
   const name = pick(item, "name", lang);
   const desc = pick(item, "desc", lang);
   const avail = availabilityLabel(item, lang);
   const canOrder = orderable(item);
-  const price = isCake
-    ? item.variants.map((v) => money(v.price)).join(" · ")
-    : priceText(item, t("menu.from"), t("menu.askPrice"));
+  const price = rowPrice(item, isCake, t("menu.from"), t("menu.askPrice"));
 
   const body = (
     <>

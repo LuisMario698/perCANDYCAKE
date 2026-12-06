@@ -78,6 +78,14 @@ describe("sesión del panel", () => {
     expect((await login(PASS, "198.51.100.9")).status).toBe(200);
   });
 
+  it("intentos simultáneos no se saltan el bloqueo: solo 5 llegan a revisar la contraseña", async () => {
+    const results = await Promise.all(Array.from({ length: 8 }, () => login("mala")));
+    const statuses = results.map((r) => r.status);
+    expect(statuses.filter((s) => s === 401).length).toBeLessThanOrEqual(5);
+    expect(statuses.filter((s) => s === 429).length).toBeGreaterThanOrEqual(3);
+    expect((await login()).status).toBe(429);
+  });
+
   it("el bloqueo vence a los 10 minutos", async () => {
     for (let i = 0; i < 5; i++) await login("mala");
     const past = new Date(Date.now() - 11 * 60 * 1000).toISOString();
@@ -106,6 +114,14 @@ describe("sesión del panel", () => {
     expect((await postJson("/api/admin/password", { current: PASS, next: "nueva-clave-9" }, { Cookie: cookie })).status).toBe(200);
     expect((await login("nueva-clave-9")).status).toBe(200);
     expect((await login(PASS, "198.51.100.10")).status).toBe(401);
+  });
+
+  it("cambiar la contraseña cierra las otras sesiones (tablet perdida) y conserva la actual", async () => {
+    const mine = cookieOf(await login());
+    const lost = cookieOf(await login(PASS, "198.51.100.20"));
+    expect((await postJson("/api/admin/password", { current: PASS, next: "nueva-clave-9" }, { Cookie: mine })).status).toBe(200);
+    expect((await call("/api/admin/me", { headers: { Cookie: lost } })).status).toBe(401);
+    expect((await call("/api/admin/me", { headers: { Cookie: mine } })).status).toBe(200);
   });
 
   it("las escrituras sin JSON responden 415", async () => {

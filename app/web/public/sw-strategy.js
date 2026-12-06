@@ -8,3 +8,9 @@ self.strategyFor = function strategyFor(url, method, mode) {
   if (p.indexOf("/_next/static/") === 0 || p.indexOf("/img/") === 0 || p.indexOf("/icons/") === 0) return "cache-first";
   return "network-first";
 };
+
+// Lo que se guarda al instalar: páginas base y los datos del menú, para que el menú abra sin red desde la primera visita.
+self.PRECACHE = {
+  pages: ["/", "/reservar", "/fila", "/fila/estado", "/offline", "/admin"],
+  data: ["/api/menu", "/api/config"],
+};

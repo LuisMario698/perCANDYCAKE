@@ -49,10 +49,21 @@ export function AdminApp() {
   }, []);
 
   // Si una llamada falló por red, probamos cada 5 s hasta que vuelva (el navegador no siempre avisa con "online").
+  // También en la pantalla de entrada: si la sesión seguía viva, entra directo; si no, se habilita "Entrar".
   const ping = useCallback(() => {
-    guard(api.get("/api/admin/me")).catch(() => {});
-  }, [guard]);
-  usePoll(ping, 5000, netDown && !!email);
+    api
+      .get<{ email: string }>("/api/admin/me")
+      .then((r) => {
+        setNetDown(false);
+        setEmail(r.email);
+      })
+      .catch((e) => {
+        if (e instanceof ApiError && e.offline) return;
+        setNetDown(false);
+        if (e instanceof ApiError && e.status === 401) setEmail(null);
+      });
+  }, []);
+  usePoll(ping, 5000, netDown);
 
   if (email === undefined) return <main className="admin-shell" aria-busy="true" />;
   if (email === null) return <Login offline={offline} onIn={(e) => { setNetDown(false); setEmail(e); }} />;

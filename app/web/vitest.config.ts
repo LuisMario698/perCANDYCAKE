@@ -5,5 +5,5 @@ export default defineConfig({
   resolve: {
     alias: { "@shared": path.resolve(import.meta.dirname, "../src/lib"), "@": import.meta.dirname },
   },
-  test: { include: ["test/**/*.test.ts"], environment: "node" },
+  test: { include: ["test/**/*.test.ts", "test/**/*.test.tsx"], environment: "node", setupFiles: ["./test/setup-dom.ts"], environmentOptions: { happyDOM: { url: "http://localhost:3000/" } } },
 });

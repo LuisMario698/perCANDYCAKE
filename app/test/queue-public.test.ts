@@ -94,6 +94,14 @@ describe("API pública de la fila", () => {
     expect(body.fields).toEqual(expect.arrayContaining(["name", "phone", "party_size", "lang"]));
   });
 
+  it("GET /api/queue/open dice al momento si la fila está abierta (la página no usa la config en caché)", async () => {
+    const open = await call("/api/queue/open");
+    expect(open.status).toBe(200);
+    expect(await open.json()).toEqual({ open: true });
+    await env.DB.prepare("UPDATE settings SET value = '0' WHERE key = 'queue_open'").run();
+    expect(await (await call("/api/queue/open")).json()).toEqual({ open: false });
+  });
+
   it("responde 404 con un token desconocido y 400 con JSON roto", async () => {
     expect((await status("no-existe")).status).toBe(404);
     const res = await call("/api/queue", { method: "POST", headers: { "Content-Type": "application/json" }, body: "{" });

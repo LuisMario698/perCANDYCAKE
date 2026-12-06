@@ -23,6 +23,19 @@ describe("validateOrderForm", () => {
   });
 });
 
+describe("con cuánto pagas con punto decimal", () => {
+  it("'500.00' son quinientos pesos, no cincuenta mil", () => {
+    const lines = [{ itemId: 1, categorySlug: "desayunos", name_es: "Chilaquiles", name_en: "Chilaquiles", price: 355, qty: 1 }];
+    expect(toOrder({ ...ok, pay_with: "500.00" }, "pickup", "es", lines, false).pay_with).toBe(500);
+    expect(toOrder({ ...ok, pay_with: "$1,000.50" }, "pickup", "es", lines, false).pay_with).toBe(1000);
+  });
+  it("con decimales también se valida contra el total", () => {
+    expect(validateOrderForm({ ...ok, pay_with: "600.00" }, "pickup", ctx)).toEqual({ pay_with: "err.payWith" });
+    expect(validateOrderForm({ ...ok, pay_with: "700.50" }, "pickup", ctx)).toEqual({});
+    expect(validateOrderForm({ ...ok, pay_with: "mil" }, "pickup", ctx)).toEqual({ pay_with: "err.payWith" });
+  });
+});
+
 describe("toOrder", () => {
   it("normaliza teléfono, convierte pago y formatea la fecha del pastel", () => {
     const o = toOrder({ ...ok, pay_with: "1000", cake_date: "2026-12-24T15:00" }, "pickup", "en", [

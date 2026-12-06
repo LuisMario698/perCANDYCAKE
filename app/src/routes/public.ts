@@ -25,6 +25,12 @@ publicRoutes.use("/queue/*", async (c, next) => {
   await next();
 });
 
+// Siempre por red (el service worker no guarda /api/queue/*): la página de la fila no debe fiarse de una config vieja.
+publicRoutes.get("/queue/open", async (c) => {
+  const settings = await getSettings(c.env.DB);
+  return c.json({ open: settings.queue_open === "1" });
+});
+
 publicRoutes.post("/queue", async (c) => {
   const body = await readJson(c.req.raw);
   if (body === undefined) return c.json({ error: "invalid_json" }, 400);

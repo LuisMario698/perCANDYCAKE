@@ -35,6 +35,17 @@ describe("normalizePhone", () => {
   it.each(["12345", "", "abc6381165691", "16381165691", "4416381165691", "63811656912"])("rechaza %s", (input) => {
     expect(normalizePhone(input)).toBeNull();
   });
+  it.each([
+    ["+1 520 555 0199", "15205550199"],
+    ["+1 (602) 555-0142", "16025550142"],
+    ["+44 20 7946 0958", "442079460958"],
+    ["+34 612 345 678", "34612345678"],
+  ])("acepta el número extranjero %s con su lada", (input, out) => {
+    expect(normalizePhone(input)).toBe(out);
+  });
+  it.each(["+1 555", "+1 520 555 01999", "+44 12", "+0 123 456 789", "+1234567890123456"])("rechaza el extranjero mal formado %s", (input) => {
+    expect(normalizePhone(input)).toBeNull();
+  });
 });
 
 describe("estimateWait", () => {

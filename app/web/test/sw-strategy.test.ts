@@ -13,6 +13,7 @@ describe("strategyFor", () => {
     expect(s("/api/queue/status?t=abc")).toBe("network-only");
     expect(s("/api/admin/queue")).toBe("network-only");
     expect(s("/api/menu", "POST")).toBe("network-only");
+    expect(s("/api/queue/open")).toBe("network-only");
   });
   it("menú y config: copia inmediata y actualización por detrás", () => {
     expect(s("/api/menu")).toBe("stale-while-revalidate");

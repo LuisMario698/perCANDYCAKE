@@ -6,24 +6,27 @@ const MAX_FAILS = 5;
 
 type UserRow = { id: number; email: string; pass_hash: string; salt: string; iterations: number };
 
-export async function isLocked(db: D1Database, ip: string, now = Date.now()): Promise<boolean> {
-  const r = await db.prepare("SELECT count, window_start FROM login_attempts WHERE ip = ?").bind(ip).first<{ count: number; window_start: string }>();
-  return !!r && r.count >= MAX_FAILS && now - Date.parse(r.window_start) < LOCK_MS;
-}
-
-/** Cuenta un fallo. Ventana de 10 min; al llegar al 5.º fallo, el bloqueo corre 10 min desde ese momento. */
-export async function recordFailure(db: D1Database, ip: string, now = Date.now()): Promise<void> {
-  const r = await db.prepare("SELECT count, window_start FROM login_attempts WHERE ip = ?").bind(ip).first<{ count: number; window_start: string }>();
+/**
+ * Aparta un intento de inicio de sesión para esta IP en una sola sentencia (sin carreras entre peticiones
+ * simultáneas) y dice si está bloqueada. Ventana de 10 min; el 5.º intento fija el inicio del bloqueo, y del
+ * 6.º en adelante se rechaza sin revisar la contraseña hasta que pasen 10 min. Un acierto borra el contador.
+ */
+export async function reserveAttempt(db: D1Database, ip: string, now = Date.now()): Promise<{ locked: boolean }> {
   const nowIso = new Date(now).toISOString();
-  if (!r || now - Date.parse(r.window_start) >= LOCK_MS) {
-    await db.prepare("INSERT OR REPLACE INTO login_attempts (ip, count, window_start) VALUES (?, 1, ?)").bind(ip, nowIso).run();
-    return;
-  }
-  const count = r.count + 1;
-  await db
-    .prepare("UPDATE login_attempts SET count = ?2, window_start = ?3 WHERE ip = ?1")
-    .bind(ip, count, count >= MAX_FAILS ? nowIso : r.window_start)
-    .run();
+  const r = await db
+    .prepare(
+      `INSERT INTO login_attempts (ip, count, window_start) VALUES (?1, 1, ?2)
+       ON CONFLICT(ip) DO UPDATE SET
+         count = CASE WHEN (julianday(?2) - julianday(window_start)) * 86400000 >= ?3 THEN 1 ELSE count + 1 END,
+         window_start = CASE
+           WHEN (julianday(?2) - julianday(window_start)) * 86400000 >= ?3 THEN ?2
+           WHEN count + 1 = ?4 THEN ?2
+           ELSE window_start END
+       RETURNING count`,
+    )
+    .bind(ip, nowIso, LOCK_MS, MAX_FAILS)
+    .first<{ count: number }>();
+  return { locked: (r?.count ?? 0) > MAX_FAILS };
 }
 
 export async function clearFailures(db: D1Database, ip: string): Promise<void> {
@@ -62,9 +65,14 @@ export async function deleteSession(db: D1Database, token: string): Promise<void
   await db.prepare("DELETE FROM sessions WHERE token_hash = ?").bind(await sha256Hex(token)).run();
 }
 
-export async function setPassword(db: D1Database, userId: number, password: string): Promise<void> {
+/** Cambia la contraseña y cierra las demás sesiones del usuario (p. ej. una tablet perdida); conserva `keepToken`. */
+export async function setPassword(db: D1Database, userId: number, password: string, keepToken = ""): Promise<void> {
   const h = await hashPassword(password);
-  await db.prepare("UPDATE users SET pass_hash = ?, salt = ?, iterations = ? WHERE id = ?").bind(h.hash, h.salt, h.iterations, userId).run();
+  const keep = keepToken ? await sha256Hex(keepToken) : "";
+  await db.batch([
+    db.prepare("UPDATE users SET pass_hash = ?, salt = ?, iterations = ? WHERE id = ?").bind(h.hash, h.salt, h.iterations, userId),
+    db.prepare("DELETE FROM sessions WHERE user_id = ? AND token_hash != ?").bind(userId, keep),
+  ]);
 }
 
 export async function userById(db: D1Database, id: number): Promise<UserRow | null> {

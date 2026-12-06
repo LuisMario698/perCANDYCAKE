@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { api, ApiError } from "@/lib/api";
 import { queueActions, type StaffAction } from "@/lib/admin-form";
 import type { QueueStatus } from "@/lib/queue-ui";
@@ -183,6 +183,9 @@ function AddSheet({ open, onClose, guard, onAdded }: { open: boolean; onClose: (
   const [phone, setPhone] = useState("");
   const [errors, setErrors] = useState<string[]>([]);
   const [msg, setMsg] = useState("");
+  // Bloqueo síncrono: un doble toque en wifi lenta no debe crear dos lugares.
+  const sending = useRef(false);
+  const [busy, setBusy] = useState(false);
 
   const close = useCallback(() => {
     setName("");
@@ -195,6 +198,9 @@ function AddSheet({ open, onClose, guard, onAdded }: { open: boolean; onClose: (
 
   const submit = async (ev: React.FormEvent) => {
     ev.preventDefault();
+    if (sending.current) return;
+    sending.current = true;
+    setBusy(true);
     setMsg("");
     try {
       await guard(api.post("/api/admin/queue", { name, party_size: party, phone, lang: "es" }));
@@ -204,6 +210,9 @@ function AddSheet({ open, onClose, guard, onAdded }: { open: boolean; onClose: (
       if (e instanceof ApiError && e.body.error === "invalid") setErrors((e.body.fields as string[]) ?? []);
       else if (e instanceof ApiError && e.body.error === "already_in_line") setMsg(`Ese teléfono ya tiene el lugar ${String(e.body.code)}.`);
       else setMsg("No se pudo agregar. Revisa la conexión.");
+    } finally {
+      sending.current = false;
+      setBusy(false);
     }
   };
 
@@ -218,7 +227,7 @@ function AddSheet({ open, onClose, guard, onAdded }: { open: boolean; onClose: (
           <span className="label">Personas</span>
           <Stepper value={party} onChange={setParty} min={1} max={20} labels={{ less: "Una persona menos", more: "Una persona más" }} />
         </div>
-        <Field id="add-phone" label="Teléfono (opcional)" hint="Para avisarle por WhatsApp. Déjalo vacío si llegó sin teléfono." error={errors.includes("phone") ? "Revisa el número: 10 dígitos." : undefined}>
+        <Field id="add-phone" label="Teléfono (opcional)" hint="Para avisarle por WhatsApp. Déjalo vacío si llegó sin teléfono." error={errors.includes("phone") ? "Revisa el número: 10 dígitos, o + y la lada si es extranjero." : undefined}>
           <input id="add-phone" className="input" type="tel" inputMode="tel" value={phone} onChange={(e) => setPhone(e.target.value)} />
         </Field>
         {msg && (
@@ -226,7 +235,9 @@ function AddSheet({ open, onClose, guard, onAdded }: { open: boolean; onClose: (
             {msg}
           </p>
         )}
-        <button className="btn btn-primary btn-block">Agregar</button>
+        <button className="btn btn-primary btn-block" disabled={busy}>
+          Agregar
+        </button>
       </form>
     </Sheet>
   );

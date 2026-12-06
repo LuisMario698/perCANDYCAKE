@@ -29,9 +29,10 @@ export const emptyOrderForm: OrderForm = {
   notes: "",
 };
 
+/** Pesos enteros de lo que escribe el cliente: quita "$", espacios y comas de miles, y corta en el punto decimal. */
 const toInt = (s: string) => {
-  const d = s.replace(/[^\d]/g, "");
-  return d ? Number(d) : null;
+  const whole = s.replace(/[$\s,]/g, "").split(".")[0];
+  return /^\d+$/.test(whole) ? Number(whole) : null;
 };
 
 export function validateOrderForm(f: OrderForm, mode: Mode, ctx: { hasCake: boolean; total: number; today: string }): FormErrors {

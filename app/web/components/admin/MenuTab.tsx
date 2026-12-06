@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { api, ApiError } from "@/lib/api";
 import { draftFromItem, type ItemBody } from "@/lib/admin-form";
 import { money } from "@/lib/format";
@@ -219,10 +219,15 @@ function CategoryForm({ category, guard, offline, onDone }: { category?: AdminCa
   });
   const [errors, setErrors] = useState<string[]>([]);
   const [msg, setMsg] = useState("");
+  const sending = useRef(false);
+  const [busy, setBusy] = useState(false);
 
   const submit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!f.name_es.trim()) return setErrors(["name_es"]);
+    if (sending.current) return;
+    sending.current = true;
+    setBusy(true);
     try {
       if (category) await guard(api.patch(`/api/admin/categories/${category.id}`, f));
       else await guard(api.post("/api/admin/categories", f));
@@ -231,6 +236,9 @@ function CategoryForm({ category, guard, offline, onDone }: { category?: AdminCa
       const r = toResult(err);
       if (r?.fields) setErrors(r.fields);
       else setMsg(r?.error ?? "");
+    } finally {
+      sending.current = false;
+      setBusy(false);
     }
   };
   const err = (k: string) => (errors.includes(k) ? (k === "name_es" ? "Escribe el nombre (hasta 60 letras)." : "Texto demasiado largo.") : undefined);
@@ -264,7 +272,7 @@ function CategoryForm({ category, guard, offline, onDone }: { category?: AdminCa
           {msg}
         </p>
       )}
-      <button className="btn btn-primary" disabled={offline}>
+      <button className="btn btn-primary" disabled={offline || busy}>
         {category ? "Guardar cambios" : "Agregar categoría"}
       </button>
     </form>

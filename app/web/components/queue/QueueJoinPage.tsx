@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
-import { api, ApiError, type Config } from "@/lib/api";
+import { api, ApiError } from "@/lib/api";
 import type { Key } from "@/lib/i18n";
 import { isClosed, TOKEN_KEY, type QueueState } from "@/lib/queue-ui";
 import { describe, Field } from "../Field";
@@ -16,7 +16,8 @@ const ERR: Record<string, Key> = { name: "err.name", phone: "err.phone", party_s
 export function QueueJoinPage() {
   const { lang, t } = useLang();
   const router = useRouter();
-  const [config, setConfig] = useState<Config | null>(null);
+  // Ya se consultó si la fila está abierta (aunque haya fallado por red: el servidor responde 409 si está cerrada).
+  const [checked, setChecked] = useState(false);
   const [name, setName] = useState("");
   const [phone, setPhone] = useState("");
   const [party, setParty] = useState(2);
@@ -34,13 +35,12 @@ export function QueueJoinPage() {
       setName(c.name ?? "");
       setPhone(c.phone ?? "");
     } catch {}
+    // En vivo, sin caché: una config guardada de anoche no debe mostrar la fila cerrada cuando ya abrió.
     api
-      .get<Config>("/api/config")
-      .then((c) => {
-        setConfig(c);
-        setClosed(!c.queue_open);
-      })
-      .catch(() => {});
+      .get<{ open: boolean }>("/api/queue/open")
+      .then((r) => setClosed(!r.open))
+      .catch(() => {})
+      .finally(() => setChecked(true));
     // Si ya tiene un lugar activo, lo llevamos directo a su estado.
     const token = localStorage.getItem(TOKEN_KEY);
     if (token) {
@@ -131,7 +131,7 @@ export function QueueJoinPage() {
                   {t("q.joinError")}
                 </p>
               )}
-              <button type="submit" className="btn btn-primary btn-block btn-lg" disabled={busy || !config}>
+              <button type="submit" className="btn btn-primary btn-block btn-lg" disabled={busy || !checked}>
                 {t("q.join")}
               </button>
             </form>

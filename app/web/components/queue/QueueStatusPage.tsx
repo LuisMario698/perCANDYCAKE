@@ -40,7 +40,8 @@ export function QueueStatusPage() {
   useEffect(() => {
     refresh();
   }, [refresh]);
-  usePoll(refresh, 10_000, !!state && !isClosed(state.status));
+  // Sigue consultando mientras no haya respuesta (sin red al abrir) o el lugar siga activo; para en estados cerrados.
+  usePoll(refresh, 10_000, !notFound && (!state || !isClosed(state.status)));
 
   const cancel = async () => {
     try {
