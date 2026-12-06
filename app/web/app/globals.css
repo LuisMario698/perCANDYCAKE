@@ -1,0 +1,380 @@
+/* Identidad Candy Cake (estudio de esencia). Naranja solo como relleno, nunca texto sobre crema. */
+:root {
+  --cream: #fff9f0;
+  --cream-2: #f8eddc;
+  --cocoa: #4e2c20;
+  --cocoa-2: #6b4636;
+  --cocoa-soft: rgba(78, 44, 32, 0.62);
+  --line: rgba(78, 44, 32, 0.16);
+  --magenta: #b32b59;
+  --magenta-dark: #8f1f45;
+  --orange: #ec861a;
+  --yellow: #f4c200;
+  --green: #1f7a36;
+  --danger: #a3261d;
+  --white: #ffffff;
+
+  --font-display: "Poppins", system-ui, sans-serif;
+  --font-body: "Inter", system-ui, sans-serif;
+
+  --step--1: 0.875rem;
+  --step-0: 1rem;
+  --step-1: 1.25rem;
+  --step-2: 1.75rem;
+  --step-3: 2.5rem;
+
+  --radius-s: 10px;
+  --radius-m: 16px;
+  --radius-l: 24px;
+  --pad: clamp(16px, 4vw, 28px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  margin: 0;
+  background: var(--cream);
+  color: var(--cocoa);
+  font-family: var(--font-body);
+  font-size: var(--step-0);
+  line-height: 1.5;
+  min-height: 100dvh;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-display);
+  line-height: 1.15;
+  margin: 0;
+  text-wrap: balance;
+}
+
+p {
+  margin: 0;
+}
+
+a {
+  color: inherit;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 3px solid var(--magenta);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* ── Franjas ─────────────────────────────────────────── */
+.demo-banner {
+  background: var(--cocoa);
+  color: var(--cream);
+  font-size: 0.75rem;
+  line-height: 1.35;
+  padding: 6px var(--pad);
+  text-align: center;
+}
+
+.offline-notice {
+  background: var(--yellow);
+  color: var(--cocoa);
+  font-weight: 600;
+  font-size: var(--step--1);
+  padding: 8px var(--pad);
+  text-align: center;
+}
+
+/* ── Página ──────────────────────────────────────────── */
+.page {
+  width: min(100%, 760px);
+  margin: 0 auto;
+  padding: 20px var(--pad) calc(120px + var(--safe-bottom));
+}
+
+.page.narrow {
+  width: min(100%, 520px);
+}
+
+.center-block {
+  display: grid;
+  gap: 16px;
+  justify-items: start;
+  padding-top: 15vh;
+}
+
+.h-display {
+  font-size: var(--step-3);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.h-section {
+  font-size: var(--step-2);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.lead {
+  font-size: var(--step-1);
+  color: var(--cocoa-2);
+  max-width: 36ch;
+}
+
+.muted {
+  color: var(--cocoa-soft);
+}
+
+/* ── Botones ─────────────────────────────────────────── */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 48px;
+  padding: 0 22px;
+  border-radius: 999px;
+  border: 2px solid transparent;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: var(--step-0);
+  text-decoration: none;
+  cursor: pointer;
+  user-select: none;
+  transition: transform 120ms var(--ease-out), background-color 160ms;
+}
+
+.btn:active {
+  transform: scale(0.97);
+}
+
+.btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.btn-primary {
+  background: var(--magenta);
+  color: var(--white);
+}
+
+@media (hover: hover) {
+  .btn-primary:hover:not(:disabled) {
+    background: var(--magenta-dark);
+  }
+  .btn-ghost:hover:not(:disabled) {
+    background: var(--cream-2);
+  }
+}
+
+.btn-dark {
+  background: var(--cocoa);
+  color: var(--cream);
+}
+
+.btn-ghost {
+  background: transparent;
+  border-color: var(--line);
+  color: var(--cocoa);
+}
+
+.btn-block {
+  width: 100%;
+}
+
+.btn-sm {
+  min-height: 44px;
+  padding: 0 16px;
+  font-size: var(--step--1);
+}
+
+.lang-toggle {
+  min-height: 44px;
+  padding: 0 12px;
+  background: none;
+  border: 0;
+  font-weight: 600;
+  font-size: var(--step--1);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+/* ── Formularios ─────────────────────────────────────── */
+.field {
+  display: grid;
+  gap: 6px;
+}
+
+.field > label,
+.field > .label {
+  font-weight: 600;
+  font-size: var(--step--1);
+}
+
+.input,
+.select,
+.textarea {
+  width: 100%;
+  min-height: 48px;
+  padding: 10px 14px;
+  border-radius: var(--radius-s);
+  border: 1.5px solid var(--line);
+  background: var(--white);
+  font-size: 16px; /* evita el zoom de iOS */
+}
+
+.textarea {
+  min-height: 88px;
+  resize: vertical;
+}
+
+.input:focus,
+.select:focus,
+.textarea:focus {
+  border-color: var(--magenta);
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(179, 43, 89, 0.18);
+}
+
+.field[data-invalid="true"] .input,
+.field[data-invalid="true"] .select,
+.field[data-invalid="true"] .textarea {
+  border-color: var(--danger);
+}
+
+.field-error {
+  color: var(--danger);
+  font-size: var(--step--1);
+  font-weight: 500;
+}
+
+.hint {
+  color: var(--cocoa-soft);
+  font-size: var(--step--1);
+}
+
+/* ── Chips y segmentos ───────────────────────────────── */
+.segmented {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+  background: var(--cream-2);
+  border-radius: 999px;
+  padding: 4px;
+  gap: 4px;
+}
+
+.segmented button {
+  min-height: 44px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.segmented button[aria-pressed="true"] {
+  background: var(--cocoa);
+  color: var(--cream);
+}
+
+/* ── Hoja inferior ───────────────────────────────────── */
+.sheet-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(46, 24, 16, 0.45);
+  z-index: 40;
+  animation: fade-in 180ms var(--ease-out);
+}
+
+.sheet {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 41;
+  max-height: 92dvh;
+  overflow: auto;
+  overscroll-behavior: contain;
+  background: var(--cream);
+  border-radius: var(--radius-l) var(--radius-l) 0 0;
+  padding: 8px var(--pad) calc(24px + var(--safe-bottom));
+  animation: sheet-in 260ms var(--ease-out);
+}
+
+@media (min-width: 720px) {
+  .sheet {
+    left: 50%;
+    width: 640px;
+    transform: translateX(-50%);
+    animation-name: sheet-in-wide;
+  }
+}
+
+.sheet-handle {
+  width: 44px;
+  height: 5px;
+  border-radius: 99px;
+  background: var(--line);
+  margin: 4px auto 14px;
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes sheet-in {
+  from {
+    transform: translateY(100%);
+  }
+}
+
+@keyframes sheet-in-wide {
+  from {
+    transform: translate(-50%, 100%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 1ms !important;
+    transition-duration: 1ms !important;
+  }
+}
