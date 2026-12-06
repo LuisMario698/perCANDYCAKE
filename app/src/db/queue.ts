@@ -109,3 +109,57 @@ export async function cancelByToken(db: D1Database, token: string): Promise<bool
     .run();
   return (r.meta.changes ?? 0) > 0;
 }
+
+export type AdminEntry = Omit<QueueRow, "day"> & { waited_min: number };
+
+/** Del día: activos primero (por llegada), luego cerrados de hoy (el más reciente primero). */
+export async function adminQueue(db: D1Database, day: string, now = new Date()): Promise<AdminEntry[]> {
+  const { results } = await db
+    .prepare(
+      `SELECT id, code, name, party_size, phone, lang, status, source, created_at, called_at, seated_at, closed_at
+       FROM queue WHERE day = ?
+       ORDER BY CASE WHEN status IN ('waiting','called') THEN 0 ELSE 1 END,
+                CASE WHEN status IN ('waiting','called') THEN created_at END ASC,
+                closed_at DESC, id`,
+    )
+    .bind(day)
+    .all<Omit<QueueRow, "day">>();
+  return results.map((r) => {
+    const end = ACTIVE.includes(r.status) ? now.getTime() : Date.parse(r.seated_at ?? r.closed_at ?? now.toISOString());
+    return { ...r, waited_min: Math.max(0, Math.floor((end - Date.parse(r.created_at)) / 60000)) };
+  });
+}
+
+const FROM: Record<string, QueueStatus[]> = {
+  called: ["waiting", "called"],
+  seated: ["waiting", "called"],
+  no_show: ["waiting", "called"],
+  cancelled: ["waiting", "called"],
+};
+export const STAFF_TARGETS = Object.keys(FROM);
+
+/**
+ * Cambia el estado solo si la transición está permitida (en una sola sentencia, así dos tablets no chocan).
+ * Llamar de nuevo a alguien ya llamado no cambia su called_at. Un lugar cerrado nunca revive.
+ * Devuelve la fila tal como quedó, o null si no existe.
+ */
+export async function transition(db: D1Database, id: number, to: string, now = new Date()) {
+  const from = FROM[to];
+  if (!from) throw new Error("bad_status");
+  const iso = now.toISOString();
+  const closes = to === "seated" || to === "no_show" || to === "cancelled";
+  await db
+    .prepare(
+      `UPDATE queue SET status = ?2,
+         called_at = CASE WHEN ?2 = 'called' THEN COALESCE(called_at, ?3) ELSE called_at END,
+         seated_at = CASE WHEN ?2 = 'seated' THEN ?3 ELSE seated_at END,
+         closed_at = CASE WHEN ?4 = 1 THEN ?3 ELSE closed_at END
+       WHERE id = ?1 AND status IN (${from.map((s) => `'${s}'`).join(",")})`,
+    )
+    .bind(id, to, iso, closes ? 1 : 0)
+    .run();
+  return db
+    .prepare("SELECT id, code, name, party_size, phone, lang, status, source, created_at, called_at, seated_at, closed_at FROM queue WHERE id = ?")
+    .bind(id)
+    .first<Omit<QueueRow, "day">>();
+}

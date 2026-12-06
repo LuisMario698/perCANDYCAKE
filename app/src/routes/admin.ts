@@ -14,6 +14,7 @@ import {
   userById,
 } from "../db/auth";
 import { verifyPassword } from "../lib/crypto";
+import { adminData } from "./admin-data";
 
 export type AdminEnv = { Bindings: Env; Variables: { userId: number; email: string } };
 export const COOKIE = "cc_session";
@@ -86,3 +87,5 @@ adminRoutes.post("/password", async (c) => {
   await setPassword(c.env.DB, user.id, next);
   return c.json({ ok: true });
 });
+
+adminRoutes.route("/", adminData);
