@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Esencia Candy Cake</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700&family=Inter:wght@400;500;600&family=Allura&display=swap" rel="stylesheet">
+<style>
+/* VOICE documento de trabajo para el equipo ViBE: cálido como la marca, ordenado como un informe
+   IDEA el pastel de tres capas del logo: cada capa es una fase del sistema, el corazón es el cliente
+   PICTURE el pastel armado con las tres fases y su duración; abajo, la fila virtual que se "hornea"
+   COLOUR crema #FFF9F0, café #4E2C20, magenta #B32B59, naranja #EC861A, amarillo #F4C200 (tokens del sitio)
+   TYPE Poppins (titulares, como el logo) + Inter (texto y cifras)
+   LAYOUT título y cifras clave arriba; pastel a todo lo ancho; en teléfono: título, pastel, cifras */
+:root{color-scheme:light dark;--bg:light-dark(#FFF9F0,#24150F);--paper:light-dark(#FFFFFF,#2F1D15);--ink:light-dark(#4E2C20,#FCEFDC);--sub:light-dark(#6B4636,#D9BFA9);--line:light-dark(rgba(78,44,32,.14),rgba(252,239,220,.16));--mag:light-dark(#B32B59,#EE86AB);--choc:#4E2C20;--cream:#FFF9F0;--orange:#EC861A;--yellow:#F4C200;--green:light-dark(#1F7A36,#6FCF8A)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
+img{max-width:100%;display:block}
+h1,h2,h3{font-family:Poppins,"Helvetica Neue",Arial,sans-serif;line-height:1.08;letter-spacing:-.02em;margin:0;text-wrap:balance}
+h1{font-size:clamp(32px,5vw,50px)}
+h2{font-size:clamp(26px,3.4vw,36px);margin-bottom:14px}
+h3{font-size:19px;margin-bottom:6px}
+p{margin:0 0 12px;max-width:68ch}
+a{color:var(--mag)}
+.band{padding-block:clamp(28px,4vw,60px);padding-inline:max(5vw,16px)}
+.in{max-width:1240px;margin:0 auto}
+.paper{background:var(--paper)}
+.dark{background:#4E2C20;color:#FCEFDC}
+.dark a{color:#F7B5CB}
+.dark .sub{color:#E3CDBA}
+.sub{color:var(--sub)}
+.small{font-size:14px}
+.top{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:end}
+.logo{width:220px;margin-bottom:22px;background:#FFF9F0;border-radius:12px;padding:8px 10px}
+.lead{font-size:18px;margin-top:16px}
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 20px;border-top:2px solid var(--ink);padding-top:16px}
+.facts b{display:block;font:700 clamp(26px,3vw,34px)/1 Poppins,sans-serif;white-space:nowrap}
+.facts span{font-size:14px;color:var(--sub)}
+.cake{margin-top:clamp(26px,4vw,44px);display:grid;gap:10px;position:relative}
+.heart{width:44px;height:40px;margin:0 0 -4px clamp(26px,6vw,70px)}
+.layer{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:6px 18px;align-items:center;border-radius:999px;padding:16px clamp(18px,3vw,34px);color:#4E2C20}
+.layer .n{font:700 15px Poppins,sans-serif;white-space:nowrap}
+.layer .t{font:600 clamp(17px,2vw,21px)/1.25 Poppins,sans-serif}
+.layer .t small{display:block;font:500 14px/1.4 Inter,sans-serif;opacity:.92}
+.layer .w{font:600 15px Inter,sans-serif;white-space:nowrap}
+.l3{background:#F4C200}.l2{background:#EC861A}.l1{background:#B32B59;color:#fff}
+.base{height:12px;border-radius:0 0 40px 40px;background:var(--line);margin:0 4%}
+.cap{font-size:14px;color:var(--sub);margin-top:10px}
+nav.scroll{display:flex;gap:6px;overflow-x:auto;padding:10px max(5vw,16px);border-block:1px solid var(--line);background:var(--bg);position:relative;z-index:3}
+@media(min-width:900px){nav.scroll{position:sticky;top:0}}
+nav a{flex:none;text-decoration:none;color:var(--ink);font-size:14px;font-weight:500;padding:9px 12px;border-radius:999px}
+nav a:hover,nav a:focus-visible{background:var(--line);outline:none}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:22px 36px}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:18px 20px}
+.dark .card{background:#5C3628;border-color:rgba(252,239,220,.15)}
+.tag{display:inline-block;font-size:13px;font-weight:600;padding:2px 10px;border-radius:999px;background:var(--line);margin:0 4px 6px 0}
+.pc{background:var(--yellow);color:#4E2C20}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;vertical-align:top;padding:10px 12px;border-bottom:1px solid var(--line)}
+th{font:600 14px Inter,sans-serif;color:var(--sub)}
+.scroll{overflow-x:auto}
+.sw{width:44px;height:44px;border-radius:12px;border:1px solid var(--line)}
+.hex{font-variant-numeric:tabular-nums;white-space:nowrap;font-weight:600}
+.ok{white-space:nowrap}
+.photos{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:14px;margin-top:6px}
+.photos img{border-radius:16px;width:100%;height:100%;object-fit:cover;aspect-ratio:4/5}
+.photos img+img{aspect-ratio:3/2}
+.type{display:grid;gap:12px}
+.type div{border-bottom:1px solid var(--line);padding-bottom:12px}
+.f1{font:700 34px/1.1 Poppins,sans-serif}.f2{font:400 17px/1.5 Inter,sans-serif}.f3{font:400 40px/1 Allura,cursive;color:var(--mag)}
+.num{font-variant-numeric:tabular-nums}
+.phone{background:var(--paper);border:1px solid var(--line);border-radius:28px;padding:22px;max-width:360px;margin-inline:auto;box-shadow:0 18px 36px -24px rgba(78,44,32,.45)}
+.mini{display:grid;gap:6px;width:150px;margin:6px auto 14px}
+.mini i{display:block;height:20px;border-radius:999px;background:var(--line);transform-origin:left;transition:background .4s cubic-bezier(.22,1,.36,1),transform .4s cubic-bezier(.22,1,.36,1)}
+.mini i.on{transform:scaleX(1)}
+.mini .h{width:30px;height:28px;margin:0 auto -2px;fill:var(--line);transition:fill .3s}
+.mini .h.on{fill:#B32B59;animation:beat .6s cubic-bezier(.22,1,.36,1)}
+@keyframes beat{40%{transform:scale(1.25)}}
+.st{text-align:center;font:600 20px/1.3 Poppins,sans-serif;min-height:52px}
+.en{text-align:center;font-size:14px;color:var(--sub);min-height:42px}
+button{font:600 16px Inter,sans-serif;min-height:44px;padding:10px 18px;border-radius:999px;border:0;background:#B32B59;color:#fff;cursor:pointer;width:100%}
+button:focus-visible{outline:3px solid var(--yellow);outline-offset:2px}
+.formula{font:600 17px/1.6 Inter,sans-serif;background:#5C3628;border-radius:16px;padding:16px 20px;margin:8px 0 14px}
+.formula span{color:#F4C200}
+.tl{display:grid;gap:10px}
+.tl div{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:14px;align-items:start}
+.bar{height:14px;border-radius:999px;margin-top:6px}
+.q li,.chk li{margin-bottom:8px}
+.chk{list-style:none;padding:0}
+.chk li::before{content:"";display:inline-block;width:14px;height:14px;border:2px solid var(--sub);border-radius:4px;margin-right:10px;vertical-align:-2px}
+.say{border-left:4px solid var(--orange);padding:4px 0 4px 14px;margin:10px 0}
+.say p{margin:0}
+.say .en2{color:var(--sub);font-size:15px}
+footer{font-size:14px}
+@media(max-width:900px){.three{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:760px){.top{grid-template-columns:minmax(0,1fr)}.cake{order:2}}
+@media(max-width:600px){table{font-size:14px}th,td{padding:8px 6px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:10px;border:0;padding:3px 0}.stack td::before{content:attr(data-l);font-weight:600;color:var(--sub);font-size:13px}.layer{grid-template-columns:minmax(0,1fr);border-radius:26px;gap:2px}.photos{grid-template-columns:minmax(0,1fr)}.tl div{grid-template-columns:minmax(0,1fr);gap:2px}}
+@media(prefers-reduced-motion:reduce){.mini i,.mini .h{transition:none;animation:none!important}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<header class="band">
+ <div class="in">
+  <img class="logo" src="img/logo.png" alt="Logo de Candy Cake, breakfast & dessert" width="220" height="39">
+  <div class="top">
+   <div>
+    <h1>Candy Cake: estudio de esencia y plan de un sistema pequeño</h1>
+    <p class="lead">Candy Cake ya tiene la demanda. Lo que pierde está en la fila del fin de semana, en el corte de caja en efectivo y en los encargos de pastel por WhatsApp. Proponemos un sistema web en tres capas, como su logo, para ordenar el día y convertir la espera en venta.</p>
+    <p class="sub small">ViBE · estudio al 6 de diciembre de 2026 · datos sin confirmar marcados como <span class="tag pc">por confirmar</span></p>
+   </div>
+   <div class="facts">
+    <div><b>4.7</b><span>Google, 2,346 reseñas</span></div>
+    <div><b>98%</b><span>recomienda en Facebook, 1,769 opiniones</span></div>
+    <div><b>40 mil</b><span>seguidores: 23 mil en Facebook, 17.2 mil en Instagram</span></div>
+    <div><b>Efectivo</b><span>única forma de pago hoy</span></div>
+   </div>
+  </div>
+
+  <div class="cake" aria-label="Plan del sistema en tres capas">
+   <svg class="heart" viewBox="0 0 44 40" aria-hidden="true"><path d="M22 38C9 28 2 21 2 12.5 2 6.5 6.7 2 12.4 2c4 0 7.4 2.3 9.6 5.6C24.2 4.3 27.6 2 31.6 2 37.3 2 42 6.5 42 12.5 42 21 35 28 22 38z" fill="#B32B59"/></svg>
+   <div class="layer l3"><span class="n">Fase 3</span><span class="t">Tablero de ganancias del día<small>Ventas, ticket promedio, corte de caja y merma de vitrina en una pantalla</small></span><span class="w">≈ 3 semanas</span></div>
+   <div class="layer l2"><span class="n">Fase 2</span><span class="t">Pedidos para llevar y pasteles por encargo<small>Menú bilingüe con pre-orden, vitrina para llevar y encargos con anticipo</small></span><span class="w">≈ 4 semanas</span></div>
+   <div class="layer l1"><span class="n">Fase 1</span><span class="t">Fila virtual y panel de mesas<small>Tiempo de espera en vivo por QR, aviso al cliente y estado de mesas para el personal</small></span><span class="w">≈ 4 semanas</span></div>
+   <div class="base"></div>
+  </div>
+  <p class="cap">Se construye de abajo hacia arriba: cada capa funciona sola y cobra sentido con la anterior. El corazón es el cliente. Duraciones estimadas, a validar en el diseño detallado.</p>
+ </div>
+</header>
+
+<nav class="scroll" aria-label="Secciones">
+ <a href="#resumen">Resumen</a><a href="#historia">Historia</a><a href="#oferta">Oferta</a><a href="#publico">Público</a><a href="#identidad">Identidad visual</a><a href="#movimiento">Movimiento</a><a href="#tono">Tono</a><a href="#competencia">Competencia</a><a href="#plan">Plan del sistema</a><a href="#oportunidades">Oportunidades</a><a href="#demo">Demo</a><a href="#pendientes">Pendientes</a><a href="#fuentes">Fuentes</a>
+</nav>
+
+<section id="resumen" class="band paper"><div class="in cols">
+ <div>
+  <h2>Un desayuno familiar con vitrina propia, desde el año 2000</h2>
+  <p><b>Quiénes son.</b> Pastelería boutique y restaurante de desayunos en el centro de Puerto Peñasco, abierto todos los días de 7:30 a.m. a 9:00 p.m.</p>
+  <p><b>Qué los hace únicos.</b> Juntan dos negocios en uno: desayuno mexicano abundante y una vitrina de pastelería hecha en casa (donas, mini pasteles, 11 sabores de pastel por encargo).</p>
+  <p><b>Dónde están.</b> Son uno de los desayunos más reseñados del puerto y se llenan antes de las 9 a.m. los fines de semana, con reseñas mayormente en inglés.</p>
+ </div>
+ <div id="historia">
+  <h2>Historia y filosofía: tradición de casa, no cadena</h2>
+  <p>El sitio dice "pastelería boutique desde el año 2000" y "más de dos décadas endulzando las mañanas". Casago cuenta que abrió en noviembre de 2000 como la primera cafetería del pueblo con barra de espresso, y lo describe como panadería y café familiar.</p>
+  <p>Su propia frase, en Instagram y Facebook: "Más que un complemento, toda una experiencia". Lo que transmiten: hecho en casa todos los días, porciones generosas y un trato cercano. Las reseñas repiten "todo fresco" y "personal amable".</p>
+  <p>Cierran a fin de año y reabren en enero: anunciaron su regreso el 24 de enero de 2025, y el 15 de enero de 2026 publicaron que la fila "se salió de control" horas antes de abrir. Ese cierre es la ventana natural para instalar el sistema.</p>
+  <p class="small sub"><span class="tag pc">por confirmar</span> Quién fundó el negocio, cómo pasó de cafetería a pastelería, y la chef ejecutiva que menciona Casago (Marilyn Annissa Núñez Hernández).</p>
+ </div>
+</div></section>
+
+<section id="oferta" class="band"><div class="in">
+ <h2>Producto estrella: el desayuno llena la mesa, la vitrina se va a casa</h2>
+ <p>El desayuno atrae, pero la pastelería es lo que nadie más en el puerto tiene en la misma mesa. La vitrina también se vende sin ocupar mesa, y eso es clave para el sistema: cada caja de donas para llevar es venta extra en hora pico.</p>
+ <div class="scroll"><table class="stack">
+  <thead><tr><th>Línea</th><th>Lo que venden</th><th>Lo que la distingue</th></tr></thead>
+  <tbody>
+   <tr><td>Desayunos</td><td>Chilaquiles, omelet Abuelita con rajas, omelet de chilaquiles, huevos rancheros y divorciados, Arrachera Sonora, pan francés brioche, Candy Lover, Mickey Waffle, pan de elote en ollita</td><td>Porciones grandes y platillos de la casa con nombre propio</td></tr>
+   <tr><td>Pastelería</td><td>Donas, mini pasteles, pastel por encargo en 11 sabores (tres leches, red velvet, zanahoria, chocolate alemán, snicker)</td><td>"La mejor selección de repostería del pueblo", según Casago</td></tr>
+   <tr><td>Bebidas</td><td>Café de olla en jarrito de barro, horchata latte, jugo de naranja natural, variedad de cafés</td><td>Firmas mexicanas que se fotografían bien</td></tr>
+   <tr><td>Tarde</td><td>Hamburguesas signature (sábado y domingo de 1 a 9 p.m.), lasaña estacional, pizzas recién agregadas</td><td>Extiende el día más allá del desayuno</td></tr>
+  </tbody>
+ </table></div>
+ <p class="small sub" style="margin-top:12px">El sitio habla de más de 60 platillos y Casago de 32 más temporada <span class="tag pc">por confirmar</span>. Servicio para comer ahí y para llevar, sin delivery. Reservaciones solo de 1 a 9 p.m. por WhatsApp; las mañanas son sin reservación.</p>
+</div></section>
+
+<section id="publico" class="band paper"><div class="in cols">
+ <div>
+  <h2>Público: locales y turistas, y hay que hablarles en dos idiomas</h2>
+  <p>Casago lo describe como favorito de locales y turistas. En Wanderlog y Airbnb las reseñas visibles están en inglés, y en Facebook una clienta cuenta que compró un pastel de último minuto para el viaje de regreso a Phoenix. El peso de visitantes de Arizona es alto; la proporción exacta sigue <span class="tag pc">por confirmar</span>.</p>
+  <p>Ellos ya escriben en dos idiomas a medias: historias destacadas como "Horario/Hours" y hashtags como #rockypoint, pero textos y sitio en español. Todo lo que vea el cliente en el sistema debe ser bilingüe, español primero, con cambio de idioma en un toque.</p>
+ </div>
+ <div class="card">
+  <h3>Cuándo llegan</h3>
+  <p>Mañanas de fin de semana: las reseñas recomiendan llegar antes de las 9 a.m. y Casago avisa que "se llena rápido". Es la misma hora pico que estudia el proyecto del ITSPP.</p>
+  <h3>Quiénes son</h3>
+  <p>Grupos y familias de visita (el Mickey Waffle sugiere niños, es una inferencia) y residentes que vuelven seguido. Una reseña de agosto de 2026 lo llama "nuestro restaurante favorito en Rocky Point".</p>
+ </div>
+</div></section>
+
+<section id="identidad" class="band"><div class="in">
+ <h2>Identidad visual: los colores salen del pastel del logo</h2>
+ <p>La paleta no se inventa: son las tres capas del ícono (amarillo, naranja, magenta), el café de la palabra "candy" y la crema del sitio. Ellos mismos ya la usan como sistema: sus historias destacadas de Instagram son círculos amarillo, naranja y magenta. Mantenerla hace que el sistema se sienta suyo desde la primera pantalla. Contrastes medidos con la fórmula WCAG 2.1; AA pide 4.5:1 para texto normal.</p>
+ <div class="scroll"><table class="stack">
+  <thead><tr><th></th><th>Color</th><th>Rol</th><th>De dónde sale</th><th>Contraste</th></tr></thead>
+  <tbody>
+   <tr><td><div class="sw" style="background:#FFF9F0"></div></td><td>Crema <span class="hex">#FFF9F0</span></td><td>Fondo</td><td>Fondo del sitio; se siente a masa y merengue, sin el blanco clínico</td><td class="ok">Texto café 11.8:1 ✓</td></tr>
+   <tr><td><div class="sw" style="background:#4E2C20"></div></td><td>Café chocolate <span class="hex">#4E2C20</span></td><td>Texto y titulares</td><td>La palabra "candy" del logo</td><td class="ok">11.8:1 sobre crema ✓</td></tr>
+   <tr><td><div class="sw" style="background:#B32B59"></div></td><td>Magenta <span class="hex">#B32B59</span></td><td>Primario: botones y acciones</td><td>La palabra "cake" y la capa inferior</td><td class="ok">Texto blanco 6.2:1 ✓</td></tr>
+   <tr><td><div class="sw" style="background:#EC861A"></div></td><td>Naranja <span class="hex">#EC861A</span></td><td>Acento y alerta ("espera alta")</td><td>Capa media del ícono</td><td>Solo relleno con texto café, 4.7:1 ✓. Nunca texto sobre crema (2.5:1)</td></tr>
+   <tr><td><div class="sw" style="background:#F4C200"></div></td><td>Amarillo <span class="hex">#F4C200</span></td><td>Resaltado ("nuevo", "recomendado")</td><td>Capa superior del ícono</td><td class="ok">Texto café 7.4:1 ✓</td></tr>
+   <tr><td><div class="sw" style="background:#1F7A36"></div></td><td>Verde <span class="hex">#1F7A36</span></td><td>Éxito ("mesa lista", "pagado")</td><td>Ajuste del verde del sitio (#2A8F3F), que solo da 3.9:1</td><td class="ok">5.2:1 sobre crema ✓</td></tr>
+  </tbody>
+ </table></div>
+
+ <div class="cols" style="margin-top:28px">
+  <div>
+   <h3>Tipografías (Google Fonts)</h3>
+   <div class="type">
+    <div><div class="f1">Tu mesa está lista</div><span class="small sub">Poppins 600/700, titulares. Geométrica y redonda como "candy" en el logo, y ya la usa su sitio.</span></div>
+    <div><div class="f2 num">3 personas antes que tú · espera estimada 12 min</div><span class="small sub">Inter 400–600, texto, panel y caja. Legible en tablet a un brazo de distancia, con cifras tabulares para tiempos y dinero.</span></div>
+    <div><div class="f3">¡Gracias por venir!</div><span class="small sub">Allura, solo en detalles de marketing. La letra script se lee mal en pantallas operativas, así que no entra al panel. El sitio también carga Cormorant Garamond; en el sistema sobra.</span></div>
+   </div>
+  </div>
+  <div>
+   <h3>Estilo fotográfico</h3>
+   <p>Hoy tienen dos registros. El sitio: mesa de madera rústica, plato blanco cuadrado, vista a 45° y luz de ventana dura. Instagram, más reciente: fondos oscuros, luz cálida lateral, cafetera de peltre turquesa, frascos de vidrio y manos sirviendo. El segundo es hacia donde va la marca.</p>
+   <p>Para la sesión de producto: el registro oscuro y editorial para redes y la pantalla del local; tomas cenitales 1:1 con fondo parejo para las tarjetas del menú, donde todas deben verse iguales; vitrina sobre fondo crema para el catálogo para llevar. Su logo alterno, en script con un corazón y bordado en los mandiles, sirve para detalles como el ticket o el empaque.</p>
+   <div class="photos">
+    <img src="img/plato-arrachera.jpg" alt="Arrachera con huevos, chile relleno, aguacate y papas sobre plato blanco en mesa de madera" loading="lazy">
+    <img src="img/plato-candy-lover.jpg" alt="Pan francés con fruta, enchiladas y huevo con tocino en plato blanco sobre madera" loading="lazy">
+   </div>
+   <p class="small sub" style="margin-top:8px">Fotos de su sitio web.</p>
+  </div>
+ </div>
+</div></section>
+
+<section id="movimiento" class="band paper"><div class="in cols">
+ <div>
+  <h2>Movimiento: cálido para el cliente, rápido para el personal</h2>
+  <p>La marca es dulce y familiar, no juvenil ni acelerada. Para el cliente, movimientos suaves que terminan despacio (la curva de su sitio, cubic-bezier(.22, 1, .36, 1), en unos 400 ms). Para el personal, cambios de 150 ms sin adornos: lo usan con prisa y con las manos ocupadas. Con "reducir movimiento" activado, solo cambian los colores.</p>
+  <h3>1. La fila que se hornea</h3>
+  <p>El pastel del logo se arma capa por capa desde la base mientras avanzas: magenta al acercarte, naranja cuando eres el siguiente, amarillo al completarse, y el corazón late una vez: tu mesa está lista. Pruébalo aquí.</p>
+  <h3>2. A la cajita</h3>
+  <p>Al agregar donas al pedido para llevar, la miniatura cae unos 12 px hacia el ícono de caja y el contador da un salto breve (180 ms). Sin rebotes largos.</p>
+  <h3>3. Mesa libre en el panel</h3>
+  <p>Al tocar "Libre", la tarjeta cambia a verde con un fundido de 150 ms y sube a la lista de disponibles. Nada decorativo.</p>
+ </div>
+ <div>
+  <div class="phone" aria-live="polite">
+   <p class="small sub" style="text-align:center;margin:0">Fila virtual · ejemplo</p>
+   <div class="mini">
+    <svg class="h" id="mh" viewBox="0 0 44 40" aria-hidden="true"><path d="M22 38C9 28 2 21 2 12.5 2 6.5 6.7 2 12.4 2c4 0 7.4 2.3 9.6 5.6C24.2 4.3 27.6 2 31.6 2 37.3 2 42 6.5 42 12.5 42 21 35 28 22 38z"/></svg>
+    <i id="m3"></i><i id="m2"></i><i id="m1"></i>
+   </div>
+   <div class="st" id="st"></div>
+   <div class="en" id="en"></div>
+   <button id="adv" type="button">Avanzar la fila</button>
+  </div>
+ </div>
+</div></section>
+
+<section id="tono" class="band"><div class="in cols">
+ <div>
+  <h2>Tono de voz: cálido, juguetón y antojable</h2>
+  <p>Así escriben en sus redes: "Tu mañana merece algo mejor", "¿Nos extrañaron?", "esto se salió de control 😅". Hablan de tú, con frases cortas, humor ligero y el antojo antes que la regla. Nada de "estimado cliente". En inglés, el mismo calor sin traducir literal. Los emojis caben en mensajes al cliente, no en el panel del personal.</p>
+  <p>Cuando hay una limitación, como el pago solo en efectivo, se dice claro y con una solución al lado.</p>
+ </div>
+ <div>
+  <div class="say"><p>¡Ya casi! Tu mesa estará lista en unos 5 minutos. Ve acercándote.</p><p class="en2">Almost there! Your table will be ready in about 5 minutes. Head on over.</p></div>
+  <div class="say"><p>¿Un antojito para más tarde? Aparta tus donas y llévatelas al salir.</p><p class="en2">Something sweet for later? Save your donuts and grab them on your way out.</p></div>
+  <div class="say"><p>Por ahora solo aceptamos efectivo. Te mostramos tu total antes de que llegues.</p><p class="en2">We're cash only for now. We'll show your total before you arrive.</p></div>
+ </div>
+</div></section>
+
+<section id="competencia" class="band paper"><div class="in">
+ <h2>Competencia local: nadie en el puerto ofrece fila virtual ni pedido anticipado</h2>
+ <p>El rival directo es Kaffeehaus: misma calificación, más reseñas y el mismo dolor (esperas largas, solo efectivo). Ninguno de los cafés revisados tiene pedidos en línea, reservaciones digitales ni menú bilingüe; la mayoría solo tiene Facebook. Candy Cake ya parte con ventaja: sitio propio y reservaciones por WhatsApp.</p>
+ <div class="scroll"><table class="stack">
+  <thead><tr><th>Negocio</th><th>Reseñas</th><th>Qué hace digitalmente</th><th>Pago</th></tr></thead>
+  <tbody>
+   <tr><td><a href="https://wanderlog.com/place/details/2807028">Kaffeehaus</a></td><td class="num">Google 4.7 (2,428), TripAdvisor 4.7 (743)</td><td>Solo Facebook. Reseñas mencionan esperas largas</td><td>Solo efectivo</td></tr>
+   <tr><td><a href="https://wanderlog.com/place/details/2904312/giuseppis-espresso-in-rocky-point">Giuseppi's Espresso</a></td><td class="num">Google 4.6 (213)</td><td>Sin sitio propio; buffet dominical</td><td>Solo efectivo</td></tr>
+   <tr><td><a href="https://casago.com/rocky-point/restaurants/boxha-boox/">Boxha Boox</a></td><td>Sin dato</td><td>Facebook y drive-thru. Las fuentes no coinciden sobre pedidos por teléfono y delivery</td><td>Sin dato</td></tr>
+   <tr><td><a href="https://casago.com/rocky-point/restaurants/cafe-lotto">Café Lotto</a></td><td>Sin dato</td><td>Facebook; para llevar</td><td>Sin dato</td></tr>
+   <tr><td>Panadería La Tapatía</td><td>Sin dato</td><td>Panadería desde 1950; sin datos digitales encontrados</td><td>Sin dato</td></tr>
+   <tr><td>Caffenio</td><td>Sin dato</td><td>No apareció en las fuentes consultadas <span class="tag pc">por confirmar</span></td><td>Sin dato</td></tr>
+  </tbody>
+ </table></div>
+ <p class="small sub" style="margin-top:12px">El hueco: ser el primer desayuno del puerto donde esperas desde tu casa o tu hotel, pides antes de llegar y apartas tus pasteles. Para un turista que no conoce la fila, eso es razón para elegir.</p>
+</div></section>
+
+<section id="plan" class="band dark"><div class="in">
+ <h2>Plan del sistema: tres capas que atacan dónde se escapa el dinero</h2>
+ <p>Retoma la aplicación del proyecto del ITSPP (fila virtual, estado en vivo, pre-orden, panel del personal) y le suma lo que mueve la ganancia diaria: vitrina para llevar, encargos con anticipo y un corte de caja claro. Es una app web que se abre con QR, sin descargar nada, más una tablet para el personal.</p>
+ <div class="scroll"><table class="stack">
+  <thead><tr><th>Dónde se pierde hoy</th><th>Evidencia</th><th>Qué lo resuelve</th><th>Indicador</th></tr></thead>
+  <tbody>
+   <tr><td>Gente que se va al ver la fila</td><td>Reseñas: llegar antes de las 9, "little wait"</td><td>Fila virtual y espera en vivo (fase 1)</td><td>Abandonos por hora pico</td></tr>
+   <tr><td>Mesas que tardan en liberarse</td><td>Capacidad menor que la demanda (proyecto ITSPP)</td><td>Panel de mesas con tiempo de ocupación (fase 1)</td><td>Rotación de mesas por hora</td></tr>
+   <tr><td>Vitrina que solo ve quien entra</td><td>Casago recomienda llevar pastelitos; una turista compró pastel listo un sábado lleno. Facebook ya ofrece "retiro en el negocio"</td><td>Pre-orden, para llevar y sugerencia al final de la fila (fase 2)</td><td>Ticket promedio y ventas para llevar</td></tr>
+   <tr><td>Encargos de pastel por mensaje</td><td>Pedidos "sobre pedido" por WhatsApp; en Facebook quedó sin respuesta "¿hacen red velvet o es por encargo?"</td><td>Formulario de pastel con sabor, tamaño, fecha y anticipo (fase 2)</td><td>Encargos por semana y cancelaciones</td></tr>
+   <tr><td>Caja solo en efectivo</td><td>Sitio: "aceptamos únicamente efectivo". En Instagram un cliente pregunta "¿ya aceptan tarjeta?"</td><td>Corte de caja digital; anticipos con link de pago externo, si el dueño acepta (fase 3)</td><td>Diferencias de caja por día</td></tr>
+   <tr><td>Producción de vitrina a ojo</td><td>Sin dato <span class="tag pc">por confirmar</span></td><td>Registro de vendido contra sobrante (fase 3)</td><td>Merma diaria de pan y donas</td></tr>
+  </tbody>
+ </table></div>
+
+ <div class="cols" style="margin-top:26px">
+  <div>
+   <h3>Cómo se mide la ganancia</h3>
+   <div class="formula">Ganancia extra por día = <span>ventas recuperadas</span> por menos abandonos + <span>mesas extra</span> × ticket promedio + <span>para llevar y encargos</span> × margen + <span>merma evitada</span> − costo diario del sistema y comisiones</div>
+   <p class="sub">Las metas se fijan después de medir la línea base, nunca antes, igual que en el proyecto del ITSPP. Se presenta en varios niveles de adopción de la fila virtual.</p>
+   <h3 style="margin-top:18px">Reglas de operación</h3>
+   <ul class="q">
+    <li>Fila híbrida: quien llega sin la app se anota en la misma fila desde la tablet.</li>
+    <li>Los estados se actualizan con lo que el personal ya hace, como cobrar o levantar la mesa.</li>
+    <li>Los pagos pasan por un procesador externo; el negocio no guarda datos de tarjetas.</li>
+    <li>Avisos al cliente por WhatsApp o SMS; el costo por mensaje se define en el diseño detallado.</li>
+   </ul>
+  </div>
+  <div>
+   <h3>Calendario propuesto</h3>
+   <div class="tl">
+    <div><b>Semanas 1–2</b><span>Medición de línea base: tiempos, llegadas, abandonos y ventas por hora.<span class="bar" style="display:block;width:22%;background:#E3CDBA"></span></span></div>
+    <div><b>Semanas 3–6</b><span>Fase 1: fila virtual, espera en vivo, panel de mesas y pantalla "tu turno" en el local. Piloto un fin de semana.<span class="bar" style="display:block;width:44%;background:#B32B59"></span></span></div>
+    <div><b>Semanas 7–10</b><span>Fase 2: menú bilingüe, pre-orden y para llevar, pasteles por encargo con anticipo.<span class="bar" style="display:block;width:44%;background:#EC861A"></span></span></div>
+    <div><b>Semanas 11–13</b><span>Fase 3: tablero del día con ventas, ticket, corte de caja y merma.<span class="bar" style="display:block;width:33%;background:#F4C200"></span></span></div>
+   </div>
+   <p class="sub small" style="margin-top:14px">Cierran cada fin de año y reabren a mediados o finales de enero con fila enorme. La instalación cabe en ese cierre, y la reapertura es la prueba ideal de la fase 1. Fechas exactas tras la cita con el dueño.</p>
+   <p class="sub small">Si la alianza con Porto Padel Club abre un segundo punto de venta, el sistema debe manejar más de una sucursal desde la fase 3 <span class="tag pc">por confirmar</span>.</p>
+   <h3 style="margin-top:18px">Qué no incluye</h3>
+   <p class="sub">App nativa de tienda, delivery propio, contabilidad o nómina. Se integra al sitio actual en vez de rehacerlo.</p>
+  </div>
+ </div>
+</div></section>
+
+<section id="oportunidades" class="band"><div class="in">
+ <h2>Oportunidades para ViBE: el sistema primero, el sitio ya existe</h2>
+ <div class="three">
+  <div class="card"><span class="tag pc">Alta</span><h3>Fila virtual y punto de venta ligero</h3><p>Ataca el dolor que todas las reseñas mencionan y deja datos para cobrar el resto del proyecto.</p></div>
+  <div class="card"><span class="tag pc">Alta</span><h3>Menú digital bilingüe con pedido</h3><p>Abre la vitrina al cliente que espera y al turista que no habla español. El pago queda opcional.</p></div>
+  <div class="card"><span class="tag">Media</span><h3>Diseño de pantallas</h3><p>Pantalla "tu turno" en el local y menú en TV con la paleta del pastel. Barato y muy visible.</p></div>
+  <div class="card"><span class="tag">Media</span><h3>Sitio web</h3><p>Ya tienen uno con su paleta. Conviene agregarle versión en inglés y el botón a la fila, no rehacerlo.</p></div>
+  <div class="card"><span class="tag">Baja</span><h3>App móvil nativa</h3><p>Un turista no descarga una app para un desayuno. La web por QR hace lo mismo sin fricción.</p></div>
+  <div class="card"><span class="tag">Media</span><h3>Encargos de pastel</h3><p>Formulario y calendario de producción. Ordena WhatsApp y asegura el anticipo.</p></div>
+ </div>
+</div></section>
+
+<section id="demo" class="band paper"><div class="in">
+ <h2>Ideas para la demo: tres direcciones para elegir</h2>
+ <div class="three">
+  <div class="card"><h3>La vitrina</h3><p>El cliente primero. Fondo crema, fotos grandes de madera y plato blanco, tarjetas que parecen charolas de vitrina. La fila termina mostrando los pasteles para llevar. Sirve para enamorar al dueño por el antojo.</p></div>
+  <div class="card"><h3>Capas</h3><p>El sistema gráfico son las tres franjas del logo: cada estado es una capa, barras redondeadas, colores planos y Poppins grande. Más reconocible y juvenil; luce en la pantalla "tu turno" del local.</p></div>
+  <div class="card"><h3>La cocina por dentro</h3><p>El dueño primero. Panel en café chocolate con cifras grandes: personas en fila, mesas libres, encargos del día, ventas y caja. Sirve para defender el sistema con números de ganancia.</p></div>
+ </div>
+</div></section>
+
+<section id="pendientes" class="band"><div class="in cols">
+ <div>
+  <h2>Pendientes por confirmar</h2>
+  <ul class="chk">
+   <li>Qué es la alianza con Porto Padel Club: un teaser en septiembre de 2026 y un "Wellness Saturday" con brunch el 12 de diciembre. ¿Segundo punto de venta o solo eventos?</li>
+   <li>Quién administra el sitio candycakepco.com. Es oficial: lo enlaza su Instagram verificado.</li>
+   <li>Origen: cafetería con espresso (Casago) o pastelería boutique (sitio), y quién lo fundó.</li>
+   <li>Dirección: Instagram, Facebook y Casago dicen Lázaro Cárdenas y Niños Héroes #239; el sitio y Wanderlog, C. 24 Lázaro Cárdenas del Río. Quizá es la misma esquina.</li>
+   <li>Horario de lunch: Instagram dice 1 a 9 p.m. y Facebook 1 a 5 p.m.; Facebook parece desactualizado.</li>
+   <li>Número de platillos: más de 60 (sitio) o 32 más temporada (Casago).</li>
+   <li>Qué proporción del público viene de Arizona; TikTok (@candycake_pco) no se revisó.</li>
+  </ul>
+  <p class="small sub">Limitaciones: no hubo fotos ni notas de visita de incógnito. Instagram y Facebook se revisaron desde la sesión del equipo en Chrome (perfil, publicaciones recientes y opiniones visibles). TripAdvisor bloqueó la lectura y su calificación viene de Wanderlog.</p>
+ </div>
+ <div>
+  <h2>Preguntas para la cita con el dueño</h2>
+  <ol class="q">
+   <li>¿Cuántas mesas tienen y cuánta gente espera un sábado a las 9?</li>
+   <li>¿Ventas y ticket promedio de un día normal y de un fin de semana? ¿Cuántos se van sin entrar?</li>
+   <li>¿Cómo toman hoy los encargos de pastel, cuántos por semana, piden anticipo?</li>
+   <li>¿Cómo registran ventas y hacen el corte de caja? ¿Comandas en papel o punto de venta?</li>
+   <li>¿Aceptarían cobrar anticipos con link de pago aunque la tienda siga en efectivo?</li>
+   <li>¿Cuánto pan y cuántas donas sobran al cierre?</li>
+   <li>¿Tienen tablet e internet estable en el piso?</li>
+   <li>¿Quién maneja las redes y el sitio?</li>
+   <li>¿Qué viene con Porto Padel Club: otra sucursal, una barra o solo eventos?</li>
+  </ol>
+ </div>
+</div></section>
+
+<footer id="fuentes" class="band paper"><div class="in">
+ <h2>Fuentes</h2>
+ <p class="sub">Consultadas el 6 de diciembre de 2026.</p>
+ <ul>
+  <li><a href="https://www.instagram.com/candycakepco/">Instagram @candycakepco</a>: cuenta verificada, 17.2 mil seguidores, 1,823 publicaciones; publicaciones del <a href="https://www.instagram.com/p/DFMHsc8M-gP/">23 ene 2025</a>, <a href="https://www.instagram.com/candycakepco/reel/DTjgP9iAAC6/">15 ene 2026</a> y <a href="https://www.instagram.com/candycakepco/p/DgnIQvam1hr/">6 dic 2026</a>, y el <a href="https://www.instagram.com/porto_padel/reel/DdSX4pDFOqM/">teaser con Porto Padel Club</a>.</li>
+  <li><a href="https://www.facebook.com/profile.php?id=100064567514767">Facebook Candy Cake.</a>: 23 mil seguidores, 98% de recomendación en 1,769 opiniones, horarios, servicios y opiniones visibles.</li>
+  <li><a href="http://candycakepco.com/">candycakepco.com</a>: menú, pasteles, horarios, pago, reservaciones, redes y estilos (colores y fuentes del CSS).</li>
+  <li><a href="https://wanderlog.com/place/details/2904243/candy-cake-breakfast-and-dessert">Wanderlog, Candy Cake</a>: calificaciones de Google y TripAdvisor, reseñas y platillos.</li>
+  <li><a href="https://casago.com/rocky-point/restaurants/candy-cake/">Casago, Candy Cake</a>: historia, horarios, pago y platillos.</li>
+  <li><a href="https://casago.com/rocky-point/top-8-breakfast-brunch-restaurants-in-rocky-point-mexico">Casago, mejores desayunos de Rocky Point</a>.</li>
+  <li><a href="https://www.airbnb.com/things-to-do/places/0ab5a2fb-cd52-4509-99e2-51f6e2183821">Airbnb, recomendaciones locales</a>.</li>
+  <li>Competencia: <a href="https://wanderlog.com/place/details/2807028">Kaffeehaus</a>, <a href="https://wanderlog.com/place/details/2904312/giuseppis-espresso-in-rocky-point">Giuseppi's</a>, <a href="https://casago.com/rocky-point/restaurants/boxha-boox/">Boxha Boox</a>, <a href="https://casago.com/rocky-point/restaurants/cafe-lotto">Café Lotto</a>. La Tapatía solo por resultado de búsqueda.</li>
+  <li><a href="https://claude.ai/artifact/2ZYUbRRNWY4jQVgBCk19yL">Contexto de la propuesta: Candy Cake</a> (proyecto de Administración de proyectos, ITSPP).</li>
+ </ul>
+</div></footer>
+
+<script>
+{
+ const steps=[
+  {n:0,es:"Estás en la fila: 4 grupos antes que tú",en:"You're in line: 4 parties ahead of you"},
+  {n:1,es:"Faltan 2 grupos · unos 12 min",en:"2 parties to go · about 12 min"},
+  {n:2,es:"¡Ya casi! Eres el siguiente",en:"Almost there! You're next"},
+  {n:3,es:"¡Tu mesa está lista!",en:"Your table is ready!"}
+ ];
+ const cols=["#F4C200","#EC861A","#B32B59"];
+ const bars=[document.getElementById("m3"),document.getElementById("m2"),document.getElementById("m1")];
+ const heart=document.getElementById("mh");
+ const st=document.getElementById("st"),en=document.getElementById("en"),btn=document.getElementById("adv");
+ let i=0;
+ const show=()=>{
+  const s=steps[i];
+  st.textContent=s.es;en.textContent=s.en;
+  bars.forEach((b,k)=>{const lit=k>=3-s.n&&s.n>0;b.style.background=lit?cols[k]:"";});
+  heart.classList.toggle("on",s.n===3);
+  btn.textContent=s.n===3?"Reiniciar ejemplo":"Avanzar la fila";
+ };
+ btn.addEventListener("click",()=>{i=(i+1)%steps.length;show();});
+ show();
+}
+</script>
+</body>
+</html>
