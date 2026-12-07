@@ -15,7 +15,7 @@
     {
       "binding": "DB",
       "database_name": "candycake-demo-db",
-      "database_id": "00000000-0000-0000-0000-000000000000",
+      "database_id": "207d1492-3462-4beb-ad1f-d81c0315ec63",
       "migrations_dir": "migrations"
     }
   ],

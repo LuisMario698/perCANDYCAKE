@@ -40,6 +40,21 @@ describe("hash de contraseña", () => {
   });
 });
 
+describe("cambiar la contraseña con scripts/seed-admin.mjs", () => {
+  it("funciona aunque haya una sesión abierta, la cierra y deja entrar con la nueva", async () => {
+    // @ts-expect-error módulo .mjs sin tipos
+    const { seedSql } = await import("../scripts/seed-sql.mjs");
+    await env.DB.prepare("UPDATE users SET id = 1").run();
+    const old = await login();
+    expect(old.status).toBe(200);
+    const h = await hashPassword("nueva-segura-2");
+    await env.DB.exec(seedSql({ email: EMAIL, hash: h.hash, salt: h.salt, iterations: h.iterations }));
+    expect((await env.DB.prepare("SELECT COUNT(*) AS n FROM users").first<{ n: number }>())?.n).toBe(1);
+    expect((await call("/api/admin/me", { headers: { Cookie: cookieOf(old) } })).status).toBe(401);
+    expect((await login("nueva-segura-2")).status).toBe(200);
+  });
+});
+
 describe("sesión del panel", () => {
   it("el login correcto da una cookie segura y /me responde el correo", async () => {
     const res = await login();
