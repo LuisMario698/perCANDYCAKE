@@ -226,17 +226,6 @@ textarea {
 }
 
 /* ── Franjas de sistema ──────────────────────────────── */
-.demo-banner {
-  background: var(--ink);
-  color: rgba(250, 247, 242, 0.86);
-  font-size: 0.72rem;
-  font-weight: 500;
-  letter-spacing: 0.015em;
-  line-height: 1.35;
-  padding: 6px var(--pad);
-  text-align: center;
-}
-
 .offline-notice {
   background: var(--yellow);
   color: var(--ink);

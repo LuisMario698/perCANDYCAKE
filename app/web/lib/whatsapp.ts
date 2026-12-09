@@ -38,7 +38,7 @@ export const orderTotal = (items: OrderLine[]) => items.reduce((s, l) => s + l.q
 export function buildOrderMessage(o: Order): string {
   const total = orderTotal(o.items);
   const lines: string[] = [
-    "*Nuevo pedido — Candy Cake (demo)*",
+    "*Nuevo pedido — Candy Cake*",
     `Modo: ${o.mode === "pickup" ? "Para llevar" : "A domicilio"}`,
     `Cliente: ${o.customer.name.trim()} · ${o.customer.phone}`,
     `Idioma del cliente: ${o.lang.toUpperCase()}`,
@@ -64,7 +64,7 @@ export function buildOrderMessage(o: Order): string {
 
 export function buildReservationMessage(r: Reservation): string {
   const lines = [
-    "*Reservación — Candy Cake (demo)*",
+    "*Reservación — Candy Cake*",
     `Cliente: ${r.name.trim()} · ${r.phone}`,
     `Idioma del cliente: ${r.lang.toUpperCase()}`,
     "",

@@ -1,10 +1,6 @@
 export type Lang = "es" | "en";
 
 const dict = {
-  banner: {
-    es: "Demo interactiva de ViBE para Candy Cake · entorno de demostración",
-    en: "ViBE interactive demo for Candy Cake · demonstration environment",
-  },
   "nav.menu": { es: "Menú", en: "Menu" },
   "nav.queue": { es: "Fila", en: "Waitlist" },
   "nav.reserve": { es: "Reservar", en: "Book a table" },

@@ -1,7 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Inter, Poppins } from "next/font/google";
 import type { ReactNode } from "react";
-import { DemoBanner } from "@/components/DemoBanner";
 import { LangProvider } from "@/components/LangProvider";
 import { SwRegister } from "@/components/SwRegister";
 import "./globals.css";
@@ -30,7 +29,6 @@ export default function RootLayout({ children }: { children: ReactNode }) {
     <html lang="es-MX" className={`${poppins.variable} ${inter.variable}`}>
       <body>
         <LangProvider>
-          <DemoBanner />
           {children}
           <SwRegister />
         </LangProvider>

@@ -15,7 +15,7 @@ const require = createRequire(import.meta.url);
 const sharp = require(join(root, "web/node_modules/sharp"));
 
 const force = process.argv.includes("--force");
-const UA = "CandyCakeMenuDemo/1.0 (https://candycake-demo.luismario698g.workers.dev)";
+const UA = "CandyCakeMenu/1.0";
 
 const NOISE_RE =
   /\b(menu|sign|storefront|exterior|interior|building|street|logo|poster|flyer|banner|map|flag|portrait|selfie|dog|cat|pet|car|truck|cartoon|illustration|drawing|sketch|clipart|icon|diagram|packaging|box\s+of|grocery|supermarket|aisle|receipt|bill|check)\b/i;
