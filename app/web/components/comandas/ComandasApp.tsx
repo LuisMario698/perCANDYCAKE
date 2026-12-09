@@ -69,7 +69,7 @@ export function ComandasApp() {
 
   return (
     <div className="kds-shell">
-      <header className="kds-topbar">
+      <header className="kds-topbar liquid-glass-dark">
         <div className="kds-topbar-brand">
           <img src="/img/logo-on-brown.png" alt="Candy Cake" width={136} height={31} className="admin-logo" />
           <span className="kds-topbar-badge">Cocina & Mostrador</span>

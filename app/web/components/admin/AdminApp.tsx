@@ -150,7 +150,7 @@ export function AdminApp() {
       </aside>
 
       <div className="admin-body">
-        <header className="admin-bar">
+        <header className="admin-bar liquid-glass-dark">
           <img src="/img/logo-on-brown.png" alt="Candy Cake" width={126} height={28} className="admin-logo" />
           <div className="admin-bar-actions">
             <Link href="/comandas" className={`admin-bar-kds${summary?.orders_new ? " has-new" : ""}`}>
@@ -179,7 +179,7 @@ export function AdminApp() {
         </main>
       </div>
 
-      <nav className="admin-bottom-nav" aria-label="Secciones del panel (móvil)">
+      <nav className="admin-bottom-nav liquid-glass-bar" aria-label="Secciones del panel (móvil)">
         {TABS.map((t) => {
           const count = tabBadge(t.id);
           return (
