@@ -18,7 +18,7 @@
           "avail_days": null,
           "avail_from": "08:00",
           "avail_to": "13:00",
-          "image": null
+          "image": "/img/p-desayunos-huevos-divorciados.jpg"
         },
         {
           "name_es": "Huevos a la mexicana",
@@ -31,7 +31,7 @@
           "avail_days": null,
           "avail_from": "08:00",
           "avail_to": "13:00",
-          "image": null
+          "image": "/img/p-desayunos-huevos-a-la-mexicana.jpg"
         },
         {
           "name_es": "Huevos al gusto",
@@ -60,7 +60,7 @@
           "avail_days": null,
           "avail_from": "08:00",
           "avail_to": "13:00",
-          "image": null
+          "image": "/img/p-desayunos-huevos-al-gusto.jpg"
         },
         {
           "name_es": "Arrachera Sonora",
@@ -86,7 +86,7 @@
           "avail_days": null,
           "avail_from": "08:00",
           "avail_to": "13:00",
-          "image": null
+          "image": "/img/p-desayunos-grand-slam.jpg"
         },
         {
           "name_es": "Combinación mexicana",
@@ -110,7 +110,7 @@
           "avail_days": null,
           "avail_from": "08:00",
           "avail_to": "13:00",
-          "image": null
+          "image": "/img/p-desayunos-combinacion-mexicana.jpg"
         },
         {
           "name_es": "Chilaquiles",
@@ -164,7 +164,7 @@
           "avail_days": null,
           "avail_from": "08:00",
           "avail_to": "13:00",
-          "image": null
+          "image": "/img/p-desayunos-chilaquiles.jpg"
         },
         {
           "name_es": "Pan de elote",
@@ -206,7 +206,7 @@
           "avail_days": null,
           "avail_from": "08:00",
           "avail_to": "13:00",
-          "image": null
+          "image": "/img/p-desayunos-mollete-candy-cake.jpg"
         },
         {
           "name_es": "Emparedado clásico",
@@ -219,7 +219,7 @@
           "avail_days": null,
           "avail_from": "08:00",
           "avail_to": "13:00",
-          "image": null
+          "image": "/img/p-desayunos-emparedado-clasico.jpg"
         },
         {
           "name_es": "Emparedado Mike",
@@ -232,7 +232,7 @@
           "avail_days": null,
           "avail_from": "08:00",
           "avail_to": "13:00",
-          "image": null
+          "image": "/img/p-desayunos-emparedado-mike.jpg"
         },
         {
           "name_es": "Sandwich de birria",
@@ -245,7 +245,7 @@
           "avail_days": null,
           "avail_from": "08:00",
           "avail_to": "13:00",
-          "image": null
+          "image": "/img/p-desayunos-sandwich-de-birria.jpg"
         },
         {
           "name_es": "Emparedado de huevo",
@@ -258,7 +258,7 @@
           "avail_days": null,
           "avail_from": "08:00",
           "avail_to": "13:00",
-          "image": null
+          "image": "/img/p-desayunos-emparedado-de-huevo.jpg"
         },
         {
           "name_es": "Emparedado especial",
@@ -271,7 +271,7 @@
           "avail_days": null,
           "avail_from": "08:00",
           "avail_to": "13:00",
-          "image": null
+          "image": "/img/p-desayunos-emparedado-especial.jpg"
         }
       ]
     },
@@ -304,7 +304,7 @@
           "avail_days": null,
           "avail_from": null,
           "avail_to": null,
-          "image": null
+          "image": "/img/p-omelettes-omelette-de-la-casa.jpg"
         },
         {
           "name_es": "Omelette abuelita",
@@ -317,7 +317,7 @@
           "avail_days": null,
           "avail_from": null,
           "avail_to": null,
-          "image": null
+          "image": "/img/p-omelettes-omelette-abuelita.jpg"
         },
         {
           "name_es": "Omelette chilaquiles",
@@ -330,7 +330,7 @@
           "avail_days": null,
           "avail_from": null,
           "avail_to": null,
-          "image": null
+          "image": "/img/p-omelettes-omelette-chilaquiles.jpg"
         },
         {
           "name_es": "Omelette carmelita",
@@ -343,7 +343,7 @@
           "avail_days": null,
           "avail_from": null,
           "avail_to": null,
-          "image": null
+          "image": "/img/p-omelettes-omelette-carmelita.jpg"
         },
         {
           "name_es": "Omelette al gusto",
@@ -367,7 +367,7 @@
           "avail_days": null,
           "avail_from": null,
           "avail_to": null,
-          "image": null
+          "image": "/img/p-omelettes-omelette-al-gusto.jpg"
         },
         {
           "name_es": "Omelette de machaca",
@@ -380,7 +380,7 @@
           "avail_days": null,
           "avail_from": null,
           "avail_to": null,
-          "image": null
+          "image": "/img/p-omelettes-omelette-de-machaca.jpg"
         },
         {
           "name_es": "Especial de la casa",
@@ -393,7 +393,7 @@
           "avail_days": null,
           "avail_from": null,
           "avail_to": null,
-          "image": null
+          "image": "/img/p-omelettes-especial-de-la-casa.jpg"
         },
         {
           "name_es": "Omelette pararosa",
@@ -406,7 +406,7 @@
           "avail_days": null,
           "avail_from": null,
           "avail_to": null,
-          "image": null
+          "image": "/img/p-omelettes-omelette-pararosa.jpg"
         },
         {
           "name_es": "Omelette de camarones",
@@ -419,7 +419,7 @@
           "avail_days": null,
           "avail_from": null,
           "avail_to": null,
-          "image": null
+          "image": "/img/p-omelettes-omelette-de-camarones.jpg"
         },
         {
           "name_es": "Joe's omelette",
@@ -432,7 +432,7 @@
           "avail_days": null,
           "avail_from": null,
           "avail_to": null,
-          "image": null
+          "image": "/img/p-omelettes-joe-s-omelette.jpg"
         }
       ]
     },
@@ -470,7 +470,7 @@
           "avail_days": null,
           "avail_from": null,
           "avail_to": null,
-          "image": null
+          "image": "/img/p-hot-cakes-hot-cakes.jpg"
         },
         {
           "name_es": "Recomendación del chef",
@@ -483,7 +483,7 @@
           "avail_days": null,
           "avail_from": null,
           "avail_to": null,
-          "image": null
+          "image": "/img/p-hot-cakes-recomendacion-del-chef.jpg"
         },
         {
           "name_es": "Waffles",
@@ -512,7 +512,7 @@
           "avail_days": null,
           "avail_from": null,
           "avail_to": null,
-          "image": null
+          "image": "/img/p-hot-cakes-waffles.jpg"
         },
         {
           "name_es": "Waffle Mickey",
@@ -562,7 +562,7 @@
           "avail_days": null,
           "avail_from": null,
           "avail_to": null,
-          "image": null
+          "image": "/img/p-hot-cakes-pan-frances-brioche.jpg"
         },
         {
           "name_es": "Candy Lover",
@@ -588,7 +588,7 @@
           "avail_days": null,
           "avail_from": null,
           "avail_to": null,
-          "image": null
+          "image": "/img/p-hot-cakes-mr-envuelto-burrito.jpg"
         },
         {
           "name_es": "Beignet",
@@ -601,7 +601,7 @@
           "avail_days": null,
           "avail_from": null,
           "avail_to": null,
-          "image": null
+          "image": "/img/p-hot-cakes-beignet.jpg"
         },
         {
           "name_es": "Fruta de temporada",
@@ -614,7 +614,7 @@
           "avail_days": null,
           "avail_from": null,
           "avail_to": null,
-          "image": null
+          "image": "/img/p-hot-cakes-fruta-de-temporada.jpg"
         },
         {
           "name_es": "Avena Juanita",
@@ -627,7 +627,7 @@
           "avail_days": null,
           "avail_from": null,
           "avail_to": null,
-          "image": null
+          "image": "/img/p-hot-cakes-avena-juanita.jpg"
         }
       ]
     },
@@ -649,7 +649,7 @@
           "avail_days": "sat,sun",
           "avail_from": "13:00",
           "avail_to": "21:00",
-          "image": null
+          "image": "/img/p-hamburguesas-la-argentina.jpg"
         },
         {
           "name_es": "La Sonora",
@@ -662,7 +662,7 @@
           "avail_days": "sat,sun",
           "avail_from": "13:00",
           "avail_to": "21:00",
-          "image": null
+          "image": "/img/p-hamburguesas-la-sonora.jpg"
         },
         {
           "name_es": "La Candy Cake",
@@ -675,7 +675,7 @@
           "avail_days": "sat,sun",
           "avail_from": "13:00",
           "avail_to": "21:00",
-          "image": null
+          "image": "/img/p-hamburguesas-la-candy-cake.jpg"
         }
       ]
     },
@@ -697,7 +697,7 @@
           "avail_days": null,
           "avail_from": "13:00",
           "avail_to": "21:00",
-          "image": null
+          "image": "/img/p-lunch-arrachera-de-la-casa.jpg"
         },
         {
           "name_es": "Pasta Stroganoff",
@@ -710,7 +710,7 @@
           "avail_days": null,
           "avail_from": "13:00",
           "avail_to": "21:00",
-          "image": null
+          "image": "/img/p-lunch-pasta-stroganoff.jpg"
         },
         {
           "name_es": "Pollo Caprese",
@@ -723,7 +723,7 @@
           "avail_days": null,
           "avail_from": "13:00",
           "avail_to": "21:00",
-          "image": null
+          "image": "/img/p-lunch-pollo-caprese.jpg"
         },
         {
           "name_es": "Pasta con Salmón",
@@ -736,7 +736,7 @@
           "avail_days": null,
           "avail_from": "13:00",
           "avail_to": "21:00",
-          "image": null
+          "image": "/img/p-lunch-pasta-con-salmon.jpg"
         },
         {
           "name_es": "Ensalada con Salmón",
@@ -749,7 +749,7 @@
           "avail_days": null,
           "avail_from": "13:00",
           "avail_to": "21:00",
-          "image": null
+          "image": "/img/p-lunch-ensalada-con-salmon.jpg"
         },
         {
           "name_es": "Avo Toast con Salmón",
@@ -762,7 +762,7 @@
           "avail_days": null,
           "avail_from": "13:00",
           "avail_to": "21:00",
-          "image": null
+          "image": "/img/p-lunch-avo-toast-con-salmon.jpg"
         },
         {
           "name_es": "Sándwich Búfalo-Ajo",
@@ -775,7 +775,7 @@
           "avail_days": null,
           "avail_from": "13:00",
           "avail_to": "21:00",
-          "image": null
+          "image": "/img/p-lunch-sandwich-bufalo-ajo.jpg"
         },
         {
           "name_es": "Pan Francés \"Dulce de Leche\"",
@@ -788,7 +788,7 @@
           "avail_days": null,
           "avail_from": "13:00",
           "avail_to": "21:00",
-          "image": null
+          "image": "/img/p-lunch-pan-frances-dulce-de-leche.jpg"
         },
         {
           "name_es": "Papas Especiales",
@@ -801,7 +801,7 @@
           "avail_days": null,
           "avail_from": "13:00",
           "avail_to": "21:00",
-          "image": null
+          "image": "/img/p-lunch-papas-especiales.jpg"
         },
         {
           "name_es": "Orden de Maple Bacon",
@@ -814,7 +814,7 @@
           "avail_days": null,
           "avail_from": "13:00",
           "avail_to": "21:00",
-          "image": null
+          "image": "/img/p-lunch-orden-de-maple-bacon.jpg"
         },
         {
           "name_es": "Rajas con elote y pollo",
@@ -827,7 +827,7 @@
           "avail_days": null,
           "avail_from": "13:00",
           "avail_to": "21:00",
-          "image": null
+          "image": "/img/p-lunch-rajas-con-elote-y-pollo.jpg"
         }
       ]
     },
@@ -865,7 +865,7 @@
           "avail_days": null,
           "avail_from": null,
           "avail_to": null,
-          "image": null
+          "image": "/img/p-pastas-linguine-di-mari-vodka.jpg"
         },
         {
           "name_es": "Fettuccini Alfredo",
@@ -894,7 +894,7 @@
           "avail_days": null,
           "avail_from": null,
           "avail_to": null,
-          "image": null
+          "image": "/img/p-pastas-fettuccini-alfredo.jpg"
         },
         {
           "name_es": "Penne pomodoro",
@@ -923,7 +923,7 @@
           "avail_days": null,
           "avail_from": null,
           "avail_to": null,
-          "image": null
+          "image": "/img/p-pastas-penne-pomodoro.jpg"
         },
         {
           "name_es": "Penne arrabiata",
@@ -952,7 +952,7 @@
           "avail_days": null,
           "avail_from": null,
           "avail_to": null,
-          "image": null
+          "image": "/img/p-pastas-penne-arrabiata.jpg"
         },
         {
           "name_es": "Penne panna rosa",
@@ -981,7 +981,7 @@
           "avail_days": null,
           "avail_from": null,
           "avail_to": null,
-          "image": null
+          "image": "/img/p-pastas-penne-panna-rosa.jpg"
         },
         {
           "name_es": "Penne panna rosa (Renovada)",
@@ -1010,7 +1010,7 @@
           "avail_days": null,
           "avail_from": null,
           "avail_to": null,
-          "image": null
+          "image": "/img/p-pastas-penne-panna-rosa-renovada.jpg"
         },
         {
           "name_es": "Pollo a la parmegiana",
@@ -1023,7 +1023,7 @@
           "avail_days": null,
           "avail_from": null,
           "avail_to": null,
-          "image": null
+          "image": "/img/p-pastas-pollo-a-la-parmegiana.jpg"
         },
         {
           "name_es": "Lasagna",
@@ -1036,7 +1036,7 @@
           "avail_days": null,
           "avail_from": null,
           "avail_to": null,
-          "image": null
+          "image": "/img/p-pastas-lasagna.jpg"
         }
       ]
     },
@@ -1058,7 +1058,7 @@
           "avail_days": null,
           "avail_from": null,
           "avail_to": null,
-          "image": null
+          "image": "/img/p-ensaladas-sopa-de-tortilla.jpg"
         },
         {
           "name_es": "Ensalada de la casa",
@@ -1082,7 +1082,7 @@
           "avail_days": null,
           "avail_from": null,
           "avail_to": null,
-          "image": null
+          "image": "/img/p-ensaladas-ensalada-de-la-casa.jpg"
         },
         {
           "name_es": "Ensalada pesto",
@@ -1095,7 +1095,7 @@
           "avail_days": null,
           "avail_from": null,
           "avail_to": null,
-          "image": null
+          "image": "/img/p-ensaladas-ensalada-pesto.jpg"
         },
         {
           "name_es": "Ensalada griega",
@@ -1124,7 +1124,7 @@
           "avail_days": null,
           "avail_from": null,
           "avail_to": null,
-          "image": null
+          "image": "/img/p-ensaladas-ensalada-griega.jpg"
         },
         {
           "name_es": "Ensalada César",
@@ -1137,7 +1137,7 @@
           "avail_days": null,
           "avail_from": null,
           "avail_to": null,
-          "image": null
+          "image": "/img/p-ensaladas-ensalada-cesar.jpg"
         },
         {
           "name_es": "Beignet",
@@ -1150,7 +1150,7 @@
           "avail_days": null,
           "avail_from": null,
           "avail_to": null,
-          "image": null
+          "image": "/img/p-ensaladas-beignet.jpg"
         }
       ]
     },
@@ -1185,7 +1185,7 @@
           "avail_days": null,
           "avail_from": "13:00",
           "avail_to": "21:00",
-          "image": null
+          "image": "/img/p-pizzas-italiana.jpg"
         },
         {
           "name_es": "Suprema",
@@ -1198,7 +1198,7 @@
           "avail_days": null,
           "avail_from": "13:00",
           "avail_to": "21:00",
-          "image": null
+          "image": "/img/p-pizzas-suprema.jpg"
         },
         {
           "name_es": "Hawaiana",
@@ -1211,7 +1211,7 @@
           "avail_days": null,
           "avail_from": "13:00",
           "avail_to": "21:00",
-          "image": null
+          "image": "/img/p-pizzas-hawaiana.jpg"
         },
         {
           "name_es": "Mexicana",
@@ -1224,7 +1224,7 @@
           "avail_days": null,
           "avail_from": "13:00",
           "avail_to": "21:00",
-          "image": null
+          "image": "/img/p-pizzas-mexicana.jpg"
         },
         {
           "name_es": "Pepperoni",
@@ -1237,7 +1237,7 @@
           "avail_days": null,
           "avail_from": "13:00",
           "avail_to": "21:00",
-          "image": null
+          "image": "/img/p-pizzas-pepperoni.jpg"
         }
       ]
     },
@@ -1259,7 +1259,7 @@
           "avail_days": null,
           "avail_from": null,
           "avail_to": null,
-          "image": null
+          "image": "/img/p-sandwiches-pesto.jpg"
         },
         {
           "name_es": "Italiano",
@@ -1272,7 +1272,7 @@
           "avail_days": null,
           "avail_from": null,
           "avail_to": null,
-          "image": null
+          "image": "/img/p-sandwiches-italiano.jpg"
         },
         {
           "name_es": "De la casa",
@@ -1285,7 +1285,7 @@
           "avail_days": null,
           "avail_from": null,
           "avail_to": null,
-          "image": null
+          "image": "/img/p-sandwiches-de-la-casa.jpg"
         },
         {
           "name_es": "Búfalo",
@@ -1298,7 +1298,7 @@
           "avail_days": null,
           "avail_from": null,
           "avail_to": null,
-          "image": null
+          "image": "/img/p-sandwiches-bufalo.jpg"
         },
         {
           "name_es": "Emparedado Sonora",
@@ -1322,7 +1322,7 @@
           "avail_days": null,
           "avail_from": null,
           "avail_to": null,
-          "image": null
+          "image": "/img/p-sandwiches-emparedado-sonora.jpg"
         },
         {
           "name_es": "Sandwich brioche",
@@ -1335,7 +1335,7 @@
           "avail_days": null,
           "avail_from": null,
           "avail_to": null,
-          "image": null
+          "image": "/img/p-sandwiches-sandwich-brioche.jpg"
         },
         {
           "name_es": "Arrachera Sonora",
@@ -1348,7 +1348,7 @@
           "avail_days": null,
           "avail_from": null,
           "avail_to": null,
-          "image": null
+          "image": "/img/g-arrachera-completa.jpg"
         },
         {
           "name_es": "Sartén especial",
@@ -1361,7 +1361,7 @@
           "avail_days": null,
           "avail_from": null,
           "avail_to": null,
-          "image": null
+          "image": "/img/p-sandwiches-sarten-especial.jpg"
         }
       ]
     },
@@ -1394,7 +1394,7 @@
           "avail_days": null,
           "avail_from": null,
           "avail_to": null,
-          "image": null
+          "image": "/img/p-sweet-pan-frances-tradicional.jpg"
         },
         {
           "name_es": "Nuevo pan francés",
@@ -1407,7 +1407,7 @@
           "avail_days": null,
           "avail_from": null,
           "avail_to": null,
-          "image": null
+          "image": "/img/p-sweet-nuevo-pan-frances.jpg"
         },
         {
           "name_es": "Waffle especial",
@@ -1420,7 +1420,7 @@
           "avail_days": null,
           "avail_from": null,
           "avail_to": null,
-          "image": null
+          "image": "/img/p-sweet-waffle-especial.jpg"
         },
         {
           "name_es": "Waffle tropical",
@@ -1433,7 +1433,7 @@
           "avail_days": null,
           "avail_from": null,
           "avail_to": null,
-          "image": null
+          "image": "/img/p-sweet-waffle-tropical.jpg"
         },
         {
           "name_es": "Waffle banana",
@@ -1446,7 +1446,7 @@
           "avail_days": null,
           "avail_from": null,
           "avail_to": null,
-          "image": null
+          "image": "/img/p-sweet-waffle-banana.jpg"
         }
       ]
     },
@@ -1468,7 +1468,7 @@
           "avail_days": null,
           "avail_from": null,
           "avail_to": null,
-          "image": null
+          "image": "/img/p-especiales-candy-fest.jpg"
         },
         {
           "name_es": "Nuestra versión de chilaquiles",
@@ -1481,7 +1481,7 @@
           "avail_days": null,
           "avail_from": null,
           "avail_to": null,
-          "image": null
+          "image": "/img/p-especiales-nuestra-version-de-chilaquiles.jpg"
         },
         {
           "name_es": "Avo Toast",
@@ -1494,7 +1494,7 @@
           "avail_days": null,
           "avail_from": null,
           "avail_to": null,
-          "image": null
+          "image": "/img/p-especiales-avo-toast.jpg"
         },
         {
           "name_es": "Maple Bacon Pancakes",
@@ -1507,7 +1507,7 @@
           "avail_days": null,
           "avail_from": null,
           "avail_to": null,
-          "image": null
+          "image": "/img/p-especiales-maple-bacon-pancakes.jpg"
         }
       ]
     },
@@ -1529,7 +1529,7 @@
           "avail_days": null,
           "avail_from": null,
           "avail_to": null,
-          "image": null
+          "image": "/img/p-bebidas-horchata-latte.jpg"
         },
         {
           "name_es": "Dona Latte",
@@ -1542,7 +1542,7 @@
           "avail_days": null,
           "avail_from": null,
           "avail_to": null,
-          "image": null
+          "image": "/img/p-bebidas-dona-latte.jpg"
         },
         {
           "name_es": "Café de olla",
@@ -1568,7 +1568,7 @@
           "avail_days": null,
           "avail_from": null,
           "avail_to": null,
-          "image": null
+          "image": "/img/p-bebidas-espresso-americano-capuchino-latte.jpg"
         },
         {
           "name_es": "Chocolate caliente",
@@ -1581,7 +1581,7 @@
           "avail_days": null,
           "avail_from": null,
           "avail_to": null,
-          "image": null
+          "image": "/img/p-bebidas-chocolate-caliente.jpg"
         },
         {
           "name_es": "Cafés helados",
@@ -1594,7 +1594,7 @@
           "avail_days": null,
           "avail_from": null,
           "avail_to": null,
-          "image": null
+          "image": "/img/p-bebidas-cafes-helados.jpg"
         },
         {
           "name_es": "Jugo de naranja natural",
@@ -1607,7 +1607,7 @@
           "avail_days": null,
           "avail_from": null,
           "avail_to": null,
-          "image": null
+          "image": "/img/p-bebidas-jugo-de-naranja-natural.jpg"
         },
         {
           "name_es": "Jugo verde",
@@ -1620,7 +1620,7 @@
           "avail_days": null,
           "avail_from": null,
           "avail_to": null,
-          "image": null
+          "image": "/img/p-bebidas-jugo-verde.jpg"
         },
         {
           "name_es": "Aguas frescas del día",
@@ -1633,7 +1633,7 @@
           "avail_days": null,
           "avail_from": null,
           "avail_to": null,
-          "image": null
+          "image": "/img/p-bebidas-aguas-frescas-del-dia.jpg"
         }
       ]
     },
@@ -1666,7 +1666,7 @@
           "avail_days": null,
           "avail_from": null,
           "avail_to": null,
-          "image": null
+          "image": "/img/p-pasteles-tartaleta.jpg"
         },
         {
           "name_es": "Fresas con crema",
@@ -1690,7 +1690,7 @@
           "avail_days": null,
           "avail_from": null,
           "avail_to": null,
-          "image": null
+          "image": "/img/p-pasteles-fresas-con-crema.jpg"
         },
         {
           "name_es": "Frutas",
@@ -1714,7 +1714,7 @@
           "avail_days": null,
           "avail_from": null,
           "avail_to": null,
-          "image": null
+          "image": "/img/p-pasteles-frutas.jpg"
         },
         {
           "name_es": "Zanahoria",
@@ -1738,7 +1738,7 @@
           "avail_days": null,
           "avail_from": null,
           "avail_to": null,
-          "image": null
+          "image": "/img/p-pasteles-zanahoria.jpg"
         },
         {
           "name_es": "Tres leches",
@@ -1762,7 +1762,7 @@
           "avail_days": null,
           "avail_from": null,
           "avail_to": null,
-          "image": null
+          "image": "/img/p-pasteles-tres-leches.jpg"
         },
         {
           "name_es": "Oreo",
@@ -1786,7 +1786,7 @@
           "avail_days": null,
           "avail_from": null,
           "avail_to": null,
-          "image": null
+          "image": "/img/p-pasteles-oreo.jpg"
         },
         {
           "name_es": "Chocolate Alemán",
@@ -1810,7 +1810,7 @@
           "avail_days": null,
           "avail_from": null,
           "avail_to": null,
-          "image": null
+          "image": "/img/p-pasteles-chocolate-aleman.jpg"
         },
         {
           "name_es": "Chocofresa",
@@ -1834,7 +1834,7 @@
           "avail_days": null,
           "avail_from": null,
           "avail_to": null,
-          "image": null
+          "image": "/img/p-pasteles-chocofresa.jpg"
         },
         {
           "name_es": "Snicker",
@@ -1858,7 +1858,7 @@
           "avail_days": null,
           "avail_from": null,
           "avail_to": null,
-          "image": null
+          "image": "/img/p-pasteles-snicker.jpg"
         },
         {
           "name_es": "Piña Colada",
@@ -1882,7 +1882,7 @@
           "avail_days": null,
           "avail_from": null,
           "avail_to": null,
-          "image": null
+          "image": "/img/p-pasteles-pina-colada.jpg"
         },
         {
           "name_es": "Chocoleche",
@@ -1906,7 +1906,7 @@
           "avail_days": null,
           "avail_from": null,
           "avail_to": null,
-          "image": null
+          "image": "/img/p-pasteles-chocoleche.jpg"
         }
       ]
     }
