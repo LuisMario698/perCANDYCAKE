@@ -5,7 +5,6 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { api, ApiError, type Config } from "@/lib/api";
 import type { Key } from "@/lib/i18n";
 import { RES_TOKEN_KEY, type ReservationStatus } from "@/lib/orders-ui";
-import { usePoll } from "@/lib/use-poll";
 import {
   emptyReservation,
   OCCASION_TEXT,
@@ -16,10 +15,11 @@ import {
   validateReservation,
   type ReservationForm,
 } from "@/lib/reservation";
+import { usePoll } from "@/lib/use-poll";
 import { buildReservationMessage, waLink } from "@/lib/whatsapp";
 import { localNow } from "@shared/time";
 import { describe, Field } from "./Field";
-import { IconCalendar, IconCheck, IconWhatsApp } from "./Icons";
+import { IconBanknote, IconCalendar, IconCheck, IconClock, IconWhatsApp } from "./Icons";
 import { useLang } from "./LangProvider";
 import { PageHeader } from "./PageHeader";
 
@@ -72,7 +72,9 @@ export function ReservationPage() {
           prev?.waHref ||
           waLink(
             config?.whatsapp_number ?? "526381165691",
-            lang === "en" ? `Hi Candy Cake, checking on my booking ${s.code} for ${s.res_date} at ${s.res_time}.` : `Hola Candy Cake, consulto mi reservación ${s.code} para el ${s.res_date} a las ${s.res_time}.`,
+            lang === "en"
+              ? `Hi Candy Cake, checking on my booking ${s.code} for ${s.res_date} at ${s.res_time}.`
+              : `Hola Candy Cake, consulto mi reservación ${s.code} para el ${s.res_date} a las ${s.res_time}.`,
           ),
       }));
     } catch (e) {
@@ -137,125 +139,146 @@ export function ReservationPage() {
 
   return (
     <>
-      <PageHeader />
-      <main className="page narrow form-page">
-        <h1 className="h-display">{t("res.title")}</h1>
-        <p className="lead">{t("res.lead")}</p>
+      <PageHeader current="reserve" />
+      <main className="split-page">
+        <section className="split-info">
+          <span className="info-badge">
+            <IconCalendar size={14} />
+            <span>1:00 p.m. – 9:00 p.m.</span>
+          </span>
+          <h1 className="h-display">{t("res.title")}</h1>
+          <p className="lead">{t("res.lead")}</p>
 
-        <aside className="callout" aria-labelledby="morning-rule">
-          <h2 id="morning-rule" className="callout-title">
-            {t("res.morningTitle")}
-          </h2>
-          <p>{t("res.morningBody")}</p>
-          <Link href="/fila" className="btn btn-dark btn-sm">
-            {t("res.morningCta")}
-          </Link>
-        </aside>
+          <aside className="callout" aria-labelledby="morning-rule">
+            <h2 id="morning-rule" className="callout-title">
+              {t("res.morningTitle")}
+            </h2>
+            <p>{t("res.morningBody")}</p>
+            <Link href="/fila" className="btn btn-dark btn-sm">
+              {t("res.morningCta")}
+            </Link>
+          </aside>
 
-        {created ? (
-          <div className="done">
-            <span className="sent-badge" aria-hidden="true">
-              <IconCheck size={24} strokeWidth={2.4} />
-            </span>
-            <p className="eyebrow">{created.code}</p>
-            <h2 className="h-section">{t("res.sentTitle")}</h2>
-            <span className={`status-chip is-res-${created.status}`}>{t(`res.s.${created.status}` as Key)}</span>
-            {created.res_date && created.res_time && (
-              <p className="order-mode-tag">
-                <IconCalendar size={14} />
-                <span>
-                  {created.res_date} · {timeLabel(created.res_time)}
-                  {created.party ? ` · ${created.party} pers.` : ""}
-                </span>
-              </p>
-            )}
-            <p className="muted">{t("res.sentBody")}</p>
-            <div className="sent-actions">
-              <a href={created.waHref} target="_blank" rel="noopener noreferrer" className="btn btn-whatsapp btn-block">
-                <IconWhatsApp size={18} />
-                <span>{t("res.send")}</span>
-              </a>
-              <button
-                type="button"
-                className="btn btn-ghost btn-block"
-                onClick={() => {
-                  localStorage.removeItem(RES_TOKEN_KEY);
-                  setResToken("");
-                  setCreated(null);
-                }}
-              >
-                {t("res.again")}
-              </button>
+          <div className="info-mini-grid">
+            <div className="info-mini-card">
+              <IconClock size={17} />
+              <strong>{t("res.infoHoursTitle")}</strong>
+              <p>{t("res.infoHoursBody")}</p>
+            </div>
+            <div className="info-mini-card">
+              <IconBanknote size={17} />
+              <strong>{t("res.infoPayTitle")}</strong>
+              <p>{t("res.infoPayBody")}</p>
             </div>
           </div>
-        ) : (
-          <form className="form-grid" noValidate onSubmit={submitDirect}>
-            <div className="two-col">
-              <Field id="res-date" label={t("res.date")} error={err("date")}>
-                <input id="res-date" className="input" type="date" min={today} value={form.date} onChange={set("date")} {...describe("res-date", err("date"))} />
-              </Field>
-              <Field id="res-time" label={t("res.time")} error={err("time")}>
-                <select id="res-time" className="select" value={form.time} onChange={set("time")} {...describe("res-time", err("time"))}>
-                  <option value="">{t("res.timePh")}</option>
-                  {timeSlots().map((hm) => (
-                    <option key={hm} value={hm}>
-                      {timeLabel(hm)}
-                    </option>
-                  ))}
-                </select>
-              </Field>
+        </section>
+
+        <section className="split-card glass-surface-card">
+          {created ? (
+            <div className="done is-flush">
+              <span className="sent-badge" aria-hidden="true">
+                <IconCheck size={24} strokeWidth={2.4} />
+              </span>
+              <p className="eyebrow">{created.code}</p>
+              <h2 className="h-section">{t("res.sentTitle")}</h2>
+              <span className={`status-chip is-res-${created.status}`}>{t(`res.s.${created.status}` as Key)}</span>
+              {created.res_date && created.res_time && (
+                <p className="order-mode-tag">
+                  <IconCalendar size={14} />
+                  <span>
+                    {created.res_date} · {timeLabel(created.res_time)}
+                    {created.party ? ` · ${created.party} pers.` : ""}
+                  </span>
+                </p>
+              )}
+              <p className="muted">{t("res.sentBody")}</p>
+              <div className="sent-actions">
+                <a href={created.waHref} target="_blank" rel="noopener noreferrer" className="btn btn-whatsapp btn-block">
+                  <IconWhatsApp size={18} />
+                  <span>{t("res.send")}</span>
+                </a>
+                <button
+                  type="button"
+                  className="btn btn-ghost btn-block"
+                  onClick={() => {
+                    localStorage.removeItem(RES_TOKEN_KEY);
+                    setResToken("");
+                    setCreated(null);
+                  }}
+                >
+                  {t("res.again")}
+                </button>
+              </div>
             </div>
+          ) : (
+            <form className="form-grid" noValidate onSubmit={submitDirect}>
+              <div className="two-col">
+                <Field id="res-date" label={t("res.date")} error={err("date")}>
+                  <input id="res-date" className="input" type="date" min={today} value={form.date} onChange={set("date")} {...describe("res-date", err("date"))} />
+                </Field>
+                <Field id="res-time" label={t("res.time")} error={err("time")}>
+                  <select id="res-time" className="select" value={form.time} onChange={set("time")} {...describe("res-time", err("time"))}>
+                    <option value="">{t("res.timePh")}</option>
+                    {timeSlots().map((hm) => (
+                      <option key={hm} value={hm}>
+                        {timeLabel(hm)}
+                      </option>
+                    ))}
+                  </select>
+                </Field>
+              </div>
 
-            <div className="two-col">
-              <Field id="res-party" label={t("res.party")} error={err("party")}>
-                <select id="res-party" className="select" value={form.party} onChange={set("party")} {...describe("res-party", err("party"))}>
-                  <option value="">{t("res.partyPh")}</option>
-                  {PARTY_OPTIONS.map((p) => (
-                    <option key={p} value={p}>
-                      {p === "7-10" ? t("res.party710") : p === "10+" ? t("res.party10") : p}
-                    </option>
-                  ))}
-                </select>
+              <div className="two-col">
+                <Field id="res-party" label={t("res.party")} error={err("party")}>
+                  <select id="res-party" className="select" value={form.party} onChange={set("party")} {...describe("res-party", err("party"))}>
+                    <option value="">{t("res.partyPh")}</option>
+                    {PARTY_OPTIONS.map((p) => (
+                      <option key={p} value={p}>
+                        {p === "7-10" ? t("res.party710") : p === "10+" ? t("res.party10") : p}
+                      </option>
+                    ))}
+                  </select>
+                </Field>
+                <Field id="res-occasion" label={t("res.occasion")}>
+                  <select id="res-occasion" className="select" value={form.occasion} onChange={set("occasion")}>
+                    {OCCASIONS.map((o) => (
+                      <option key={o} value={o}>
+                        {OCCASION_TEXT[o][lang]}
+                      </option>
+                    ))}
+                  </select>
+                </Field>
+              </div>
+
+              <Field id="res-name" label={t("bag.name")} error={err("name")}>
+                <input id="res-name" className="input" autoComplete="name" maxLength={40} value={form.name} onChange={set("name")} {...describe("res-name", err("name"))} />
               </Field>
-              <Field id="res-occasion" label={t("res.occasion")}>
-                <select id="res-occasion" className="select" value={form.occasion} onChange={set("occasion")}>
-                  {OCCASIONS.map((o) => (
-                    <option key={o} value={o}>
-                      {OCCASION_TEXT[o][lang]}
-                    </option>
-                  ))}
-                </select>
+              <Field id="res-phone" label={t("bag.phone")} error={err("phone")} hint={t("bag.phoneHint")}>
+                <input id="res-phone" className="input" type="tel" inputMode="tel" autoComplete="tel" value={form.phone} onChange={set("phone")} {...describe("res-phone", err("phone"), true)} />
               </Field>
-            </div>
+              <Field id="res-notes" label={t("res.notes")}>
+                <textarea id="res-notes" className="textarea" rows={2} maxLength={300} placeholder={t("res.notesPh")} value={form.notes} onChange={set("notes")} />
+              </Field>
 
-            <Field id="res-name" label={t("bag.name")} error={err("name")}>
-              <input id="res-name" className="input" autoComplete="name" maxLength={40} value={form.name} onChange={set("name")} {...describe("res-name", err("name"))} />
-            </Field>
-            <Field id="res-phone" label={t("bag.phone")} error={err("phone")} hint={t("bag.phoneHint")}>
-              <input id="res-phone" className="input" type="tel" inputMode="tel" autoComplete="tel" value={form.phone} onChange={set("phone")} {...describe("res-phone", err("phone"), true)} />
-            </Field>
-            <Field id="res-notes" label={t("res.notes")}>
-              <textarea id="res-notes" className="textarea" rows={2} maxLength={300} placeholder={t("res.notesPh")} value={form.notes} onChange={set("notes")} />
-            </Field>
+              {netErr && (
+                <p className="field-error" role="alert">
+                  {t("bag.sendError")}
+                </p>
+              )}
 
-            {netErr && (
-              <p className="field-error" role="alert">
-                {t("bag.sendError")}
-              </p>
-            )}
-
-            <div className="bag-submit-stack">
-              <button type="submit" className="btn btn-primary btn-block btn-lg" disabled={busy}>
-                <IconCalendar size={18} />
-                <span>{t("res.sendDirect")}</span>
-              </button>
-              <button type="button" className="btn btn-ghost btn-block" onClick={sendViaWhatsAppOnly} disabled={busy}>
-                <IconWhatsApp size={18} />
-                <span>{t("res.send")}</span>
-              </button>
-            </div>
-          </form>
-        )}
+              <div className="bag-submit-stack">
+                <button type="submit" className="btn btn-primary btn-block btn-lg" disabled={busy}>
+                  <IconCalendar size={18} />
+                  <span>{t("res.sendDirect")}</span>
+                </button>
+                <button type="button" className="btn btn-ghost btn-block" onClick={sendViaWhatsAppOnly} disabled={busy}>
+                  <IconWhatsApp size={18} />
+                  <span>{t("res.send")}</span>
+                </button>
+              </div>
+            </form>
+          )}
+        </section>
       </main>
     </>
   );

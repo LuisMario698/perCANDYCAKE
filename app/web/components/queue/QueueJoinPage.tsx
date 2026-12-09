@@ -7,6 +7,7 @@ import { api, ApiError } from "@/lib/api";
 import type { Key } from "@/lib/i18n";
 import { isClosed, TOKEN_KEY, type QueueState } from "@/lib/queue-ui";
 import { describe, Field } from "../Field";
+import { IconClock, IconUsers } from "../Icons";
 import { useLang } from "../LangProvider";
 import { PageHeader } from "../PageHeader";
 import { Stepper } from "../Sheet";
@@ -16,7 +17,6 @@ const ERR: Record<string, Key> = { name: "err.name", phone: "err.phone", party_s
 export function QueueJoinPage() {
   const { lang, t } = useLang();
   const router = useRouter();
-  // Ya se consultó si la fila está abierta (aunque haya fallado por red: el servidor responde 409 si está cerrada).
   const [checked, setChecked] = useState(false);
   const [name, setName] = useState("");
   const [phone, setPhone] = useState("");
@@ -26,7 +26,6 @@ export function QueueJoinPage() {
   const [failed, setFailed] = useState(false);
   const [busy, setBusy] = useState(false);
   const [closed, setClosed] = useState(false);
-  // Solo guardamos el token si ese lugar sigue activo; así "Ver mi lugar" nunca lleva a un lugar cerrado.
   const [activeToken, setActiveToken] = useState<string | null>(null);
 
   useEffect(() => {
@@ -35,13 +34,11 @@ export function QueueJoinPage() {
       setName(c.name ?? "");
       setPhone(c.phone ?? "");
     } catch {}
-    // En vivo, sin caché: una config guardada de anoche no debe mostrar la fila cerrada cuando ya abrió.
     api
       .get<{ open: boolean }>("/api/queue/open")
       .then((r) => setClosed(!r.open))
       .catch(() => {})
       .finally(() => setChecked(true));
-    // Si ya tiene un lugar activo, lo llevamos directo a su estado.
     const token = localStorage.getItem(TOKEN_KEY);
     if (token) {
       api
@@ -84,35 +81,86 @@ export function QueueJoinPage() {
 
   return (
     <>
-      <PageHeader />
-      <main className="page narrow form-page">
-        <h1 className="h-display">{t("q.title")}</h1>
-        {closed ? (
-          <div className="callout">
-            <h2 className="callout-title">{t("q.closedTitle")}</h2>
-            <p>{t("q.closedBody")}</p>
-            <div className="row-gap">
-              <Link href="/" className="btn btn-dark btn-sm">
-                {t("offline.cta")}
-              </Link>
-              <Link href="/reservar" className="btn btn-ghost btn-sm">
-                {t("menu.reserveCta")}
-              </Link>
-            </div>
+      <PageHeader current="queue" />
+      <main className="split-page">
+        <section className="split-info">
+          <span className="info-badge">
+            {!closed && checked && <span className="live-dot" aria-hidden="true" />}
+            <IconClock size={14} />
+            <span>{t("q.hoursBadge")}</span>
+          </span>
+          <h1 className="h-display">{t("q.title")}</h1>
+          <p className="lead">{t("q.lead")}</p>
+
+          <div className="how-steps-card">
+            <h2 className="how-title">{t("q.howTitle")}</h2>
+            <ol className="how-list">
+              <li>
+                <span className="how-num">1</span>
+                <span>{t("q.how1")}</span>
+              </li>
+              <li>
+                <span className="how-num">2</span>
+                <span>{t("q.how2")}</span>
+              </li>
+              <li>
+                <span className="how-num">3</span>
+                <span>{t("q.how3")}</span>
+              </li>
+            </ol>
           </div>
-        ) : (
-          <>
-            <p className="lead">{t("q.lead")}</p>
+        </section>
+
+        <section className="split-card glass-surface-card">
+          {closed ? (
+            <div className="callout is-clean">
+              <h2 className="callout-title">{t("q.closedTitle")}</h2>
+              <p>{t("q.closedBody")}</p>
+              <div className="row-gap">
+                <Link href="/" className="btn btn-dark btn-sm">
+                  {t("offline.cta")}
+                </Link>
+                <Link href="/reservar" className="btn btn-ghost btn-sm">
+                  {t("menu.reserveCta")}
+                </Link>
+              </div>
+            </div>
+          ) : (
             <form className="form-grid" noValidate onSubmit={submit}>
               <Field id="q-name" label={t("bag.name")} error={err("name")}>
-                <input id="q-name" className="input" autoComplete="name" maxLength={40} value={name} onChange={(e) => { setName(e.target.value); setErrors((x) => x.filter((f) => f !== "name")); }} {...describe("q-name", err("name"))} />
+                <input
+                  id="q-name"
+                  className="input"
+                  autoComplete="name"
+                  maxLength={40}
+                  value={name}
+                  onChange={(e) => {
+                    setName(e.target.value);
+                    setErrors((x) => x.filter((f) => f !== "name"));
+                  }}
+                  {...describe("q-name", err("name"))}
+                />
               </Field>
-              <div className="field field-row" data-invalid={!!err("party_size")}>
-                <span className="label" id="q-party_size">{t("q.party")}</span>
+              <div className="field field-row qty-box" data-invalid={!!err("party_size")}>
+                <span className="label" id="q-party_size">
+                  {t("q.party")}
+                </span>
                 <Stepper value={party} onChange={setParty} min={1} max={20} labels={{ less: t("add.less"), more: t("add.more") }} />
               </div>
               <Field id="q-phone" label={t("bag.phone")} error={err("phone")} hint={t("bag.phoneHint")}>
-                <input id="q-phone" className="input" type="tel" inputMode="tel" autoComplete="tel" value={phone} onChange={(e) => { setPhone(e.target.value); setErrors((x) => x.filter((f) => f !== "phone")); }} {...describe("q-phone", err("phone"), true)} />
+                <input
+                  id="q-phone"
+                  className="input"
+                  type="tel"
+                  inputMode="tel"
+                  autoComplete="tel"
+                  value={phone}
+                  onChange={(e) => {
+                    setPhone(e.target.value);
+                    setErrors((x) => x.filter((f) => f !== "phone"));
+                  }}
+                  {...describe("q-phone", err("phone"), true)}
+                />
               </Field>
               {already !== null && (
                 <div className="callout" role="alert">
@@ -132,11 +180,12 @@ export function QueueJoinPage() {
                 </p>
               )}
               <button type="submit" className="btn btn-primary btn-block btn-lg" disabled={busy || !checked}>
-                {t("q.join")}
+                <IconUsers size={18} />
+                <span>{t("q.join")}</span>
               </button>
             </form>
-          </>
-        )}
+          )}
+        </section>
       </main>
     </>
   );

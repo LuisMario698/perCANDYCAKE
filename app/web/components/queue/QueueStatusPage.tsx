@@ -8,6 +8,7 @@ import type { Key } from "@/lib/i18n";
 import { isClosed, layersFor, TOKEN_KEY, type QueueState } from "@/lib/queue-ui";
 import { usePoll } from "@/lib/use-poll";
 import { CakeProgress } from "../CakeProgress";
+import { IconClock, IconUtensils } from "../Icons";
 import { useLang } from "../LangProvider";
 import { OfflineNotice } from "../OfflineNotice";
 import { PageHeader } from "../PageHeader";
@@ -40,7 +41,6 @@ export function QueueStatusPage() {
   useEffect(() => {
     refresh();
   }, [refresh]);
-  // Sigue consultando mientras no haya respuesta (sin red al abrir) o el lugar siga activo; para en estados cerrados.
   usePoll(refresh, 10_000, !notFound && (!state || !isClosed(state.status)));
 
   const cancel = async () => {
@@ -57,11 +57,11 @@ export function QueueStatusPage() {
 
   return (
     <>
-      <PageHeader />
+      <PageHeader current="queue" />
       <OfflineNotice show={offline} />
-      <main className="page narrow status-page">
+      <main className="split-page status-split">
         {notFound ? (
-          <div className="form-page">
+          <div className="split-card glass-surface-card">
             <p className="lead">{t("q.notFound")}</p>
             <Link className="btn btn-primary" href="/fila">
               {t("q.joinAgain")}
@@ -103,35 +103,47 @@ export function QueueStatusPage() {
               )}
             </div>
 
-            <div className="status-actions">
-              {isClosed(state.status) ? (
-                <Link className="btn btn-primary btn-block" href="/fila">
-                  {t("q.joinAgain")}
-                </Link>
-              ) : (
-                <Link className="btn btn-dark btn-block" href="/">
-                  {t("q.menuWhileWait")}
-                </Link>
-              )}
-              {!isClosed(state.status) &&
-                (confirming ? (
-                  <div className="confirm" role="alertdialog" aria-label={t("q.cancelAsk")}>
-                    <p>{t("q.cancelAsk")}</p>
-                    <div className="row-gap">
-                      <button type="button" className="btn btn-primary btn-sm" onClick={cancel}>
-                        {t("q.cancelYes")}
-                      </button>
-                      <button type="button" className="btn btn-ghost btn-sm" onClick={() => setConfirming(false)} autoFocus>
-                        {t("q.cancelNo")}
-                      </button>
-                    </div>
-                  </div>
+            <aside className="status-side-card glass-surface-card">
+              <div className="status-side-info">
+                <span className="info-badge">
+                  <IconClock size={14} />
+                  <span>{t("q.hoursBadge")}</span>
+                </span>
+                <h2 className="h-section">{t("q.title")}</h2>
+                <p className="muted">{t("q.lead")}</p>
+              </div>
+
+              <div className="status-actions">
+                {isClosed(state.status) ? (
+                  <Link className="btn btn-primary btn-block btn-lg" href="/fila">
+                    {t("q.joinAgain")}
+                  </Link>
                 ) : (
-                  <button type="button" className="btn btn-ghost btn-block" onClick={() => setConfirming(true)}>
-                    {t("q.cancel")}
-                  </button>
-                ))}
-            </div>
+                  <Link className="btn btn-dark btn-block btn-lg" href="/">
+                    <IconUtensils size={17} />
+                    <span>{t("q.menuWhileWait")}</span>
+                  </Link>
+                )}
+                {!isClosed(state.status) &&
+                  (confirming ? (
+                    <div className="confirm" role="alertdialog" aria-label={t("q.cancelAsk")}>
+                      <p>{t("q.cancelAsk")}</p>
+                      <div className="row-gap">
+                        <button type="button" className="btn btn-danger btn-sm" onClick={cancel}>
+                          {t("q.cancelYes")}
+                        </button>
+                        <button type="button" className="btn btn-ghost btn-sm" onClick={() => setConfirming(false)} autoFocus>
+                          {t("q.cancelNo")}
+                        </button>
+                      </div>
+                    </div>
+                  ) : (
+                    <button type="button" className="btn btn-ghost btn-block" onClick={() => setConfirming(true)}>
+                      {t("q.cancel")}
+                    </button>
+                  ))}
+              </div>
+            </aside>
           </>
         )}
       </main>

@@ -88,11 +88,11 @@ export function OrderStatusPage() {
 
   return (
     <>
-      <PageHeader />
+      <PageHeader current="order" />
       <OfflineNotice show={offline} />
-      <main className="page narrow status-page">
+      <main className="split-page status-split">
         {notFound ? (
-          <div className="form-page">
+          <div className="split-card glass-surface-card">
             <p className="lead">{t("ord.notFound")}</p>
             <Link className="btn btn-primary" href="/">
               {t("ord.backMenu")}
@@ -141,74 +141,76 @@ export function OrderStatusPage() {
               )}
             </div>
 
-            <section className="order-detail-card" aria-labelledby="ord-sum-h">
-              <h2 id="ord-sum-h" className="order-detail-title">
-                {t("ord.summary")}
-              </h2>
+            <div className="status-side-stack">
+              <section className="order-detail-card glass-surface-card" aria-labelledby="ord-sum-h">
+                <h2 id="ord-sum-h" className="order-detail-title">
+                  {t("ord.summary")}
+                </h2>
 
-              {state.cake_date && (
-                <p className="kds-cake-banner">
-                  <IconCake size={15} />
-                  <span>
-                    {t("bag.cakeDate")}: {formatCakeDate(state.cake_date)}
-                  </span>
+                {state.cake_date && (
+                  <p className="kds-cake-banner">
+                    <IconCake size={15} />
+                    <span>
+                      {t("bag.cakeDate")}: {formatCakeDate(state.cake_date)}
+                    </span>
+                  </p>
+                )}
+
+                <ul className="order-detail-items">
+                  {state.items.map((it, idx) => (
+                    <li key={idx}>
+                      <span className="order-detail-qty">{it.qty}×</span>
+                      <div className="order-detail-name">
+                        <span>{pick(it, "name", lang)}</span>
+                        {it.variant_es && <small>{lang === "en" ? it.variant_en || it.variant_es : it.variant_es}</small>}
+                        {it.note && <small className="bag-line-note">“{it.note}”</small>}
+                      </div>
+                      <span className="order-detail-price">{money(it.qty * it.price)}</span>
+                    </li>
+                  ))}
+                </ul>
+
+                <div className="order-detail-total">
+                  <span>{t("bag.total")}</span>
+                  <strong>{money(state.total)}</strong>
+                </div>
+              </section>
+
+              {cancelLocked && (
+                <p className="callout" role="status">
+                  {t("ord.cancelLocked")}
                 </p>
               )}
 
-              <ul className="order-detail-items">
-                {state.items.map((it, idx) => (
-                  <li key={idx}>
-                    <span className="order-detail-qty">{it.qty}×</span>
-                    <div className="order-detail-name">
-                      <span>{pick(it, "name", lang)}</span>
-                      {it.variant_es && <small>{lang === "en" ? it.variant_en || it.variant_es : it.variant_es}</small>}
-                      {it.note && <small className="bag-line-note">“{it.note}”</small>}
-                    </div>
-                    <span className="order-detail-price">{money(it.qty * it.price)}</span>
-                  </li>
-                ))}
-              </ul>
+              <div className="status-actions">
+                <Link className="btn btn-dark btn-block" href="/">
+                  {t("ord.backMenu")}
+                </Link>
 
-              <div className="order-detail-total">
-                <span>{t("bag.total")}</span>
-                <strong>{money(state.total)}</strong>
+                <a href={waHref} target="_blank" rel="noopener noreferrer" className="btn btn-ghost btn-block">
+                  <IconWhatsApp size={18} />
+                  <span>WhatsApp Candy Cake</span>
+                </a>
+
+                {state.status === "new" &&
+                  (confirmCancel ? (
+                    <div className="confirm" role="alertdialog" aria-label={t("ord.cancel")}>
+                      <p>{t("q.cancelAsk")}</p>
+                      <div className="row-gap">
+                        <button type="button" className="btn btn-danger btn-sm" onClick={cancelOrder}>
+                          {t("q.cancelYes")}
+                        </button>
+                        <button type="button" className="btn btn-ghost btn-sm" onClick={() => setConfirmCancel(false)}>
+                          {t("q.cancelNo")}
+                        </button>
+                      </div>
+                    </div>
+                  ) : (
+                    <button type="button" className="btn btn-ghost btn-block" onClick={() => setConfirmCancel(true)}>
+                      {t("ord.cancel")}
+                    </button>
+                  ))}
               </div>
-            </section>
-
-            {cancelLocked && (
-              <p className="callout" role="status">
-                {t("ord.cancelLocked")}
-              </p>
-            )}
-
-            <div className="status-actions">
-              <Link className="btn btn-dark btn-block" href="/">
-                {t("ord.backMenu")}
-              </Link>
-
-              <a href={waHref} target="_blank" rel="noopener noreferrer" className="btn btn-ghost btn-block">
-                <IconWhatsApp size={18} />
-                <span>WhatsApp Candy Cake</span>
-              </a>
-
-              {state.status === "new" &&
-                (confirmCancel ? (
-                  <div className="confirm" role="alertdialog" aria-label={t("ord.cancel")}>
-                    <p>{t("q.cancelAsk")}</p>
-                    <div className="row-gap">
-                      <button type="button" className="btn btn-danger btn-sm" onClick={cancelOrder}>
-                        {t("q.cancelYes")}
-                      </button>
-                      <button type="button" className="btn btn-ghost btn-sm" onClick={() => setConfirmCancel(false)}>
-                        {t("q.cancelNo")}
-                      </button>
-                    </div>
-                  </div>
-                ) : (
-                  <button type="button" className="btn btn-ghost btn-block" onClick={() => setConfirmCancel(true)}>
-                    {t("ord.cancel")}
-                  </button>
-                ))}
             </div>
           </>
         )}
