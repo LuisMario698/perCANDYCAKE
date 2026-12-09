@@ -3,12 +3,11 @@
 import Link from "next/link";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { api, ApiError, type Config } from "@/lib/api";
-import { addLine, count, loadCart, saveCart, total, type CartLine } from "@/lib/cart";
+import { addLine, count, loadCart, saveCart, setQty, total, type CartLine } from "@/lib/cart";
 import { money } from "@/lib/format";
 import { pick } from "@/lib/i18n";
 import { matches, orderable, type MenuCategory, type MenuItem } from "@/lib/menu-types";
 import { isOrderClosed, ORDER_TOKEN_KEY, type PublicOrderState } from "@/lib/orders-ui";
-import { isClosed as isQueueClosed, TOKEN_KEY as QUEUE_TOKEN_KEY, type QueueState } from "@/lib/queue-ui";
 import { DishPhoto } from "../DishPhoto";
 import {
   IconArrowRight,
@@ -21,7 +20,9 @@ import {
   IconSearch,
   IconUsers,
 } from "../Icons";
-import { LangToggle, useLang } from "../LangProvider";
+import { useLang } from "../LangProvider";
+import { PageHeader } from "../PageHeader";
+import { Stepper } from "../Sheet";
 import { BagSheet } from "./BagSheet";
 import { ItemRow, rowPrice } from "./ItemRow";
 
@@ -64,7 +65,6 @@ export function MenuPage() {
   const [toast, setToast] = useState<string | null>(null);
   const [showTop, setShowTop] = useState(false);
   const [activeOrder, setActiveOrder] = useState<{ token: string; code: string } | null>(null);
-  const [activeQueue, setActiveQueue] = useState<{ token: string; code: string } | null>(null);
   const navRef = useRef<HTMLDivElement>(null);
   const toastTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
@@ -101,26 +101,7 @@ export function MenuPage() {
             setActiveOrder(null);
           }
         });
-      const qTok = localStorage.getItem(QUEUE_TOKEN_KEY);
-      if (!qTok) setActiveQueue(null);
-      else {
-        api
-          .get<QueueState>(`/api/queue/status?t=${encodeURIComponent(qTok)}`)
-          .then((s) => {
-            if (!isQueueClosed(s.status)) setActiveQueue({ token: qTok, code: s.code });
-            else {
-              localStorage.removeItem(QUEUE_TOKEN_KEY);
-              setActiveQueue(null);
-            }
-          })
-          .catch((e) => {
-            if (e instanceof ApiError && e.status === 404) {
-              localStorage.removeItem(QUEUE_TOKEN_KEY);
-              setActiveQueue(null);
-            }
-          });
-      }
-    } catch { }
+    } catch {}
   }, []);
 
   useEffect(() => {
@@ -180,7 +161,7 @@ export function MenuPage() {
         const top = entries.filter((e) => e.isIntersecting).sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top)[0];
         if (top) setActive(top.target.id.replace("cat-", ""));
       },
-      { rootMargin: "-148px 0px -58% 0px" },
+      { rootMargin: "-156px 0px -56% 0px" },
     );
     visible.forEach((c) => {
       const el = document.getElementById(`cat-${c.slug}`);
@@ -205,41 +186,19 @@ export function MenuPage() {
     setExpandedId(itemId);
     requestAnimationFrame(() => {
       const el = document.getElementById(`dish-${itemId}`);
-      el?.scrollIntoView({ behavior: "smooth", block: "center" });
+      el?.scrollIntoView?.({ behavior: "smooth", block: "center" });
     });
   };
 
   const n = count(lines);
+  const bagSubtotal = total(lines);
 
   return (
     <>
-      <header className="editorial-header">
-        <div className="editorial-header-in">
-          <div className="editorial-top-bar">
-            <img className="logo" src="/img/logo.png" alt="Candy Cake" width={800} height={143} />
-            <div className="editorial-top-right">
-              {activeQueue && (
-                <Link href={`/fila/estado?t=${encodeURIComponent(activeQueue.token)}`} className="live-order-pill">
-                  <span className="live-dot" aria-hidden="true" />
-                  <IconUsers size={13} />
-                  <span>
-                    {t("menu.activeQueue")} · {activeQueue.code}
-                  </span>
-                </Link>
-              )}
-              {activeOrder && (
-                <Link href={`/pedido?t=${encodeURIComponent(activeOrder.token)}`} className="live-order-pill">
-                  <span className="live-dot" aria-hidden="true" />
-                  <IconReceipt size={13} />
-                  <span>
-                    {t("menu.activeOrder")} · {activeOrder.code}
-                  </span>
-                </Link>
-              )}
-              <LangToggle className="lang-pill-light" />
-            </div>
-          </div>
+      <PageHeader current="menu" activeOrderOverride={activeOrder} />
 
+      <section className="editorial-header" aria-label="Candy Cake">
+        <div className="editorial-header-in">
           <div className="editorial-intro">
             <p className="eyebrow">{t("menu.eyebrow")}</p>
             <h1 className="editorial-headline">{t("menu.headline")}</h1>
@@ -251,7 +210,7 @@ export function MenuPage() {
             )}
           </div>
 
-          <nav className="service-cards" aria-label="Servicios de Candy Cake">
+          <nav className="service-cards" aria-label="Servicios rápidos">
             <Link href="/fila" className="service-card is-primary">
               <span className="service-icon">
                 <IconUsers size={18} />
@@ -276,151 +235,218 @@ export function MenuPage() {
             </Link>
           </nav>
         </div>
-      </header>
+      </section>
 
-      <div className="menu-sticky">
-        <div className="search-wrap">
-          <label className="search">
-            <span className="sr-only">{t("menu.search")}</span>
-            <IconSearch size={17} className="search-icon" />
-            <input
-              type="search"
-              className="input"
-              placeholder={t("menu.search")}
-              value={query}
-              onChange={(e) => setQuery(e.target.value)}
-              enterKeyHint="search"
-            />
-            {query && (
-              <button type="button" className="search-clear" onClick={() => setQuery("")} aria-label={t("menu.clearSearch")}>
-                <IconClose size={14} />
-              </button>
-            )}
-          </label>
-        </div>
-        {visible.length > 0 && (
-          <div className="chips" ref={navRef} role="navigation" aria-label={t("menu.categories")}>
-            {visible.map((c) => (
-              <a key={c.slug} href={`#cat-${c.slug}`} data-slug={c.slug} className="chip" aria-current={active === c.slug ? "true" : undefined}>
-                {pick(c, "name", lang)}
-              </a>
-            ))}
+      <div className="menu-sticky liquid-glass-bar">
+        <div className="menu-sticky-in">
+          <div className="search-wrap">
+            <label className="search">
+              <span className="sr-only">{t("menu.search")}</span>
+              <IconSearch size={16} className="search-icon" />
+              <input
+                type="search"
+                className="input"
+                placeholder={t("menu.search")}
+                value={query}
+                onChange={(e) => setQuery(e.target.value)}
+                enterKeyHint="search"
+              />
+              {query && (
+                <button type="button" className="search-clear" onClick={() => setQuery("")} aria-label={t("menu.clearSearch")}>
+                  <IconClose size={13} />
+                </button>
+              )}
+            </label>
           </div>
-        )}
+          {visible.length > 0 && (
+            <div className="chips" ref={navRef} role="navigation" aria-label={t("menu.categories")}>
+              {visible.map((c) => (
+                <a key={c.slug} href={`#cat-${c.slug}`} data-slug={c.slug} className="chip" aria-current={active === c.slug ? "true" : undefined}>
+                  {pick(c, "name", lang)}
+                </a>
+              ))}
+            </div>
+          )}
+        </div>
       </div>
 
-      <main className="page menu-page">
-        {!cats && !failed && (
-          <>
-            <p className="sr-only">{t("common.loading")}</p>
-            <MenuSkeleton />
-          </>
-        )}
+      <div className="menu-workspace">
+        <main className="menu-catalog">
+          {!cats && !failed && (
+            <>
+              <p className="sr-only">{t("common.loading")}</p>
+              <MenuSkeleton />
+            </>
+          )}
 
-        {failed && !cats && (
-          <div className="load-error">
-            <p>{t("menu.loadError")}</p>
-            <button className="btn btn-primary" onClick={load}>
-              {t("common.retry")}
-            </button>
-          </div>
-        )}
-
-        {featured.length > 0 && (
-          <section className="featured-block" aria-labelledby="h-featured">
-            <div className="featured-head">
-              <div>
-                <h2 id="h-featured" className="h-featured">
-                  {t("menu.featured")}
-                </h2>
-                <p className="featured-sub">{t("menu.featuredSub")}</p>
-              </div>
-            </div>
-            <div className="featured-rail">
-              {featured.map(({ item, slug }) => {
-                const name = pick(item, "name", lang);
-                const price = rowPrice(item, slug === "pasteles", t("menu.from"), t("menu.askPrice"));
-                const inBag = qtyByItem.get(item.id) ?? 0;
-                return (
-                  <button
-                    key={item.id}
-                    type="button"
-                    className={`feat-card${expandedId === item.id ? " is-selected" : ""}`}
-                    onClick={() => focusAndExpandDish(item.id)}
-                    aria-label={`${t("menu.add")}: ${name}, ${price}`}
-                  >
-                    <div className="feat-media">
-                      <DishPhoto src={item.image} categorySlug={slug} className="feat-photo" />
-                      {item.badge && <span className={`badge badge-${item.badge} feat-badge`}>{t(`badge.${item.badge}`)}</span>}
-                      {inBag > 0 && <span className="feat-qty-pill">{inBag}</span>}
-                    </div>
-                    <div className="feat-meta">
-                      <span className="feat-name">{name}</span>
-                      <span className="feat-price">{price}</span>
-                    </div>
-                  </button>
-                );
-              })}
-            </div>
-          </section>
-        )}
-
-        {cats && !visible.length && (
-          <div className="search-empty-card">
-            <IconSearch size={24} />
-            <p>{t("menu.searchEmpty")}</p>
-            {query && (
-              <button type="button" className="btn btn-ghost btn-sm" onClick={() => setQuery("")}>
-                {t("menu.clearSearch")}
+          {failed && !cats && (
+            <div className="load-error">
+              <p>{t("menu.loadError")}</p>
+              <button className="btn btn-primary" onClick={load}>
+                {t("common.retry")}
               </button>
+            </div>
+          )}
+
+          {featured.length > 0 && (
+            <section className="featured-block" aria-labelledby="h-featured">
+              <div className="featured-head">
+                <div>
+                  <h2 id="h-featured" className="h-featured">
+                    {t("menu.featured")}
+                  </h2>
+                  <p className="featured-sub">{t("menu.featuredSub")}</p>
+                </div>
+              </div>
+              <div className="featured-rail">
+                {featured.map(({ item, slug }) => {
+                  const name = pick(item, "name", lang);
+                  const price = rowPrice(item, slug === "pasteles", t("menu.from"), t("menu.askPrice"));
+                  const inBag = qtyByItem.get(item.id) ?? 0;
+                  return (
+                    <button
+                      key={item.id}
+                      type="button"
+                      className={`feat-card${expandedId === item.id ? " is-selected" : ""}`}
+                      onClick={() => focusAndExpandDish(item.id)}
+                      aria-label={`${t("menu.add")}: ${name}, ${price}`}
+                    >
+                      <div className="feat-media">
+                        <DishPhoto src={item.image} categorySlug={slug} className="feat-photo" />
+                        {item.badge && <span className={`badge badge-${item.badge} feat-badge glass-chip`}>{t(`badge.${item.badge}`)}</span>}
+                        {inBag > 0 && <span className="feat-qty-pill glass-chip-dark">{inBag}</span>}
+                      </div>
+                      <div className="feat-meta">
+                        <span className="feat-name">{name}</span>
+                        <span className="feat-price">{price}</span>
+                      </div>
+                    </button>
+                  );
+                })}
+              </div>
+            </section>
+          )}
+
+          {cats && !visible.length && (
+            <div className="search-empty-card">
+              <IconSearch size={24} />
+              <p>{t("menu.searchEmpty")}</p>
+              {query && (
+                <button type="button" className="btn btn-ghost btn-sm" onClick={() => setQuery("")}>
+                  {t("menu.clearSearch")}
+                </button>
+              )}
+            </div>
+          )}
+
+          {visible.map((c) => (
+            <section key={c.slug} id={`cat-${c.slug}`} className="menu-section" aria-labelledby={`h-${c.slug}`}>
+              <div className="section-head">
+                <div className="section-title-row">
+                  <h2 id={`h-${c.slug}`} className="h-section">
+                    {pick(c, "name", lang)}
+                  </h2>
+                  <span className="section-count" aria-hidden="true">
+                    {c.items.length}
+                  </span>
+                </div>
+                {pick(c, "note", lang) && <p className="section-note">{pick(c, "note", lang)}</p>}
+              </div>
+              <ul className="items">
+                {c.items.map((i) => (
+                  <ItemRow
+                    key={i.id}
+                    item={i}
+                    categorySlug={c.slug}
+                    isCake={c.slug === "pasteles"}
+                    inBag={qtyByItem.get(i.id) ?? 0}
+                    expanded={expandedId === i.id}
+                    onToggle={() => setExpandedId((cur) => (cur === i.id ? null : i.id))}
+                    onAdd={(line) => {
+                      setLines(addLine(lines, line));
+                      setExpandedId(null);
+                      setBump((b) => b + 1);
+                      showAddedToast(`${t("menu.addedToast")} · ${pick(line, "name", lang)}`);
+                    }}
+                  />
+                ))}
+              </ul>
+            </section>
+          ))}
+
+          {cats && (
+            <footer className="menu-footer">
+              <p>{t("menu.photoNote")}</p>
+            </footer>
+          )}
+        </main>
+
+        {/* Panel lateral fijo en PC (>= 1080px) para ver y editar el pedido sin abrir hoja */}
+        <aside className="desktop-order-panel" aria-label={t("bag.title")}>
+          <div className="dop-card glass-surface-card">
+            <header className="dop-head">
+              <div className="dop-title-row">
+                <IconBag size={18} />
+                <h2>{t("bag.title")}</h2>
+                {n > 0 && <span className="dop-count">{n}</span>}
+              </div>
+              {lines.length > 0 && (
+                <button type="button" className="dop-clear" onClick={() => setLines([])}>
+                  {t("bag.clearAll")}
+                </button>
+              )}
+            </header>
+
+            {lines.length === 0 ? (
+              <div className="dop-empty">
+                <span className="dop-empty-ico" aria-hidden="true">
+                  <IconBag size={24} />
+                </span>
+                <p className="dop-empty-title">{t("bag.empty")}</p>
+                <p className="muted dop-empty-hint">{t("bag.emptyHint")}</p>
+                {activeOrder && (
+                  <Link href={`/pedido?t=${encodeURIComponent(activeOrder.token)}`} className="btn btn-ghost btn-sm btn-block">
+                    <IconReceipt size={15} />
+                    <span>
+                      {t("menu.activeOrder")} · {activeOrder.code}
+                    </span>
+                  </Link>
+                )}
+              </div>
+            ) : (
+              <>
+                <ul className="dop-lines">
+                  {lines.map((l, idx) => (
+                    <li key={`${l.itemId}-${l.variant_es}-${l.note}`} className="dop-line">
+                      <div className="dop-line-info">
+                        <span className="dop-line-name">{pick(l, "name", lang)}</span>
+                        {l.variant_es && <small className="muted">{lang === "en" ? l.variant_en || l.variant_es : l.variant_es}</small>}
+                        {l.note && <small className="bag-line-note">“{l.note}”</small>}
+                        <span className="dop-line-price">{money(l.price * l.qty)}</span>
+                      </div>
+                      <Stepper value={l.qty} onChange={(q) => setLines(setQty(lines, idx, q))} labels={{ less: t("add.less"), more: t("add.more") }} />
+                    </li>
+                  ))}
+                </ul>
+
+                <div className="dop-foot">
+                  <div className="dop-total">
+                    <span>{t("bag.total")}</span>
+                    <strong>{money(bagSubtotal)}</strong>
+                  </div>
+                  <button type="button" className="btn btn-primary btn-block btn-lg" onClick={() => setBagOpen(true)}>
+                    <span>{t("bag.checkoutCta")}</span>
+                    <IconArrowRight size={16} />
+                  </button>
+                </div>
+              </>
             )}
           </div>
-        )}
-
-        {visible.map((c) => (
-          <section key={c.slug} id={`cat-${c.slug}`} className="menu-section" aria-labelledby={`h-${c.slug}`}>
-            <div className="section-head">
-              <div className="section-title-row">
-                <h2 id={`h-${c.slug}`} className="h-section">
-                  {pick(c, "name", lang)}
-                </h2>
-                <span className="section-count" aria-hidden="true">
-                  {c.items.length}
-                </span>
-              </div>
-              {pick(c, "note", lang) && <p className="section-note">{pick(c, "note", lang)}</p>}
-            </div>
-            <ul className="items">
-              {c.items.map((i) => (
-                <ItemRow
-                  key={i.id}
-                  item={i}
-                  categorySlug={c.slug}
-                  isCake={c.slug === "pasteles"}
-                  inBag={qtyByItem.get(i.id) ?? 0}
-                  expanded={expandedId === i.id}
-                  onToggle={() => setExpandedId((cur) => (cur === i.id ? null : i.id))}
-                  onAdd={(line) => {
-                    setLines(addLine(lines, line));
-                    setExpandedId(null);
-                    setBump((b) => b + 1);
-                    showAddedToast(`${t("menu.addedToast")} · ${pick(line, "name", lang)}`);
-                  }}
-                />
-              ))}
-            </ul>
-          </section>
-        ))}
-
-        {cats && (
-          <footer className="menu-footer">
-            <p>{t("menu.photoNote")}</p>
-          </footer>
-        )}
-      </main>
+        </aside>
+      </div>
 
       {toast && (
-        <div className={`toast-pill${n > 0 ? " above-bag" : ""}`} role="status" aria-live="polite">
+        <div className={`toast-pill liquid-glass-dark${n > 0 ? " above-bag" : ""}`} role="status" aria-live="polite">
           <span className="toast-dot" aria-hidden="true" />
           <span>{toast}</span>
         </div>
@@ -429,7 +455,7 @@ export function MenuPage() {
       {showTop && (
         <button
           type="button"
-          className={`back-top${n > 0 ? " above-bag" : ""}`}
+          className={`back-top liquid-glass-pill${n > 0 ? " above-bag" : ""}`}
           onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
           aria-label={t("menu.backTop")}
         >
@@ -438,13 +464,13 @@ export function MenuPage() {
       )}
 
       {n > 0 && (
-        <button type="button" className="bag-bar" onClick={() => setBagOpen(true)} key={bump}>
+        <button type="button" className="bag-bar liquid-glass-dark" onClick={() => setBagOpen(true)} key={bump}>
           <span className="bag-bar-count" aria-hidden="true">
             {n}
           </span>
           <IconBag size={18} />
           <span>{t("bag.open")}</span>
-          <span className="bag-bar-total">{money(total(lines))}</span>
+          <span className="bag-bar-total">{money(bagSubtotal)}</span>
         </button>
       )}
 
