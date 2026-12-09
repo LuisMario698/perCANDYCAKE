@@ -191,3 +191,180 @@ export function validateSettings(input: unknown): Validation<SettingsPatch> {
   if (f.length) return { ok: false, fields: f };
   return { ok: true, value: out };
 }
+
+export type OrderItemValue = {
+  itemId: number;
+  categorySlug: string;
+  name_es: string;
+  name_en: string;
+  variant_es: string | null;
+  variant_en: string | null;
+  qty: number;
+  price: number;
+  note: string | null;
+};
+
+export type OrderCreateValue = {
+  mode: "pickup" | "delivery";
+  name: string;
+  phone: string;
+  lang: "es" | "en";
+  items: OrderItemValue[];
+  total: number;
+  pickup_time: string | null;
+  cake_date: string | null;
+  address: string | null;
+  references_text: string | null;
+  maps_url: string | null;
+  pay_with: number | null;
+  notes: string;
+};
+
+export function validateOrderInput(input: unknown, today: string): Validation<OrderCreateValue> {
+  const o = (input && typeof input === "object" ? input : {}) as Record<string, unknown>;
+  const f: string[] = [];
+  const mode = o.mode;
+  if (mode !== "pickup" && mode !== "delivery") f.push("mode");
+  const name = typeof o.name === "string" ? o.name.trim() : "";
+  if (len(name) < 1 || len(name) > 40) f.push("name");
+  const rawPhone = typeof o.phone === "string" ? o.phone.trim() : "";
+  const phone = rawPhone ? (normalizePhone(rawPhone) ?? "") : "";
+  if (!phone) f.push("phone");
+  const lang = o.lang === "en" ? "en" : "es";
+
+  const items: OrderItemValue[] = [];
+  const rawItems = o.items;
+  if (!Array.isArray(rawItems) || rawItems.length < 1 || rawItems.length > 40) {
+    f.push("items");
+  } else {
+    for (const raw of rawItems) {
+      const x = (raw && typeof raw === "object" ? raw : {}) as Record<string, unknown>;
+      const nmEs = typeof x.name_es === "string" ? x.name_es.trim() : "";
+      const nmEn = optText(x.name_en, 80);
+      const varEs = optText(x.variant_es, 60);
+      const varEn = optText(x.variant_en, 60);
+      const note = optText(x.note, 140);
+      const slug = optText(x.categorySlug, 40);
+      if (
+        !isInt(x.itemId, 1) ||
+        len(nmEs) < 1 ||
+        len(nmEs) > 80 ||
+        nmEn === undefined ||
+        varEs === undefined ||
+        varEn === undefined ||
+        note === undefined ||
+        slug === undefined ||
+        !isInt(x.qty, 1) ||
+        (x.qty as number) > 99 ||
+        !isInt(x.price, 0) ||
+        (x.price as number) > 50000
+      ) {
+        f.push("items");
+        break;
+      }
+      items.push({
+        itemId: x.itemId as number,
+        categorySlug: slug,
+        name_es: nmEs,
+        name_en: nmEn || nmEs,
+        variant_es: varEs || null,
+        variant_en: varEn || null,
+        qty: x.qty as number,
+        price: x.price as number,
+        note: note || null,
+      });
+    }
+  }
+
+  const total = items.reduce((s, l) => s + l.qty * l.price, 0);
+  const hasCake = items.some((l) => l.categorySlug === "pasteles");
+
+  const pickup_time = mode === "pickup" ? (typeof o.pickup_time === "string" ? o.pickup_time.trim() : "") : "";
+  if (mode === "pickup" && !HM.test(pickup_time)) f.push("pickup_time");
+
+  const address = mode === "delivery" ? optText(o.address, 240) : "";
+  if (mode === "delivery" && (address === undefined || len(address) < 5)) f.push("address");
+  const references_text = mode === "delivery" ? optText(o.references, 200) : "";
+  if (references_text === undefined) f.push("references");
+  const maps_url = mode === "delivery" ? optText(o.maps_url, 300) : "";
+  if (maps_url === undefined) f.push("maps_url");
+
+  const rawCake = emptyToNull(o.cake_date ?? null);
+  let cake_date: string | null = null;
+  if (hasCake) {
+    if (typeof rawCake !== "string" || !/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}$/.test(rawCake) || rawCake.slice(0, 10) < today) {
+      f.push("cake_date");
+    } else {
+      cake_date = rawCake;
+    }
+  } else if (typeof rawCake === "string" && /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}$/.test(rawCake)) {
+    cake_date = rawCake;
+  }
+
+  const rawPay = emptyToNull(o.pay_with ?? null);
+  let pay_with: number | null = null;
+  if (rawPay !== null) {
+    if (!isInt(rawPay, total) || (rawPay as number) > 100000) f.push("pay_with");
+    else pay_with = rawPay as number;
+  }
+
+  const notes = optText(o.notes, 300);
+  if (notes === undefined) f.push("notes");
+
+  if (f.length) return { ok: false, fields: [...new Set(f)] };
+  return {
+    ok: true,
+    value: {
+      mode: mode as "pickup" | "delivery",
+      name,
+      phone,
+      lang,
+      items,
+      total,
+      pickup_time: mode === "pickup" ? pickup_time : null,
+      cake_date,
+      address: mode === "delivery" ? address! : null,
+      references_text: mode === "delivery" ? references_text! || null : null,
+      maps_url: mode === "delivery" ? maps_url! || null : null,
+      pay_with,
+      notes: notes!,
+    },
+  };
+}
+
+const RES_PARTY = ["1", "2", "3", "4", "5", "6", "7-10", "10+"] as const;
+const RES_OCCASIONS = ["none", "birthday", "anniversary", "family", "business", "other"] as const;
+
+export type ReservationCreateValue = {
+  name: string;
+  phone: string;
+  lang: "es" | "en";
+  res_date: string;
+  res_time: string;
+  party: string;
+  occasion: string;
+  notes: string;
+};
+
+export function validateReservationInput(input: unknown, today: string): Validation<ReservationCreateValue> {
+  const o = (input && typeof input === "object" ? input : {}) as Record<string, unknown>;
+  const f: string[] = [];
+  const name = typeof o.name === "string" ? o.name.trim() : "";
+  if (len(name) < 1 || len(name) > 40) f.push("name");
+  const rawPhone = typeof o.phone === "string" ? o.phone.trim() : "";
+  const phone = rawPhone ? (normalizePhone(rawPhone) ?? "") : "";
+  if (!phone) f.push("phone");
+  const lang = o.lang === "en" ? "en" : "es";
+  const res_date = typeof o.date === "string" ? o.date.trim() : "";
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(res_date) || res_date < today) f.push("date");
+  const res_time = typeof o.time === "string" ? o.time.trim() : "";
+  if (!HM.test(res_time) || res_time < "13:00" || res_time > "21:00") f.push("time");
+  const party = typeof o.party === "string" ? o.party : "";
+  if (!(RES_PARTY as readonly string[]).includes(party)) f.push("party");
+  const occasion = typeof o.occasion === "string" && (RES_OCCASIONS as readonly string[]).includes(o.occasion) ? o.occasion : "none";
+  const notes = optText(o.notes, 300);
+  if (notes === undefined) f.push("notes");
+
+  if (f.length) return { ok: false, fields: [...new Set(f)] };
+  return { ok: true, value: { name, phone, lang, res_date, res_time, party, occasion, notes: notes! } };
+}

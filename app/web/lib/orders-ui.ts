@@ -1,0 +1,114 @@
+import type { Lang } from "./i18n";
+
+export type OrderStatus = "new" | "preparing" | "ready" | "completed" | "cancelled";
+export type ReservationStatus = "pending" | "confirmed" | "seated" | "cancelled";
+
+export const ORDER_TOKEN_KEY = "cc_order_token";
+export const RES_TOKEN_KEY = "cc_res_token";
+
+export type OrderItemPayload = {
+  itemId: number;
+  categorySlug: string;
+  name_es: string;
+  name_en: string;
+  variant_es: string | null;
+  variant_en: string | null;
+  qty: number;
+  price: number;
+  note: string | null;
+};
+
+export type PublicOrderState = {
+  code: string;
+  mode: "pickup" | "delivery";
+  status: OrderStatus;
+  total: number;
+  items: OrderItemPayload[];
+  pickup_time: string | null;
+  cake_date: string | null;
+  address: string | null;
+  created_at: string;
+  preparing_at: string | null;
+  ready_at: string | null;
+};
+
+export type AdminOrderEntry = {
+  id: number;
+  day: string;
+  code: string;
+  mode: "pickup" | "delivery";
+  name: string;
+  phone: string;
+  lang: Lang;
+  items: OrderItemPayload[];
+  total: number;
+  pickup_time: string | null;
+  cake_date: string | null;
+  address: string | null;
+  references_text: string | null;
+  maps_url: string | null;
+  pay_with: number | null;
+  notes: string;
+  status: OrderStatus;
+  created_at: string;
+  preparing_at: string | null;
+  ready_at: string | null;
+  closed_at: string | null;
+  elapsed_min: number;
+};
+
+export type AdminReservationEntry = {
+  id: number;
+  code: string;
+  name: string;
+  phone: string;
+  lang: Lang;
+  res_date: string;
+  res_time: string;
+  party: string;
+  occasion: string;
+  notes: string;
+  status: ReservationStatus;
+  created_at: string;
+  closed_at: string | null;
+};
+
+export const isOrderClosed = (s: OrderStatus) => s === "completed" || s === "cancelled";
+
+export function orderStepIndex(s: OrderStatus): number {
+  if (s === "new") return 0;
+  if (s === "preparing") return 1;
+  if (s === "ready" || s === "completed") return 2;
+  return -1;
+}
+
+/** Mensaje profesional al cliente desde el panel de comandas, sin emojis. */
+export function buildOrderCustomerMessage(o: Pick<AdminOrderEntry, "lang" | "code" | "name" | "mode" | "status">): string {
+  if (o.lang === "en") {
+    if (o.status === "ready") {
+      return o.mode === "delivery"
+        ? `Hi ${o.name}, your Candy Cake order ${o.code} is ready and on its way.`
+        : `Hi ${o.name}, your Candy Cake order ${o.code} is ready for pickup.`;
+    }
+    return `Hi ${o.name}, we received your Candy Cake order ${o.code} and are preparing it now.`;
+  }
+  if (o.status === "ready") {
+    return o.mode === "delivery"
+      ? `Hola ${o.name}, tu pedido ${o.code} de Candy Cake está listo y va en camino.`
+      : `Hola ${o.name}, tu pedido ${o.code} de Candy Cake ya está listo para recoger.`;
+  }
+  return `Hola ${o.name}, recibimos tu pedido ${o.code} en Candy Cake y ya lo estamos preparando.`;
+}
+
+export function buildReservationCustomerMessage(r: Pick<AdminReservationEntry, "lang" | "code" | "name" | "res_date" | "res_time" | "party">): string {
+  return r.lang === "en"
+    ? `Hi ${r.name}, your booking ${r.code} at Candy Cake is confirmed for ${r.res_date} at ${r.res_time} (${r.party} guests).`
+    : `Hola ${r.name}, tu reservación ${r.code} en Candy Cake queda confirmada para el ${r.res_date} a las ${r.res_time} (${r.party} personas).`;
+}
+
+export function formatCakeDate(iso: string): string {
+  const [d, hm] = iso.split("T");
+  if (!d) return iso;
+  const [y, m, day] = d.split("-");
+  return `${day}/${m}/${y}${hm ? ` · ${hm}` : ""}`;
+}

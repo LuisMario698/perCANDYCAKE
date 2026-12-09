@@ -3,8 +3,16 @@ import type { Env } from "../env";
 import { getSettings, publicConfig } from "../db/settings";
 import { listPublicMenu } from "../db/menu";
 import { cancelByToken, joinQueue, queueStatus, rolloverAndPurge } from "../db/queue";
+import {
+  cancelOrderByToken,
+  createOrder,
+  createReservation,
+  orderStatusByToken,
+  purgeOldOrdersAndReservations,
+  reservationStatusByToken,
+} from "../db/orders";
 import { localNow } from "../lib/time";
-import { validateJoin } from "../lib/validate";
+import { validateJoin, validateOrderInput, validateReservationInput } from "../lib/validate";
 
 export const publicRoutes = new Hono<{ Bindings: Env }>();
 
@@ -59,4 +67,52 @@ publicRoutes.post("/queue/cancel", async (c) => {
   // Ya cerrado: responder igual (idempotente); token desconocido: 404.
   const exists = await queueStatus(c.env.DB, t, 6);
   return exists ? c.json({ ok: true }) : c.json({ error: "not_found" }, 404);
+});
+
+// ── Pedidos (comandas directas) ─────────────────────────────────────────
+publicRoutes.post("/orders", async (c) => {
+  const body = await readJson(c.req.raw);
+  if (body === undefined) return c.json({ error: "invalid_json" }, 400);
+  const { day } = localNow();
+  await purgeOldOrdersAndReservations(c.env.DB, day);
+  const v = validateOrderInput(body, day);
+  if (!v.ok) return c.json({ error: "invalid", fields: v.fields }, 400);
+  const r = await createOrder(c.env.DB, v.value);
+  return c.json({ code: r.code, token: r.token, status: r.status, total: r.total }, 201);
+});
+
+publicRoutes.get("/orders/status", async (c) => {
+  const t = c.req.query("t") ?? "";
+  if (!t) return c.json({ error: "not_found" }, 404);
+  const s = await orderStatusByToken(c.env.DB, t);
+  return s ? c.json(s) : c.json({ error: "not_found" }, 404);
+});
+
+publicRoutes.post("/orders/cancel", async (c) => {
+  const body = (await readJson(c.req.raw)) as { t?: unknown } | undefined;
+  const t = typeof body?.t === "string" ? body.t : "";
+  if (!t) return c.json({ error: "not_found" }, 404);
+  const res = await cancelOrderByToken(c.env.DB, t);
+  if (res === "not_found") return c.json({ error: "not_found" }, 404);
+  if (res === "locked") return c.json({ error: "already_started" }, 409);
+  return c.json({ ok: true });
+});
+
+// ── Reservaciones ───────────────────────────────────────────────────────
+publicRoutes.post("/reservations", async (c) => {
+  const body = await readJson(c.req.raw);
+  if (body === undefined) return c.json({ error: "invalid_json" }, 400);
+  const { day } = localNow();
+  await purgeOldOrdersAndReservations(c.env.DB, day);
+  const v = validateReservationInput(body, day);
+  if (!v.ok) return c.json({ error: "invalid", fields: v.fields }, 400);
+  const r = await createReservation(c.env.DB, v.value);
+  return c.json({ code: r.code, token: r.token, status: r.status }, 201);
+});
+
+publicRoutes.get("/reservations/status", async (c) => {
+  const t = c.req.query("t") ?? "";
+  if (!t) return c.json({ error: "not_found" }, 404);
+  const s = await reservationStatusByToken(c.env.DB, t);
+  return s ? c.json(s) : c.json({ error: "not_found" }, 404);
 });

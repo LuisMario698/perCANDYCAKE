@@ -60,39 +60,45 @@ export function SettingsTab({ guard, offline, email, onOut }: { guard: Guard; of
     errors.includes(k) ? (k === "whatsapp_number" ? "Escribe un celular de México de 10 dígitos." : "Máximo 300 letras.") : undefined;
 
   return (
-    <section className="settings" aria-labelledby="settings-title">
-      <h1 id="settings-title" className="admin-title">
-        Ajustes
-      </h1>
-      {!f ? (
-        <p className="muted">Cargando…</p>
-      ) : (
-        <form className="admin-panel form-grid" onSubmit={save} noValidate>
-          <h2>Lo que ve el cliente</h2>
-          {(Object.keys(LABELS) as (keyof Texts)[]).map((k) => (
-            <Field key={k} id={`set-${k}`} label={LABELS[k]} error={err(k)} hint={k === "whatsapp_number" ? "10 dígitos. Los mensajes de pedidos y reservaciones llegan a este número." : undefined}>
-              {k === "whatsapp_number" ? (
-                <input id={`set-${k}`} className="input" type="tel" inputMode="tel" value={f[k]} onChange={(e) => setF({ ...f, [k]: e.target.value })} {...describe(`set-${k}`, err(k), true)} />
-              ) : (
-                <textarea id={`set-${k}`} className="textarea" maxLength={300} value={f[k]} onChange={(e) => setF({ ...f, [k]: e.target.value })} {...describe(`set-${k}`, err(k))} />
-              )}
-            </Field>
-          ))}
-          {saved && <p role="status" className={saved.startsWith("No") ? "field-error" : "ok-text"}>{saved}</p>}
-          <button className="btn btn-primary" disabled={offline}>
-            Guardar ajustes
-          </button>
-        </form>
-      )}
+    <section className="admin-section settings" aria-labelledby="settings-title">
+      <div className="admin-head-row">
+        <h1 id="settings-title" className="admin-title">
+          Ajustes
+        </h1>
+      </div>
+      <div className="settings-grid">
+        {!f ? (
+          <p className="muted">Cargando…</p>
+        ) : (
+          <form className="admin-panel form-grid" onSubmit={save} noValidate>
+            <h2>Lo que ve el cliente</h2>
+            {(Object.keys(LABELS) as (keyof Texts)[]).map((k) => (
+              <Field key={k} id={`set-${k}`} label={LABELS[k]} error={err(k)} hint={k === "whatsapp_number" ? "10 dígitos. Los mensajes de pedidos y reservaciones llegan a este número." : undefined}>
+                {k === "whatsapp_number" ? (
+                  <input id={`set-${k}`} className="input" type="tel" inputMode="tel" value={f[k]} onChange={(e) => setF({ ...f, [k]: e.target.value })} {...describe(`set-${k}`, err(k), true)} />
+                ) : (
+                  <textarea id={`set-${k}`} className="textarea" maxLength={300} value={f[k]} onChange={(e) => setF({ ...f, [k]: e.target.value })} {...describe(`set-${k}`, err(k))} />
+                )}
+              </Field>
+            ))}
+            {saved && <p role="status" className={saved.startsWith("No") ? "field-error" : "ok-text"}>{saved}</p>}
+            <button className="btn btn-primary" disabled={offline}>
+              Guardar ajustes
+            </button>
+          </form>
+        )}
 
-      <PasswordForm guard={guard} offline={offline} />
+        <div className="settings-side">
+          <PasswordForm guard={guard} offline={offline} />
 
-      <div className="admin-panel">
-        <h2>Sesión</h2>
-        <p className="muted">Entraste como {email}. La sesión dura 12 horas.</p>
-        <button type="button" className="btn btn-ghost" onClick={logout}>
-          Cerrar sesión
-        </button>
+          <div className="admin-panel form-grid">
+            <h2>Sesión</h2>
+            <p className="muted">Entraste como <strong>{email}</strong>. La sesión dura 12 horas.</p>
+            <button type="button" className="btn btn-ghost" onClick={logout}>
+              Cerrar sesión
+            </button>
+          </div>
+        </div>
       </div>
     </section>
   );

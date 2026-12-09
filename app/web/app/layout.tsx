@@ -6,12 +6,12 @@ import { LangProvider } from "@/components/LangProvider";
 import { SwRegister } from "@/components/SwRegister";
 import "./globals.css";
 
-const poppins = Poppins({ subsets: ["latin"], weight: ["600", "700"], variable: "--font-display", display: "swap" });
+const poppins = Poppins({ subsets: ["latin"], weight: ["500", "600", "700"], variable: "--font-display", display: "swap" });
 const inter = Inter({ subsets: ["latin"], variable: "--font-body", display: "swap" });
 
 export const metadata: Metadata = {
-  title: { default: "Candy Cake · Menú", template: "%s · Candy Cake" },
-  description: "Menú, pedidos por WhatsApp, reservaciones y fila virtual de Candy Cake, Puerto Peñasco.",
+  title: { default: "Candy Cake · Menú Digital", template: "%s · Candy Cake" },
+  description: "Menú digital, pedidos en línea, reservaciones y fila virtual de Candy Cake, Puerto Peñasco.",
   robots: { index: false, follow: false },
   manifest: "/manifest.webmanifest",
   icons: { icon: "/favicon.png", apple: "/apple-touch-icon.png" },
@@ -19,7 +19,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#4E2C20",
+  themeColor: "#23140E",
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover",

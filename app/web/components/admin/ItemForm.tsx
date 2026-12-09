@@ -2,21 +2,10 @@
 
 import { useState } from "react";
 import { BADGES, DAY_LABEL, DAYS, toItemPayload, type ItemBody, type ItemDraft } from "@/lib/admin-form";
+import { DISH_IMAGES, imageLabel } from "@/lib/dish-images";
 import { t } from "@/lib/i18n";
 import type { AdminCategory } from "@/lib/menu-types";
 import { describe, Field } from "../Field";
-
-/** Fotos que ya están en el sitio; el demo no sube imágenes nuevas. */
-const IMAGES = [
-  "/img/cat-pasteles.jpg",
-  "/img/g-arrachera-completa.jpg",
-  "/img/g-cafe-olla.jpg",
-  "/img/g-candy-lover.jpg",
-  "/img/g-pan-elote.jpg",
-  "/img/g-pan-frances-famoso.jpg",
-  "/img/g-pizzas.jpg",
-  "/img/g-waffle-mickey.jpg",
-];
 
 const ERR: Record<string, string> = {
   name_es: "Escribe el nombre en español (hasta 80 letras).",
@@ -182,9 +171,9 @@ export function ItemForm({
         <Field id="it-image" label="Foto" error={err("image")}>
           <select id="it-image" className="select" value={d.image} onChange={(e) => set("image", e.target.value)}>
             <option value="">Sin foto</option>
-            {IMAGES.map((src) => (
+            {DISH_IMAGES.map((src) => (
               <option key={src} value={src}>
-                {src.replace("/img/", "").replace(/^g-/, "").replace(".jpg", "").replaceAll("-", " ")}
+                {imageLabel(src)}
               </option>
             ))}
           </select>

@@ -2,6 +2,16 @@ import { Hono } from "hono";
 import type { AdminEnv } from "./admin";
 import { getSettings, publicConfig, putSettings } from "../db/settings";
 import { STAFF_TARGETS, adminQueue, joinQueue, rolloverAndPurge, transition } from "../db/queue";
+import {
+  ORDER_STAFF_TARGETS,
+  RES_STAFF_TARGETS,
+  adminSummaryCounts,
+  listAdminOrders,
+  listAdminReservations,
+  purgeOldOrdersAndReservations,
+  transitionOrder,
+  transitionReservation,
+} from "../db/orders";
 import { getAdminItem, listAdminMenu } from "../db/menu";
 import { localNow } from "../lib/time";
 import { slugify, validateCategory, validateItem, validateJoin, validateSettings, type ItemValue } from "../lib/validate";
@@ -45,6 +55,44 @@ adminData.patch("/queue/:id", async (c) => {
   const to = typeof b?.status === "string" ? b.status : "";
   if (!STAFF_TARGETS.includes(to)) return c.json(bad(["status"]), 400);
   const row = id ? await transition(c.env.DB, id, to) : null;
+  return row ? c.json(row) : c.json({ error: "not_found" }, 404);
+});
+
+// ── Resumen en vivo (insignias de navegación) ───────────────────────────
+adminData.get("/summary", async (c) => {
+  const { day } = localNow();
+  return c.json(await adminSummaryCounts(c.env.DB, day));
+});
+
+// ── Comandas / Pedidos ──────────────────────────────────────────────────
+adminData.get("/orders", async (c) => {
+  const { day } = localNow();
+  await purgeOldOrdersAndReservations(c.env.DB, day);
+  return c.json({ orders: await listAdminOrders(c.env.DB, day) });
+});
+
+adminData.patch("/orders/:id", async (c) => {
+  const id = idParam(c.req.param("id"));
+  const b = await body(c.req.raw);
+  const to = typeof b?.status === "string" ? b.status : "";
+  if (!(ORDER_STAFF_TARGETS as readonly string[]).includes(to)) return c.json(bad(["status"]), 400);
+  const row = id ? await transitionOrder(c.env.DB, id, to) : null;
+  return row ? c.json(row) : c.json({ error: "not_found" }, 404);
+});
+
+// ── Reservaciones ───────────────────────────────────────────────────────
+adminData.get("/reservations", async (c) => {
+  const { day } = localNow();
+  await purgeOldOrdersAndReservations(c.env.DB, day);
+  return c.json({ reservations: await listAdminReservations(c.env.DB, day) });
+});
+
+adminData.patch("/reservations/:id", async (c) => {
+  const id = idParam(c.req.param("id"));
+  const b = await body(c.req.raw);
+  const to = typeof b?.status === "string" ? b.status : "";
+  if (!(RES_STAFF_TARGETS as readonly string[]).includes(to)) return c.json(bad(["status"]), 400);
+  const row = id ? await transitionReservation(c.env.DB, id, to) : null;
   return row ? c.json(row) : c.json({ error: "not_found" }, 404);
 });
 

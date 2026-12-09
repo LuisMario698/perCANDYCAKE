@@ -1,18 +1,26 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import Link from "next/link";
+import { useEffect, useRef, useState } from "react";
+import { api, type Config } from "@/lib/api";
 import { total as cartTotal, hasCake as cartHasCake, setQty, type CartLine } from "@/lib/cart";
 import { money } from "@/lib/format";
-import type { Config } from "@/lib/api";
 import { pick } from "@/lib/i18n";
 import { emptyOrderForm, toOrder, validateOrderForm, type FormErrors, type Mode, type OrderForm } from "@/lib/order-form";
+import { ORDER_TOKEN_KEY, type OrderStatus } from "@/lib/orders-ui";
 import { buildOrderMessage, waLink } from "@/lib/whatsapp";
 import { localNow } from "@shared/time";
+import { Field } from "../Field";
+import { IconCheck, IconClose, IconMapPin, IconReceipt, IconStore, IconWhatsApp } from "../Icons";
 import { useLang } from "../LangProvider";
 import { Sheet, Stepper } from "../Sheet";
-import { Field } from "../Field";
 
 const CUSTOMER_KEY = "cc_customer";
+
+const parseWhole = (s: string): number | null => {
+  const whole = s.replace(/[$\s,]/g, "").split(".")[0];
+  return /^\d+$/.test(whole) ? Number(whole) : null;
+};
 
 export function BagSheet({
   open,
@@ -20,18 +28,23 @@ export function BagSheet({
   lines,
   setLines,
   config,
+  onOrderCreated,
 }: {
   open: boolean;
   onClose: () => void;
   lines: CartLine[];
   setLines: (l: CartLine[]) => void;
   config: Config | null;
+  onOrderCreated?: (order: { token: string; code: string }) => void;
 }) {
   const { lang, t } = useLang();
   const [mode, setMode] = useState<Mode>("pickup");
   const [form, setForm] = useState<OrderForm>(emptyOrderForm);
   const [errors, setErrors] = useState<FormErrors>({});
-  const [sent, setSent] = useState(false);
+  const [submitError, setSubmitError] = useState("");
+  const [busy, setBusy] = useState(false);
+  const [created, setCreated] = useState<{ code: string; token: string; waHref: string } | null>(null);
+  const sending = useRef(false);
 
   useEffect(() => {
     try {
@@ -39,8 +52,12 @@ export function BagSheet({
       setForm((f) => ({ ...f, name: c.name ?? "", phone: c.phone ?? "" }));
     } catch {}
   }, []);
+
   useEffect(() => {
-    if (!open) setSent(false);
+    if (!open) {
+      setCreated(null);
+      setSubmitError("");
+    }
   }, [open]);
 
   const total = cartTotal(lines);
@@ -55,41 +72,99 @@ export function BagSheet({
     "aria-describedby": errors[k] ? `bag-${k}-err` : hint ? `bag-${k}-hint` : undefined,
   });
 
-  const send = () => {
+  const validate = () => {
     const today = localNow().day;
     const e = validateOrderForm(form, mode, { hasCake, total, today });
     setErrors(e);
     const first = Object.keys(e)[0];
     if (first) {
       document.getElementById(`bag-${first}`)?.focus();
-      return;
+      return false;
     }
     localStorage.setItem(CUSTOMER_KEY, JSON.stringify({ name: form.name.trim(), phone: form.phone.trim() }));
-    const msg = buildOrderMessage(toOrder(form, mode, lang, lines, hasCake));
-    window.open(waLink(config?.whatsapp_number ?? "526381165691", msg), "_blank");
-    setSent(true);
+    return true;
   };
 
-  if (sent) {
+  const makeWaHref = () => {
+    const msg = buildOrderMessage(toOrder(form, mode, lang, lines, hasCake));
+    return waLink(config?.whatsapp_number ?? "526381165691", msg);
+  };
+
+  const submitDirect = async () => {
+    setSubmitError("");
+    if (!validate() || sending.current) return;
+    sending.current = true;
+    setBusy(true);
+    const waHref = makeWaHref();
+    try {
+      const res = await api.post<{ code: string; token: string; status: OrderStatus; total: number }>("/api/orders", {
+        mode,
+        name: form.name.trim(),
+        phone: form.phone.trim(),
+        lang,
+        items: lines.map((l) => ({
+          itemId: l.itemId,
+          categorySlug: l.categorySlug,
+          name_es: l.name_es,
+          name_en: l.name_en,
+          variant_es: l.variant_es ?? "",
+          variant_en: l.variant_en ?? "",
+          qty: l.qty,
+          price: l.price,
+          note: l.note ?? "",
+        })),
+        pickup_time: mode === "pickup" ? form.pickup_time : null,
+        cake_date: hasCake ? form.cake_date : null,
+        address: mode === "delivery" ? form.address.trim() : null,
+        references: mode === "delivery" ? form.references.trim() : null,
+        maps_url: mode === "delivery" ? form.maps_url.trim() : null,
+        pay_with: form.pay_with.trim() ? parseWhole(form.pay_with) : null,
+        notes: form.notes.trim(),
+      });
+      localStorage.setItem(ORDER_TOKEN_KEY, res.token);
+      onOrderCreated?.({ token: res.token, code: res.code });
+      setLines([]);
+      setForm((f) => ({ ...emptyOrderForm, name: f.name, phone: f.phone }));
+      setCreated({ code: res.code, token: res.token, waHref });
+    } catch {
+      setSubmitError(t("bag.sendError"));
+    } finally {
+      sending.current = false;
+      setBusy(false);
+    }
+  };
+
+  const sendViaWhatsAppOnly = () => {
+    setSubmitError("");
+    if (!validate()) return;
+    const href = makeWaHref();
+    window.open(href, "_blank", "noopener");
+  };
+
+  if (created) {
     return (
       <Sheet open={open} onClose={onClose} label={t("bag.sentTitle")}>
         <div className="sent">
+          <span className="sent-badge" aria-hidden="true">
+            <IconCheck size={26} strokeWidth={2.3} />
+          </span>
+          <p className="eyebrow">{t("ord.folio")}</p>
+          <p className="sent-folio">{created.code}</p>
           <h2 className="h-sheet">{t("bag.sentTitle")}</h2>
           <p className="muted">{t("bag.sentBody")}</p>
-          <button
-            type="button"
-            className="btn btn-primary btn-block btn-lg"
-            onClick={() => {
-              setLines([]);
-              setForm((f) => ({ ...emptyOrderForm, name: f.name, phone: f.phone }));
-              onClose();
-            }}
-          >
-            {t("bag.clear")}
-          </button>
-          <button type="button" className="btn btn-ghost btn-block" onClick={() => setSent(false)}>
-            {t("bag.back")}
-          </button>
+          <div className="sent-actions">
+            <Link href={`/pedido?t=${encodeURIComponent(created.token)}`} className="btn btn-primary btn-block btn-lg" onClick={onClose}>
+              <IconReceipt size={18} />
+              <span>{t("bag.trackCta")}</span>
+            </Link>
+            <a href={created.waHref} target="_blank" rel="noopener noreferrer" className="btn btn-whatsapp btn-block">
+              <IconWhatsApp size={18} />
+              <span>{t("bag.alsoWa")}</span>
+            </a>
+            <button type="button" className="btn btn-ghost btn-block" onClick={onClose}>
+              {t("bag.clear")}
+            </button>
+          </div>
         </div>
       </Sheet>
     );
@@ -100,8 +175,8 @@ export function BagSheet({
       <div className="bag">
         <div className="bag-top">
           <h2 className="h-sheet">{t("bag.title")}</h2>
-          <button type="button" className="btn btn-ghost btn-sm" onClick={onClose} data-skip-focus>
-            {t("common.close")}
+          <button type="button" className="icon-btn" onClick={onClose} aria-label={t("common.close")} data-skip-focus>
+            <IconClose size={17} />
           </button>
         </div>
 
@@ -112,7 +187,7 @@ export function BagSheet({
             noValidate
             onSubmit={(e) => {
               e.preventDefault();
-              send();
+              submitDirect();
             }}
           >
             <ul className="bag-lines">
@@ -121,7 +196,7 @@ export function BagSheet({
                   <div className="bag-line-text">
                     <span className="bag-line-name">{pick(l, "name", lang)}</span>
                     {l.variant_es && <span className="muted">{lang === "en" ? l.variant_en || l.variant_es : l.variant_es}</span>}
-                    {l.note && <span className="muted">“{l.note}”</span>}
+                    {l.note && <span className="bag-line-note">“{l.note}”</span>}
                   </div>
                   <Stepper value={l.qty} onChange={(q) => setLines(setQty(lines, i, q))} labels={{ less: t("add.less"), more: t("add.more") }} />
                   <span className="bag-line-price">{money(l.price * l.qty)}</span>
@@ -135,10 +210,12 @@ export function BagSheet({
 
             <div className="segmented" role="group" aria-label={`${t("bag.pickup")} / ${t("bag.delivery")}`}>
               <button type="button" aria-pressed={mode === "pickup"} onClick={() => setMode("pickup")}>
-                {t("bag.pickup")}
+                <IconStore size={15} />
+                <span>{t("bag.pickup")}</span>
               </button>
               <button type="button" aria-pressed={mode === "delivery"} onClick={() => setMode("delivery")}>
-                {t("bag.delivery")}
+                <IconMapPin size={15} />
+                <span>{t("bag.delivery")}</span>
               </button>
             </div>
 
@@ -183,9 +260,24 @@ export function BagSheet({
               </Field>
             </div>
 
-            <button type="submit" className="btn btn-whatsapp btn-block btn-lg">
-              {t("bag.send")}
-            </button>
+            {submitError && (
+              <p className="field-error" role="alert">
+                {submitError}
+              </p>
+            )}
+
+            <div className="bag-submit-stack">
+              <button type="submit" className="btn btn-primary btn-block btn-lg" disabled={busy}>
+                <IconReceipt size={18} />
+                <span>{t("bag.sendDirect")}</span>
+                <span className="btn-amount">{money(total)}</span>
+              </button>
+
+              <button type="button" className="btn btn-ghost btn-block" onClick={sendViaWhatsAppOnly} disabled={busy}>
+                <IconWhatsApp size={18} />
+                <span>{t("bag.sendWa")}</span>
+              </button>
+            </div>
           </form>
         )}
       </div>

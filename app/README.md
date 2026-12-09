@@ -1,25 +1,35 @@
-# Candy Cake · menú digital, fila virtual y panel (demo de ViBE)
+# Candy Cake · menú digital, comandas en vivo, fila virtual y panel (demo de ViBE)
 
 Demo en vivo: https://candycake-demo.luismario698g.workers.dev
 (no se indexa en buscadores: `X-Robots-Tag: noindex`).
 
-- **Clientes:** menú con bolsa y pedido por WhatsApp (para llevar o a domicilio), reservación por WhatsApp, fila virtual con estado en vivo. Es una PWA que se puede instalar y abrir sin conexión.
-- **Negocio:** panel en `/admin` para atender la fila, prender o apagar platillos y editar los ajustes (WhatsApp, horario, minutos por grupo).
+- **Clientes (`/`):**
+  - Menú digital editorial con fotografía en los 106 platillos y **tarjeta desplegable en línea** para seleccionar variantes, tamaños, cantidad y notas de cocina.
+  - Envío directo de pedidos a cocina (`/api/orders`) con seguimiento en tiempo real en `/pedido` (`Recibido` → `En cocina` → `Listo`), manteniendo WhatsApp como canal complementario opcional.
+  - Reservación directa en `/reservar` con folio y seguimiento de confirmación (más opción de WhatsApp).
+  - Fila virtual matutina en `/fila` y `/fila/estado`.
+  - Instalable como PWA (`/manifest.webmanifest`) con soporte sin conexión para consultar el menú.
+- **Cocina y mostrador (`/comandas`):**
+  - Panel KDS dedicado (instalable como PWA independiente con `/comandas.webmanifest`), tablero Kanban de 3 columnas en PC y vista por etapas en teléfono, alerta sonora opcional, buscador instantáneo, cronómetro por comanda, cálculo de cambio en efectivo y avance en un toque.
+- **Administración (`/admin`):**
+  - Panel adaptable a teléfono (barra inferior de 5 pestañas) y PC (barra lateral fija) para operar Fila, Comandas, Reservaciones, Menú (visible, agotado, precios, variantes, fotos) y Ajustes.
 
 ## Cómo está hecho
 
 - `src/`: Worker de Cloudflare con Hono, que sirve la API en `/api/*`.
-- `migrations/`: esquema y menú de D1 (`candycake-demo-db`).
-- `web/`: Next.js con export estático (`web/out`). El Worker lo sirve como assets.
-- `web/public/sw.js` y `sw-strategy.js`: service worker escrito a mano.
+- `migrations/`: esquema, menú, catálogo de imágenes y tablas de comandas/reservaciones en D1 (`candycake-demo-db`).
+- `web/`: Next.js 16 con export estático (`web/out`). El Worker lo sirve como assets.
+- `web/public/sw.js` (`cc-v4`) y `sw-strategy.js`: service worker escrito a mano.
 
 ## Comandos (desde `app/`)
 
 ```bash
 npm install && npm --prefix web install
-npm run test:all      # pruebas del Worker y de la web
+npm run test:all      # pruebas del Worker y de la web (correr antes de publicar)
+npm run test          # solo pruebas del Worker
+npm run test:web      # solo pruebas unitarias y de componentes web
 npm run dev           # construye la web y levanta wrangler dev en local
-npm run db:local      # migraciones en la base local
+npm run db:local      # aplica migraciones D1 en la base local
 npm run deploy        # construye la web y publica en Cloudflare
 ```
 
@@ -33,14 +43,8 @@ npm run deploy        # construye la web y publica en Cloudflare
 
 ## Cambiar la contraseña del panel
 
-Corre `./scripts/seed-remote-admin.sh`. Reemplaza la contraseña de `admin@candy.com`; para otro correo, antepone `ADMIN_EMAIL=otro@correo.com`. La contraseña nunca se escribe en el repo: el script genera un `.admin-seed.sql` temporal, que está en `.gitignore`, y lo borra al terminar. Al cambiarla se cierran las sesiones abiertas del panel.
-
-Antes de mostrar la demo a terceros, cambia la contraseña de prueba.
-
-## Cambiar el número de WhatsApp
-
-Se cambia en el panel, en Ajustes. Ahí acepta un celular mexicano de 10 dígitos, o `+` y la lada si es de otro país.
+Corre `./scripts/seed-remote-admin.sh` (o cámbiala desde `/admin` → Ajustes). Reemplaza la contraseña de `admin@candy.com`; para otro correo, antepone `ADMIN_EMAIL=otro@correo.com`. Al cambiarla se cierran las sesiones abiertas del panel.
 
 ## Al reemplazar imágenes o íconos
 
-El service worker guarda `/img` e `/icons` con cache-first. Si cambias un archivo y conservas su nombre, sube `VERSION` en `web/public/sw.js` (por ejemplo, de `cc-v1` a `cc-v2`) para que los teléfonos descarguen la versión nueva.
+El service worker guarda `/img` e `/icons` con `cache-first`. Si reemplazas un archivo conservando su nombre, sube `VERSION` en `web/public/sw.js` (por ejemplo, de `cc-v4` a `cc-v5`) para que los teléfonos descarguen la versión nueva.

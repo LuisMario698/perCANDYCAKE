@@ -4,7 +4,17 @@ import { useState } from "react";
 import { api, ApiError } from "@/lib/api";
 import { Field } from "../Field";
 
-export function Login({ onIn, offline }: { onIn: (email: string) => void; offline: boolean }) {
+export function Login({
+  onIn,
+  offline,
+  title = "Panel del personal",
+  subtitle = "Operación de fila virtual, reservaciones, menú y ajustes.",
+}: {
+  onIn: (email: string) => void;
+  offline: boolean;
+  title?: string;
+  subtitle?: string;
+}) {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
@@ -29,10 +39,16 @@ export function Login({ onIn, offline }: { onIn: (email: string) => void; offlin
   return (
     <main className="admin-login">
       <form className="admin-login-card" onSubmit={submit} noValidate>
-        <img src="/img/logo.png" alt="Candy Cake" width={170} height={38} />
-        <h1>Panel del personal</h1>
+        <div className="admin-login-brand">
+          <img src="/img/logo.png" alt="Candy Cake" width={164} height={36} />
+          <span className="admin-login-tag">Acceso Staff</span>
+        </div>
+        <div className="admin-login-head">
+          <h1>{title}</h1>
+          <p className="muted">{subtitle}</p>
+        </div>
         <Field id="login-email" label="Correo">
-          <input id="login-email" className="input" type="email" autoComplete="username" value={email} onChange={(e) => setEmail(e.target.value)} required />
+          <input id="login-email" className="input" type="email" autoComplete="username" placeholder="admin@candy.com" value={email} onChange={(e) => setEmail(e.target.value)} required />
         </Field>
         <Field id="login-pass" label="Contraseña">
           <input id="login-pass" className="input" type="password" autoComplete="current-password" value={password} onChange={(e) => setPassword(e.target.value)} required />
@@ -42,7 +58,7 @@ export function Login({ onIn, offline }: { onIn: (email: string) => void; offlin
             {error}
           </p>
         )}
-        <button className="btn btn-primary btn-block" disabled={busy || offline || !email || !password}>
+        <button className="btn btn-primary btn-block btn-lg" disabled={busy || offline || !email || !password}>
           Entrar
         </button>
       </form>

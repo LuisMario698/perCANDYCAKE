@@ -11,6 +11,6 @@ self.strategyFor = function strategyFor(url, method, mode) {
 
 // Lo que se guarda al instalar: páginas base y los datos del menú, para que el menú abra sin red desde la primera visita.
 self.PRECACHE = {
-  pages: ["/", "/reservar", "/fila", "/fila/estado", "/offline", "/admin"],
+  pages: ["/", "/reservar", "/fila", "/fila/estado", "/pedido", "/offline", "/admin", "/comandas"],
   data: ["/api/menu", "/api/config"],
 };

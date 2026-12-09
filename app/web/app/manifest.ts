@@ -6,14 +6,14 @@ export default function manifest(): MetadataRoute.Manifest {
   return {
     name: "Candy Cake",
     short_name: "Candy Cake",
-    description: "Menú, pedidos por WhatsApp, reservaciones y fila virtual de Candy Cake, Puerto Peñasco.",
+    description: "Menú digital, pedidos en línea, reservaciones y fila virtual de Candy Cake, Puerto Peñasco.",
     id: "/",
     start_url: "/",
     scope: "/",
     display: "standalone",
     orientation: "portrait",
-    background_color: "#FFF9F0",
-    theme_color: "#4E2C20",
+    background_color: "#FAF7F2",
+    theme_color: "#23140E",
     lang: "es-MX",
     icons: [
       { src: "/icons/icon-192.png", sizes: "192x192", type: "image/png", purpose: "any" },

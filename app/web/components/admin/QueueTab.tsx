@@ -7,6 +7,7 @@ import type { QueueStatus } from "@/lib/queue-ui";
 import { usePoll } from "@/lib/use-poll";
 import { buildTableReadyMessage, waLink } from "@/lib/whatsapp";
 import { Field } from "../Field";
+import { IconClock, IconPlus, IconUsers, IconWhatsApp } from "../Icons";
 import { Sheet, Stepper } from "../Sheet";
 import type { Guard } from "./AdminApp";
 
@@ -45,16 +46,13 @@ export function QueueTab({ guard, offline }: { guard: Guard; offline: boolean })
       setData(await guard(api.get<QueueData>("/api/admin/queue")));
     } catch {}
   }, [guard]);
-  // Refresca cada 5 s; React solo cambia el contenido, así que el scroll se queda donde está.
   usePoll(load, 5000, !offline);
-  // Al volver la red, actualiza de inmediato en lugar de esperar al siguiente ciclo.
   useEffect(() => {
     if (!offline) load();
   }, [offline, load]);
 
   const act = async (e: Entry, to: StaffAction) => {
     setNotice("");
-    // La ventana de WhatsApp se abre dentro del toque para que el navegador no la bloquee.
     if (to === "called" && e.phone) window.open(waLink(e.phone, buildTableReadyMessage(e.lang, e.code, e.name)), "_blank", "noopener");
     setBusy(e.id);
     try {
@@ -79,20 +77,48 @@ export function QueueTab({ guard, offline }: { guard: Guard; offline: boolean })
     }
   };
 
-  if (!data) return <p className="muted">Cargando la fila…</p>;
+  if (!data) return <p className="muted loading">Cargando la fila…</p>;
   const active = data.entries.filter((e) => e.status === "waiting" || e.status === "called");
+  const waitingCount = active.filter((e) => e.status === "waiting").length;
+  const calledCount = active.filter((e) => e.status === "called").length;
   const done = data.entries.filter((e) => !(e.status === "waiting" || e.status === "called"));
+  const seatedCount = done.filter((e) => e.status === "seated").length;
 
   return (
-    <section aria-labelledby="queue-title">
-      <div className="admin-toolbar">
+    <section className="admin-section" aria-labelledby="queue-title">
+      <div className="admin-head-row">
         <h1 id="queue-title" className="admin-title">
           Fila de hoy <span className="admin-count">{active.length}</span>
         </h1>
+        <button type="button" className="btn btn-primary" onClick={() => setAdding(true)} disabled={offline}>
+          <IconPlus size={18} />
+          <span>Agregar a la fila</span>
+        </button>
+      </div>
+
+      <div className="admin-kpis">
+        <div className="kpi-card">
+          <span className="kpi-label">En espera</span>
+          <strong className="kpi-val">{waitingCount}</strong>
+        </div>
+        <div className={`kpi-card${calledCount > 0 ? " is-accent" : ""}`}>
+          <span className="kpi-label">Llamados</span>
+          <strong className="kpi-val">{calledCount}</strong>
+        </div>
+        <div className="kpi-card">
+          <span className="kpi-label">Sentados hoy</span>
+          <strong className="kpi-val">{seatedCount}</strong>
+        </div>
+      </div>
+
+      <div className="admin-controls-card">
         <label className="switch">
           <input type="checkbox" role="switch" checked={data.open} disabled={offline} onChange={(ev) => saveSettings({ queue_open: ev.target.checked })} />
           <span className="switch-track" aria-hidden="true" />
-          <span>{data.open ? "Fila abierta" : "Fila cerrada"}</span>
+          <span className="switch-live">
+            {data.open && <span className="live-dot" aria-hidden="true" />}
+            <span>{data.open ? "Fila abierta" : "Fila cerrada"}</span>
+          </span>
         </label>
         <div className="mpp">
           <span id="mpp-label">Min. por grupo</span>
@@ -104,9 +130,6 @@ export function QueueTab({ guard, offline }: { guard: Guard; offline: boolean })
             labels={{ less: "Un minuto menos por grupo", more: "Un minuto más por grupo" }}
           />
         </div>
-        <button type="button" className="btn btn-dark" onClick={() => setAdding(true)} disabled={offline}>
-          Agregar a la fila
-        </button>
       </div>
 
       {notice && (
@@ -117,41 +140,57 @@ export function QueueTab({ guard, offline }: { guard: Guard; offline: boolean })
 
       {active.length === 0 ? (
         <div className="admin-empty">
+          <span className="admin-empty-ico" aria-hidden="true">
+            <IconUsers size={28} />
+          </span>
           <p>No hay nadie esperando.</p>
           <p className="muted">{data.open ? "Quien se anote desde su teléfono aparece aquí en segundos." : "La fila está cerrada: ábrela con el interruptor para recibir lugares."}</p>
         </div>
       ) : (
         <ol className="queue-cards">
-          {active.map((e, i) => (
-            <li key={e.id} className={`queue-card is-${e.status}`}>
-              <div className="queue-card-head">
-                <span className="queue-pos" aria-label={`Lugar ${i + 1}`}>
-                  {i + 1}
-                </span>
-                <span className="queue-code">{e.code}</span>
-                <span className={`status-chip is-${e.status}`}>{STATUS[e.status]}</span>
-              </div>
-              <p className="queue-name">{e.name}</p>
-              <p className="queue-meta">
-                {e.party_size} {e.party_size === 1 ? "persona" : "personas"} · {e.waited_min} min esperando
-                {e.lang === "en" && <span className="lang-chip">EN</span>}
-                {!e.phone && <span className="lang-chip">Sin teléfono</span>}
-              </p>
-              <div className="queue-actions">
-                {queueActions(e.status).map((a) => (
-                  <button
-                    key={a}
-                    type="button"
-                    className={`btn btn-sm ${a === "called" ? "btn-primary" : a === "seated" ? "btn-dark" : "btn-ghost"}`}
-                    disabled={offline || busy === e.id}
-                    onClick={() => act(e, a)}
-                  >
-                    {a === "called" && e.status === "called" ? "Reenviar" : ACTION[a]}
-                  </button>
-                ))}
-              </div>
-            </li>
-          ))}
+          {active.map((e, i) => {
+            const waitClass = e.waited_min >= 35 ? " is-urgent" : e.waited_min >= 20 ? " is-warn" : "";
+            return (
+              <li key={e.id} className={`queue-card is-${e.status}`}>
+                <div className="queue-card-head">
+                  <span className="queue-pos" aria-label={`Lugar ${i + 1}`}>
+                    {i + 1}
+                  </span>
+                  <span className="queue-code">{e.code}</span>
+                  <span className={`status-chip is-${e.status}`}>{STATUS[e.status]}</span>
+                </div>
+                <p className="queue-name">{e.name}</p>
+                <p className="queue-meta">
+                  <span className="meta-pill">
+                    <IconUsers size={13} />
+                    <span>
+                      {e.party_size} {e.party_size === 1 ? "persona" : "personas"}
+                    </span>
+                  </span>
+                  <span className={`meta-pill${waitClass}`}>
+                    <IconClock size={13} />
+                    <span>{e.waited_min} min esperando</span>
+                  </span>
+                  {e.lang === "en" && <span className="lang-chip">EN</span>}
+                  {!e.phone && <span className="lang-chip">Sin teléfono</span>}
+                </p>
+                <div className="queue-actions">
+                  {queueActions(e.status).map((a) => (
+                    <button
+                      key={a}
+                      type="button"
+                      className={`btn btn-sm ${a === "called" ? "btn-primary" : a === "seated" ? "btn-dark" : "btn-ghost"}`}
+                      disabled={offline || busy === e.id}
+                      onClick={() => act(e, a)}
+                    >
+                      {a === "called" && e.phone && <IconWhatsApp size={15} />}
+                      <span>{a === "called" && e.status === "called" ? "Reenviar" : ACTION[a]}</span>
+                    </button>
+                  ))}
+                </div>
+              </li>
+            );
+          })}
         </ol>
       )}
 
@@ -163,8 +202,11 @@ export function QueueTab({ guard, offline }: { guard: Guard; offline: boolean })
           {showDone && (
             <ul className="done-list">
               {done.map((e) => (
-                <li key={e.id}>
-                  <strong>{e.code}</strong> {e.name} · {e.party_size} p. <span className={`status-chip is-${e.status}`}>{STATUS[e.status]}</span>
+                <li key={e.id} className="done-item">
+                  <strong>{e.code}</strong>
+                  <span className="done-name">{e.name}</span>
+                  <span className="muted">{e.party_size} p.</span>
+                  <span className={`status-chip is-${e.status}`}>{STATUS[e.status]}</span>
                 </li>
               ))}
             </ul>
@@ -183,7 +225,6 @@ function AddSheet({ open, onClose, guard, onAdded }: { open: boolean; onClose: (
   const [phone, setPhone] = useState("");
   const [errors, setErrors] = useState<string[]>([]);
   const [msg, setMsg] = useState("");
-  // Bloqueo síncrono: un doble toque en wifi lenta no debe crear dos lugares.
   const sending = useRef(false);
   const [busy, setBusy] = useState(false);
 
@@ -223,7 +264,7 @@ function AddSheet({ open, onClose, guard, onAdded }: { open: boolean; onClose: (
         <Field id="add-name" label="Nombre" error={errors.includes("name") ? "Escribe un nombre (hasta 40 letras)." : undefined}>
           <input id="add-name" className="input" maxLength={40} value={name} onChange={(e) => setName(e.target.value)} />
         </Field>
-        <div className="field field-row">
+        <div className="field field-row qty-box">
           <span className="label">Personas</span>
           <Stepper value={party} onChange={setParty} min={1} max={20} labels={{ less: "Una persona menos", more: "Una persona más" }} />
         </div>
@@ -235,7 +276,7 @@ function AddSheet({ open, onClose, guard, onAdded }: { open: boolean; onClose: (
             {msg}
           </p>
         )}
-        <button className="btn btn-primary btn-block" disabled={busy}>
+        <button className="btn btn-primary btn-block btn-lg" disabled={busy}>
           Agregar
         </button>
       </form>
