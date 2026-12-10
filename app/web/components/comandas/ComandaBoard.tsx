@@ -27,6 +27,7 @@ import {
   IconStore,
   IconWhatsApp,
 } from "../Icons";
+import { ComandaBoardSkeleton, Spinner } from "../Skeleton";
 import { fold } from "@/lib/menu-types";
 
 type StageFilter = "active" | "new" | "preparing" | "ready" | "closed";
@@ -194,19 +195,20 @@ function ComandaCard({
             <>
               <div className="kds-primary-row">
                 {order.status === "new" && (
-                  <button type="button" className="btn btn-primary kds-main-btn" disabled={offline || busy} onClick={() => onAdvance(order, "preparing")}>
+                  <button type="button" className={`btn btn-primary kds-main-btn${busy ? " is-loading" : ""}`} disabled={offline || busy} onClick={() => onAdvance(order, "preparing")}>
+                    {busy && <Spinner size={16} />}
                     <span>Pasar a cocina</span>
                   </button>
                 )}
                 {order.status === "preparing" && (
-                  <button type="button" className="btn btn-dark kds-main-btn" disabled={offline || busy} onClick={() => onAdvance(order, "ready")}>
-                    <IconCheck size={16} />
+                  <button type="button" className={`btn btn-dark kds-main-btn${busy ? " is-loading" : ""}`} disabled={offline || busy} onClick={() => onAdvance(order, "ready")}>
+                    {busy ? <Spinner size={16} /> : <IconCheck size={16} />}
                     <span>Marcar lista</span>
                   </button>
                 )}
                 {order.status === "ready" && (
-                  <button type="button" className="btn btn-success kds-main-btn" disabled={offline || busy} onClick={() => onAdvance(order, "completed")}>
-                    <IconCheck size={16} />
+                  <button type="button" className={`btn btn-success kds-main-btn${busy ? " is-loading" : ""}`} disabled={offline || busy} onClick={() => onAdvance(order, "completed")}>
+                    {busy ? <Spinner size={16} /> : <IconCheck size={16} />}
                     <span>Entregar pedido</span>
                   </button>
                 )}
@@ -312,7 +314,7 @@ export function ComandaBoard({ guard, offline }: { guard: Guard; offline: boolea
     });
   }, [filtered, stage]);
 
-  if (!orders) return <p className="muted loading">Cargando comandas…</p>;
+  if (!orders) return <ComandaBoardSkeleton />;
 
   const byCol = (s: OrderStatus) => filtered.filter((o) => o.status === s);
 

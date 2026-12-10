@@ -6,11 +6,13 @@ import { useEffect, useState } from "react";
 import { api, ApiError } from "@/lib/api";
 import type { Key } from "@/lib/i18n";
 import { isClosed, TOKEN_KEY, type QueueState } from "@/lib/queue-ui";
+import { saveHeaderBadge } from "@/lib/orders-ui";
 import { describe, Field } from "../Field";
 import { IconClock, IconUsers } from "../Icons";
 import { useLang } from "../LangProvider";
 import { PageHeader } from "../PageHeader";
 import { Stepper } from "../Sheet";
+import { Spinner } from "../Skeleton";
 
 const ERR: Record<string, Key> = { name: "err.name", phone: "err.phone", party_size: "err.party_size" };
 
@@ -63,6 +65,7 @@ export function QueueJoinPage() {
     try {
       const r = await api.post<{ code: string; token: string }>("/api/queue", { name, phone, party_size: party, lang });
       localStorage.setItem(TOKEN_KEY, r.token);
+      saveHeaderBadge("queue", r.token, { token: r.token, code: r.code });
       localStorage.setItem("cc_customer", JSON.stringify({ name: name.trim(), phone: phone.trim() }));
       router.push(`/fila/estado?t=${encodeURIComponent(r.token)}`);
     } catch (err) {
@@ -179,8 +182,8 @@ export function QueueJoinPage() {
                   {t("q.joinError")}
                 </p>
               )}
-              <button type="submit" className="btn btn-primary btn-block btn-lg" disabled={busy || !checked}>
-                <IconUsers size={18} />
+              <button type="submit" className={`btn btn-primary btn-block btn-lg${busy || !checked ? " is-loading" : ""}`} disabled={busy || !checked}>
+                {busy || !checked ? <Spinner size={18} /> : <IconUsers size={18} />}
                 <span>{t("q.join")}</span>
               </button>
             </form>

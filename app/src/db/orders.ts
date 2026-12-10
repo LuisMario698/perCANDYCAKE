@@ -73,6 +73,24 @@ export async function purgeOldOrdersAndReservations(db: D1Database, today: strin
   ]);
 }
 
+let lastPurgedDay = "";
+
+/** Ejecuta la purga máximo una vez al día por instancia y fuera de la ruta crítica cuando hay ExecutionContext. */
+export function schedulePurgeOldOrdersAndReservations(
+  db: D1Database,
+  today: string,
+  ctx?: { waitUntil?: (promise: Promise<unknown>) => void },
+): void {
+  if (lastPurgedDay === today) return;
+  lastPurgedDay = today;
+  const task = purgeOldOrdersAndReservations(db, today).catch(() => {
+    lastPurgedDay = "";
+  });
+  if (ctx && typeof ctx.waitUntil === "function") {
+    ctx.waitUntil(task);
+  }
+}
+
 export async function createOrder(
   db: D1Database,
   input: OrderCreateValue,

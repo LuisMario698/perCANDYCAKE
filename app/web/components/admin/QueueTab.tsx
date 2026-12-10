@@ -9,6 +9,7 @@ import { buildTableReadyMessage, waLink } from "@/lib/whatsapp";
 import { Field } from "../Field";
 import { IconClock, IconPlus, IconUsers, IconWhatsApp } from "../Icons";
 import { Sheet, Stepper } from "../Sheet";
+import { QueueTabSkeleton, Spinner } from "../Skeleton";
 import type { Guard } from "./AdminApp";
 
 type Entry = {
@@ -77,7 +78,7 @@ export function QueueTab({ guard, offline }: { guard: Guard; offline: boolean })
     }
   };
 
-  if (!data) return <p className="muted loading">Cargando la fila…</p>;
+  if (!data) return <QueueTabSkeleton />;
   const active = data.entries.filter((e) => e.status === "waiting" || e.status === "called");
   const waitingCount = active.filter((e) => e.status === "waiting").length;
   const calledCount = active.filter((e) => e.status === "called").length;
@@ -276,8 +277,9 @@ function AddSheet({ open, onClose, guard, onAdded }: { open: boolean; onClose: (
             {msg}
           </p>
         )}
-        <button className="btn btn-primary btn-block btn-lg" disabled={busy}>
-          Agregar
+        <button className={`btn btn-primary btn-block btn-lg${busy ? " is-loading" : ""}`} disabled={busy}>
+          {busy && <Spinner size={17} />}
+          <span>Agregar</span>
         </button>
       </form>
     </Sheet>

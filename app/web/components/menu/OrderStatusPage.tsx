@@ -7,10 +7,14 @@ import { api, ApiError, type Config } from "@/lib/api";
 import { money } from "@/lib/format";
 import { pick, type Key } from "@/lib/i18n";
 import {
+  clearOrderSnapshot,
   formatCakeDate,
   isOrderClosed,
+  loadOrderSnapshot,
   ORDER_TOKEN_KEY,
   orderStepIndex,
+  saveHeaderBadge,
+  saveOrderSnapshot,
   type PublicOrderState,
 } from "@/lib/orders-ui";
 import { usePoll } from "@/lib/use-poll";
@@ -19,41 +23,58 @@ import { IconCake, IconCheck, IconMapPin, IconStore, IconWhatsApp } from "../Ico
 import { useLang } from "../LangProvider";
 import { OfflineNotice, useOnline } from "../OfflineNotice";
 import { PageHeader } from "../PageHeader";
+import { OrderStatusSkeleton, Spinner } from "../Skeleton";
 
 export function OrderStatusPage() {
   const { lang, t } = useLang();
   const params = useSearchParams();
-  const [token, setToken] = useState<string>("");
-  const [state, setState] = useState<PublicOrderState | null>(null);
+  const urlTok = params.get("t") ?? "";
+  const [token, setToken] = useState<string>(urlTok);
+  const [state, setState] = useState<PublicOrderState | null>(() => (urlTok ? loadOrderSnapshot(urlTok) : null));
   const [config, setConfig] = useState<Config | null>(null);
   const [notFound, setNotFound] = useState(false);
   const [netDown, setNetDown] = useState(false);
   const [confirmCancel, setConfirmCancel] = useState(false);
+  const [cancelling, setCancelling] = useState(false);
   const [cancelLocked, setCancelLocked] = useState(false);
   const [time, setTime] = useState("");
   const online = useOnline();
   const offline = !online || netDown;
 
   useEffect(() => {
-    const q = params.get("t") || localStorage.getItem(ORDER_TOKEN_KEY) || "";
+    const q = urlTok || localStorage.getItem(ORDER_TOKEN_KEY) || "";
     setToken(q);
-    if (!q) setNotFound(true);
+    if (!q) {
+      setNotFound(true);
+    } else {
+      const snap = loadOrderSnapshot(q);
+      if (snap) setState((prev) => prev ?? snap);
+    }
     api.get<Config>("/api/config").then(setConfig).catch(() => {});
-  }, [params]);
+  }, [urlTok]);
 
   const load = useCallback(async () => {
     if (!token) return;
     try {
       const s = await api.get<PublicOrderState>(`/api/orders/status?t=${encodeURIComponent(token)}`);
       setState(s);
+      saveOrderSnapshot(token, s);
       setNetDown(false);
       setNotFound(false);
       setTime(new Date().toLocaleTimeString(lang === "en" ? "en-US" : "es-MX", { hour: "numeric", minute: "2-digit" }));
-      if (isOrderClosed(s.status)) localStorage.removeItem(ORDER_TOKEN_KEY);
+      if (isOrderClosed(s.status)) {
+        localStorage.removeItem(ORDER_TOKEN_KEY);
+        clearOrderSnapshot(token);
+        saveHeaderBadge("order", token, null);
+      } else {
+        saveHeaderBadge("order", token, { token, code: s.code });
+      }
     } catch (e) {
       if (e instanceof ApiError && e.status === 404) {
         setNotFound(true);
         localStorage.removeItem(ORDER_TOKEN_KEY);
+        clearOrderSnapshot(token);
+        saveHeaderBadge("order", token, null);
       } else if (e instanceof ApiError && e.offline) {
         setNetDown(true);
       }
@@ -64,12 +85,15 @@ export function OrderStatusPage() {
 
   const cancelOrder = async () => {
     setConfirmCancel(false);
+    setCancelling(true);
     try {
       await api.post("/api/orders/cancel", { t: token });
       await load();
     } catch (e) {
       if (e instanceof ApiError && e.status === 409) setCancelLocked(true);
       await load();
+    } finally {
+      setCancelling(false);
     }
   };
 
@@ -99,7 +123,7 @@ export function OrderStatusPage() {
             </Link>
           </div>
         ) : !state ? (
-          <p className="muted loading">{t("common.loading")}</p>
+          <OrderStatusSkeleton />
         ) : (
           <>
             <div className={`ticket order-ticket is-ord-${state.status}`}>
@@ -206,8 +230,9 @@ export function OrderStatusPage() {
                       </div>
                     </div>
                   ) : (
-                    <button type="button" className="btn btn-ghost btn-block" onClick={() => setConfirmCancel(true)}>
-                      {t("ord.cancel")}
+                    <button type="button" className={`btn btn-ghost btn-block${cancelling ? " is-loading" : ""}`} disabled={cancelling} onClick={() => setConfirmCancel(true)}>
+                      {cancelling && <Spinner size={16} />}
+                      <span>{t("ord.cancel")}</span>
                     </button>
                   ))}
               </div>

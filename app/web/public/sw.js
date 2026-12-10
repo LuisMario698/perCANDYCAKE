@@ -59,13 +59,36 @@ function put(cacheName, req, res) {
 }
 
 function networkFirst(req) {
-  return fetch(req)
-    .then(function (res) { return put(PAGES, req, res); })
-    .catch(function () {
-      return caches.match(req, { ignoreSearch: true }).then(function (hit) {
-        return hit || caches.match("/offline");
-      });
+  var net = fetch(req).then(function (res) { return put(PAGES, req, res); });
+  return caches.match(req, { ignoreSearch: true }).then(function (cached) {
+    if (!cached) {
+      return net.catch(function () { return caches.match("/offline"); });
+    }
+    return new Promise(function (resolve) {
+      var settled = false;
+      var timer = setTimeout(function () {
+        if (!settled) {
+          settled = true;
+          resolve(cached);
+        }
+      }, 2200);
+      net
+        .then(function (res) {
+          clearTimeout(timer);
+          if (!settled) {
+            settled = true;
+            resolve(res);
+          }
+        })
+        .catch(function () {
+          clearTimeout(timer);
+          if (!settled) {
+            settled = true;
+            resolve(cached);
+          }
+        });
     });
+  });
 }
 
 function cacheFirst(req) {

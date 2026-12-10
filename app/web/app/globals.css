@@ -4551,6 +4551,336 @@ fieldset.field[data-invalid="true"] .option {
   }
 }
 
+@keyframes cc-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ── Spinners & Skeletons de aplicación ──────────────── */
+.cc-spinner {
+  flex: none;
+  animation: cc-spin 720ms linear infinite;
+}
+
+.btn.is-loading {
+  position: relative;
+  overflow: hidden;
+  cursor: progress;
+}
+
+.btn.is-loading::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    110deg,
+    transparent 20%,
+    rgba(255, 255, 255, 0.28) 50%,
+    transparent 80%
+  );
+  background-size: 220% 100%;
+  animation: shimmer 1.2s ease-in-out infinite;
+  pointer-events: none;
+}
+
+.status-skel-grid {
+  grid-column: 1 / -1;
+  display: grid;
+  gap: 20px;
+  align-items: start;
+}
+
+@media (min-width: 960px) {
+  .status-skel-grid {
+    grid-template-columns: minmax(0, 1.05fr) minmax(340px, 0.95fr);
+    gap: 32px;
+  }
+}
+
+.skel-surface {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-l);
+  box-shadow: var(--shadow-1);
+  padding: 22px;
+}
+
+.skel-ticket {
+  display: grid;
+  justify-items: center;
+  gap: 16px;
+  padding: 34px 24px;
+}
+
+.skel-res-ticket {
+  display: grid;
+  justify-items: center;
+  gap: 14px;
+  padding: 20px 10px;
+}
+
+.skel-side-stack {
+  display: grid;
+  gap: 16px;
+}
+
+.skel-receipt {
+  display: grid;
+  gap: 18px;
+}
+
+.skel-receipt-rows {
+  display: grid;
+  gap: 14px;
+  padding: 12px 0;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+
+.skel-receipt-row {
+  display: grid;
+  grid-template-columns: 32px 1fr auto;
+  gap: 12px;
+  align-items: center;
+}
+
+.skel-total-row,
+.skel-head-between {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.skel-steps {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+  margin: 6px 0;
+}
+
+.skel-stats-3 {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin-top: 8px;
+}
+
+.skel-stat-box {
+  height: 62px;
+  border-radius: 12px;
+}
+
+.skel-pill {
+  display: block;
+  height: 26px;
+  border-radius: var(--radius-pill);
+}
+
+.skel-code {
+  display: block;
+  width: 152px;
+  height: 46px;
+  border-radius: 14px;
+}
+
+.skel-circle {
+  display: block;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+}
+
+.skel-circle-lg {
+  display: block;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+}
+
+.skel-cake-circle {
+  display: block;
+  width: 132px;
+  height: 112px;
+  border-radius: 20px;
+}
+
+.skel-sq {
+  display: block;
+  width: 32px;
+  height: 32px;
+  border-radius: 9px;
+}
+
+.skel-btn-block {
+  display: block;
+  width: 100%;
+  height: 50px;
+  border-radius: var(--radius-m);
+}
+
+.skel-input-bar {
+  display: block;
+  width: 100%;
+  height: 44px;
+  border-radius: 12px;
+}
+
+.skel-line.w20, .skel-pill.w20, .skel-dark-bar.w20 { width: 20%; }
+.skel-line.w25, .skel-pill.w25, .skel-dark-bar.w25 { width: 25%; }
+.skel-line.w30, .skel-pill.w30, .skel-dark-bar.w30 { width: 30%; }
+.skel-pill.w35, .skel-dark-bar.w35 { width: 35%; }
+.skel-line.w40 { width: 40%; }
+.skel-line.w45, .skel-pill.w45, .skel-btn-block.w45, .skel-dark-bar.w45 { width: 45%; }
+.skel-line.w50, .skel-pill.w50 { width: 50%; }
+.skel-line.w55 { width: 55%; }
+.skel-dark-bar.w60 { width: 60%; }
+.skel-line.w65 { width: 65%; }
+.skel-line.w70 { width: 70%; }
+.skel-line.w75 { width: 75%; }
+.skel-line.w80 { width: 80%; }
+.skel-line.w85 { width: 85%; }
+
+.skel-line.h18 { height: 18px; }
+.skel-line.h20 { height: 20px; }
+.skel-line.h22, .skel-dark-bar.h22 { height: 22px; }
+.skel-line.h24, .skel-dark-bar.h24 { height: 24px; }
+.skel-line.h28 { height: 28px; border-radius: 9px; }
+.skel-pill.h32 { height: 32px; min-width: 78px; }
+.skel-pill.h34 { height: 34px; min-width: 92px; }
+.skel-pill.h36 { height: 36px; min-width: 108px; }
+.skel-pill.h40 { height: 40px; min-width: 128px; }
+.skel-btn-block.h40 { height: 40px; }
+.skel-btn-block.h44 { height: 44px; }
+.skel-input-bar.h48 { height: 48px; }
+
+.skel-dark-bar,
+.skel-dark-pill {
+  display: block;
+  border-radius: 10px;
+  background: linear-gradient(100deg, rgba(255, 255, 255, 0.08) 25%, rgba(255, 255, 255, 0.16) 50%, rgba(255, 255, 255, 0.08) 75%);
+  background-size: 220% 100%;
+  animation: shimmer 1.35s ease-in-out infinite;
+}
+
+.skel-dark-bar.h12 {
+  height: 12px;
+  margin-top: 8px;
+}
+
+.skel-side-list {
+  display: grid;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.skel-dark-pill {
+  width: 100%;
+  height: 42px;
+  border-radius: 12px;
+}
+
+.admin-skel-wrap {
+  display: grid;
+  gap: 16px;
+}
+
+.skel-kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+
+@media (min-width: 720px) {
+  .skel-kpi-grid.is-3 {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .skel-kpi-grid.is-4 {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+.skel-kpi {
+  padding: 16px;
+  display: grid;
+  gap: 10px;
+  border-radius: var(--radius-m);
+}
+
+.skel-toolbar-bar {
+  padding: 14px 16px;
+  border-radius: var(--radius-m);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.skel-toolbar-bar .skel-input-bar {
+  flex: 1 1 240px;
+}
+
+.skel-pills-inline {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.skel-cards-grid {
+  display: grid;
+  gap: 14px;
+}
+
+@media (min-width: 760px) {
+  .skel-cards-grid.is-2 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 1024px) {
+  .skel-cards-grid:not(.is-2) {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.skel-kds-card {
+  display: grid;
+  gap: 14px;
+  border-radius: var(--radius-m);
+  padding: 18px;
+}
+
+.skel-accordion-list {
+  display: grid;
+  gap: 10px;
+}
+
+.skel-accordion-row {
+  padding: 16px 18px;
+  border-radius: var(--radius-m);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.skel-accordion-row .skel-lines {
+  flex: 1;
+}
+
+.skel-settings-card {
+  display: grid;
+  gap: 16px;
+}
+
+.skel-field-group {
+  display: grid;
+  gap: 8px;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;

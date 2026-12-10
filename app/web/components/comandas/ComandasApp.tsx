@@ -8,6 +8,7 @@ import { Login } from "../admin/Login";
 import type { Guard } from "../admin/AdminApp";
 import { IconExternal, IconSettings, IconUsers } from "../Icons";
 import { useOnline } from "../OfflineNotice";
+import { AdminShellSkeleton } from "../Skeleton";
 import { ComandaBoard } from "./ComandaBoard";
 
 export function ComandasApp() {
@@ -53,7 +54,7 @@ export function ComandasApp() {
   }, []);
   usePoll(ping, 5000, netDown);
 
-  if (email === undefined) return <main className="admin-shell" aria-busy="true" />;
+  if (email === undefined) return <AdminShellSkeleton mode="kds" />;
   if (email === null)
     return (
       <Login

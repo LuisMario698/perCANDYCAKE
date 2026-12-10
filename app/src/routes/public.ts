@@ -8,8 +8,8 @@ import {
   createOrder,
   createReservation,
   orderStatusByToken,
-  purgeOldOrdersAndReservations,
   reservationStatusByToken,
+  schedulePurgeOldOrdersAndReservations,
 } from "../db/orders";
 import { localNow } from "../lib/time";
 import { validateJoin, validateOrderInput, validateReservationInput } from "../lib/validate";
@@ -69,15 +69,23 @@ publicRoutes.post("/queue/cancel", async (c) => {
   return exists ? c.json({ ok: true }) : c.json({ error: "not_found" }, 404);
 });
 
+function safeCtx(c: { executionCtx?: { waitUntil?: (p: Promise<unknown>) => void } }) {
+  try {
+    return c.executionCtx;
+  } catch {
+    return undefined;
+  }
+}
+
 // ── Pedidos (comandas directas) ─────────────────────────────────────────
 publicRoutes.post("/orders", async (c) => {
   const body = await readJson(c.req.raw);
   if (body === undefined) return c.json({ error: "invalid_json" }, 400);
   const { day } = localNow();
-  await purgeOldOrdersAndReservations(c.env.DB, day);
   const v = validateOrderInput(body, day);
   if (!v.ok) return c.json({ error: "invalid", fields: v.fields }, 400);
   const r = await createOrder(c.env.DB, v.value);
+  schedulePurgeOldOrdersAndReservations(c.env.DB, day, safeCtx(c));
   return c.json({ code: r.code, token: r.token, status: r.status, total: r.total }, 201);
 });
 
@@ -103,10 +111,10 @@ publicRoutes.post("/reservations", async (c) => {
   const body = await readJson(c.req.raw);
   if (body === undefined) return c.json({ error: "invalid_json" }, 400);
   const { day } = localNow();
-  await purgeOldOrdersAndReservations(c.env.DB, day);
   const v = validateReservationInput(body, day);
   if (!v.ok) return c.json({ error: "invalid", fields: v.fields }, 400);
   const r = await createReservation(c.env.DB, v.value);
+  schedulePurgeOldOrdersAndReservations(c.env.DB, day, safeCtx(c));
   return c.json({ code: r.code, token: r.token, status: r.status }, 201);
 });
 

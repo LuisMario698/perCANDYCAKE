@@ -6,6 +6,7 @@ import { DISH_IMAGES, imageLabel } from "@/lib/dish-images";
 import { t } from "@/lib/i18n";
 import type { AdminCategory } from "@/lib/menu-types";
 import { describe, Field } from "../Field";
+import { Spinner } from "../Skeleton";
 
 const ERR: Record<string, string> = {
   name_es: "Escribe el nombre en español (hasta 80 letras).",
@@ -222,8 +223,9 @@ export function ItemForm({
       )}
 
       <div className="item-form-actions">
-        <button className="btn btn-primary" disabled={busy || offline}>
-          {isNew ? "Agregar platillo" : "Guardar cambios"}
+        <button className={`btn btn-primary${busy ? " is-loading" : ""}`} disabled={busy || offline}>
+          {busy && <Spinner size={16} />}
+          <span>{isNew ? "Agregar platillo" : "Guardar cambios"}</span>
         </button>
         {onDelete &&
           (confirmDelete ? (

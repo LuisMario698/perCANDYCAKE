@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { api, ApiError } from "@/lib/api";
 import { Field } from "../Field";
+import { Spinner } from "../Skeleton";
 
 export function Login({
   onIn,
@@ -58,8 +59,9 @@ export function Login({
             {error}
           </p>
         )}
-        <button className="btn btn-primary btn-block btn-lg" disabled={busy || offline || !email || !password}>
-          Entrar
+        <button className={`btn btn-primary btn-block btn-lg${busy ? " is-loading" : ""}`} disabled={busy || offline || !email || !password}>
+          {busy && <Spinner size={18} />}
+          <span>Entrar</span>
         </button>
       </form>
     </main>

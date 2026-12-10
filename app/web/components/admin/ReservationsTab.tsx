@@ -11,6 +11,7 @@ import { OCCASION_TEXT } from "@/lib/reservation";
 import { usePoll } from "@/lib/use-poll";
 import { waLink } from "@/lib/whatsapp";
 import { IconCalendar, IconCheck, IconClock, IconUsers, IconWhatsApp } from "../Icons";
+import { ReservationsTabSkeleton, Spinner } from "../Skeleton";
 import type { Guard } from "./AdminApp";
 
 const STATUS_TEXT: Record<ReservationStatus, string> = {
@@ -58,7 +59,7 @@ export function ReservationsTab({ guard, offline }: { guard: Guard; offline: boo
   const closed = useMemo(() => (list ?? []).filter((r) => r.status === "seated" || r.status === "cancelled"), [list]);
   const shown = filter === "active" ? active : closed;
 
-  if (!list) return <p className="muted loading">Cargando reservaciones…</p>;
+  if (!list) return <ReservationsTabSkeleton />;
 
   return (
     <section className="admin-section" aria-labelledby="res-admin-title">
@@ -128,11 +129,11 @@ export function ReservationsTab({ guard, offline }: { guard: Guard; offline: boo
                     {r.status === "pending" && (
                       <button
                         type="button"
-                        className="btn btn-primary btn-sm"
+                        className={`btn btn-primary btn-sm${busyId === r.id ? " is-loading" : ""}`}
                         disabled={offline || busyId === r.id}
                         onClick={() => act(r, "confirmed", false)}
                       >
-                        <IconCheck size={15} />
+                        {busyId === r.id ? <Spinner size={14} /> : <IconCheck size={15} />}
                         <span>Confirmar</span>
                       </button>
                     )}

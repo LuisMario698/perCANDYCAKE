@@ -4,7 +4,14 @@ import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { api, ApiError, type Config } from "@/lib/api";
 import type { Key } from "@/lib/i18n";
-import { RES_TOKEN_KEY, type ReservationStatus } from "@/lib/orders-ui";
+import {
+  clearReservationSnapshot,
+  loadReservationSnapshot,
+  RES_TOKEN_KEY,
+  saveReservationSnapshot,
+  type PublicReservationSnap,
+  type ReservationStatus,
+} from "@/lib/orders-ui";
 import {
   emptyReservation,
   OCCASION_TEXT,
@@ -22,6 +29,7 @@ import { describe, Field } from "./Field";
 import { IconBanknote, IconCalendar, IconCheck, IconClock, IconWhatsApp } from "./Icons";
 import { useLang } from "./LangProvider";
 import { PageHeader } from "./PageHeader";
+import { ReservationTicketSkeleton, Spinner } from "./Skeleton";
 
 const ERR: Record<string, Key> = { name: "err.name", phone: "err.phone", date: "err.date", time: "err.time", party: "err.party" };
 
@@ -36,20 +44,25 @@ export function ReservationPage() {
   const [errors, setErrors] = useState<string[]>([]);
   const [config, setConfig] = useState<Config | null>(null);
   const [resToken, setResToken] = useState<string>("");
-  const [created, setCreated] = useState<{ code: string; status: ReservationStatus; waHref: string; res_date?: string; res_time?: string; party?: string } | null>(null);
+  const [created, setCreated] = useState<PublicReservationSnap | null>(null);
+  const [checkingSaved, setCheckingSaved] = useState(false);
   const [busy, setBusy] = useState(false);
   const [netErr, setNetErr] = useState(false);
-  const [today, setToday] = useState("");
+  const [today] = useState(() => localNow().day);
   const sending = useRef(false);
 
   useEffect(() => {
-    setToday(localNow().day);
     api.get<Config>("/api/config").then(setConfig).catch(() => {});
     try {
       const c = JSON.parse(localStorage.getItem("cc_customer") ?? "{}");
       setForm((f) => ({ ...f, name: c.name ?? "", phone: c.phone ?? "" }));
       const savedTok = localStorage.getItem(RES_TOKEN_KEY) ?? "";
-      if (savedTok) setResToken(savedTok);
+      if (savedTok) {
+        setResToken(savedTok);
+        const snap = loadReservationSnapshot(savedTok);
+        if (snap) setCreated(snap);
+        else setCheckingSaved(true);
+      }
     } catch {}
   }, []);
 
@@ -61,27 +74,36 @@ export function ReservationPage() {
       );
       if (s.status === "cancelled" || s.status === "seated") {
         localStorage.removeItem(RES_TOKEN_KEY);
+        clearReservationSnapshot(resToken);
       }
-      setCreated((prev) => ({
-        code: s.code,
-        status: s.status,
-        res_date: s.res_date,
-        res_time: s.res_time,
-        party: s.party,
-        waHref:
-          prev?.waHref ||
-          waLink(
-            config?.whatsapp_number ?? "526381165691",
-            lang === "en"
-              ? `Hi Candy Cake, checking on my booking ${s.code} for ${s.res_date} at ${s.res_time}.`
-              : `Hola Candy Cake, consulto mi reservación ${s.code} para el ${s.res_date} a las ${s.res_time}.`,
-          ),
-      }));
+      setCreated((prev) => {
+        const next: PublicReservationSnap = {
+          code: s.code,
+          status: s.status,
+          res_date: s.res_date,
+          res_time: s.res_time,
+          party: s.party,
+          waHref:
+            prev?.waHref ||
+            waLink(
+              config?.whatsapp_number ?? "526381165691",
+              lang === "en"
+                ? `Hi Candy Cake, checking on my booking ${s.code} for ${s.res_date} at ${s.res_time}.`
+                : `Hola Candy Cake, consulto mi reservación ${s.code} para el ${s.res_date} a las ${s.res_time}.`,
+            ),
+        };
+        if (s.status !== "cancelled" && s.status !== "seated") saveReservationSnapshot(resToken, next);
+        return next;
+      });
     } catch (e) {
       if (e instanceof ApiError && e.status === 404) {
         localStorage.removeItem(RES_TOKEN_KEY);
+        clearReservationSnapshot(resToken);
         setResToken("");
+        setCreated(null);
       }
+    } finally {
+      setCheckingSaved(false);
     }
   }, [resToken, config?.whatsapp_number, lang]);
 
@@ -121,9 +143,18 @@ export function ReservationPage() {
         phone: form.phone.trim(),
         lang,
       });
+      const snap: PublicReservationSnap = {
+        code: r.code,
+        status: r.status,
+        waHref,
+        res_date: form.date,
+        res_time: form.time,
+        party: form.party,
+      };
       localStorage.setItem(RES_TOKEN_KEY, r.token);
+      saveReservationSnapshot(r.token, snap);
       setResToken(r.token);
-      setCreated({ code: r.code, status: r.status, waHref, res_date: form.date, res_time: form.time, party: form.party });
+      setCreated(snap);
     } catch {
       setNetErr(true);
     } finally {
@@ -174,7 +205,9 @@ export function ReservationPage() {
         </section>
 
         <section className="split-card glass-surface-card">
-          {created ? (
+          {checkingSaved && !created ? (
+            <ReservationTicketSkeleton />
+          ) : created ? (
             <div className="done is-flush">
               <span className="sent-badge" aria-hidden="true">
                 <IconCheck size={24} strokeWidth={2.4} />
@@ -202,6 +235,7 @@ export function ReservationPage() {
                   className="btn btn-ghost btn-block"
                   onClick={() => {
                     localStorage.removeItem(RES_TOKEN_KEY);
+                    clearReservationSnapshot(resToken);
                     setResToken("");
                     setCreated(null);
                   }}
@@ -267,8 +301,8 @@ export function ReservationPage() {
               )}
 
               <div className="bag-submit-stack">
-                <button type="submit" className="btn btn-primary btn-block btn-lg" disabled={busy}>
-                  <IconCalendar size={18} />
+                <button type="submit" className={`btn btn-primary btn-block btn-lg${busy ? " is-loading" : ""}`} disabled={busy}>
+                  {busy ? <Spinner size={18} /> : <IconCalendar size={18} />}
                   <span>{t("res.sendDirect")}</span>
                 </button>
                 <button type="button" className="btn btn-ghost btn-block" onClick={sendViaWhatsAppOnly} disabled={busy}>

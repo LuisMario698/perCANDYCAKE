@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { api, ApiError, type Config } from "@/lib/api";
 import { describe, Field } from "../Field";
+import { SettingsFormSkeleton, Spinner } from "../Skeleton";
 import type { Guard } from "./AdminApp";
 
 type Texts = Pick<Config, "whatsapp_number" | "delivery_note_es" | "delivery_note_en" | "hours_text_es" | "hours_text_en">;
@@ -18,6 +19,7 @@ export function SettingsTab({ guard, offline, email, onOut }: { guard: Guard; of
   const [f, setF] = useState<Texts | null>(null);
   const [errors, setErrors] = useState<string[]>([]);
   const [saved, setSaved] = useState("");
+  const [saving, setSaving] = useState(false);
 
   useEffect(() => {
     guard(api.get<Config>("/api/admin/settings"))
@@ -35,9 +37,10 @@ export function SettingsTab({ guard, offline, email, onOut }: { guard: Guard; of
 
   const save = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!f) return;
+    if (!f || saving) return;
     setSaved("");
     setErrors([]);
+    setSaving(true);
     try {
       const c = await guard(api.put<Config>("/api/admin/settings", f));
       setF({ ...f, whatsapp_number: c.whatsapp_number.replace(/^52/, "") });
@@ -45,6 +48,8 @@ export function SettingsTab({ guard, offline, email, onOut }: { guard: Guard; of
     } catch (err) {
       if (err instanceof ApiError && err.body.error === "invalid") setErrors((err.body.fields as string[]) ?? []);
       else setSaved("No se guardó. Revisa la conexión.");
+    } finally {
+      setSaving(false);
     }
   };
 
@@ -68,7 +73,7 @@ export function SettingsTab({ guard, offline, email, onOut }: { guard: Guard; of
       </div>
       <div className="settings-grid">
         {!f ? (
-          <p className="muted">Cargando…</p>
+          <SettingsFormSkeleton />
         ) : (
           <form className="admin-panel form-grid" onSubmit={save} noValidate>
             <h2>Lo que ve el cliente</h2>
@@ -82,8 +87,9 @@ export function SettingsTab({ guard, offline, email, onOut }: { guard: Guard; of
               </Field>
             ))}
             {saved && <p role="status" className={saved.startsWith("No") ? "field-error" : "ok-text"}>{saved}</p>}
-            <button className="btn btn-primary" disabled={offline}>
-              Guardar ajustes
+            <button className={`btn btn-primary${saving ? " is-loading" : ""}`} disabled={offline || saving}>
+              {saving && <Spinner size={16} />}
+              <span>Guardar ajustes</span>
             </button>
           </form>
         )}

@@ -7,13 +7,20 @@ import { total as cartTotal, hasCake as cartHasCake, setQty, type CartLine } fro
 import { money } from "@/lib/format";
 import { pick } from "@/lib/i18n";
 import { emptyOrderForm, toOrder, validateOrderForm, type FormErrors, type Mode, type OrderForm } from "@/lib/order-form";
-import { ORDER_TOKEN_KEY, type OrderStatus } from "@/lib/orders-ui";
+import {
+  ORDER_TOKEN_KEY,
+  saveHeaderBadge,
+  saveOrderSnapshot,
+  type OrderItemPayload,
+  type OrderStatus,
+} from "@/lib/orders-ui";
 import { buildOrderMessage, waLink } from "@/lib/whatsapp";
 import { localNow } from "@shared/time";
 import { Field } from "../Field";
 import { IconCheck, IconClose, IconMapPin, IconReceipt, IconStore, IconWhatsApp } from "../Icons";
 import { useLang } from "../LangProvider";
 import { Sheet, Stepper } from "../Sheet";
+import { Spinner } from "../Skeleton";
 
 const CUSTOMER_KEY = "cc_customer";
 
@@ -96,32 +103,55 @@ export function BagSheet({
     sending.current = true;
     setBusy(true);
     const waHref = makeWaHref();
+    const payloadItems: OrderItemPayload[] = lines.map((l) => ({
+      itemId: l.itemId,
+      categorySlug: l.categorySlug,
+      name_es: l.name_es,
+      name_en: l.name_en,
+      variant_es: l.variant_es || null,
+      variant_en: l.variant_en || null,
+      qty: l.qty,
+      price: l.price,
+      note: l.note || null,
+    }));
+    const pickupVal = mode === "pickup" ? form.pickup_time : null;
+    const cakeVal = hasCake ? form.cake_date : null;
+    const addrVal = mode === "delivery" ? form.address.trim() : null;
     try {
       const res = await api.post<{ code: string; token: string; status: OrderStatus; total: number }>("/api/orders", {
         mode,
         name: form.name.trim(),
         phone: form.phone.trim(),
         lang,
-        items: lines.map((l) => ({
-          itemId: l.itemId,
-          categorySlug: l.categorySlug,
-          name_es: l.name_es,
-          name_en: l.name_en,
-          variant_es: l.variant_es ?? "",
-          variant_en: l.variant_en ?? "",
-          qty: l.qty,
-          price: l.price,
-          note: l.note ?? "",
+        items: payloadItems.map((it) => ({
+          ...it,
+          variant_es: it.variant_es ?? "",
+          variant_en: it.variant_en ?? "",
+          note: it.note ?? "",
         })),
-        pickup_time: mode === "pickup" ? form.pickup_time : null,
-        cake_date: hasCake ? form.cake_date : null,
-        address: mode === "delivery" ? form.address.trim() : null,
+        pickup_time: pickupVal,
+        cake_date: cakeVal,
+        address: addrVal,
         references: mode === "delivery" ? form.references.trim() : null,
         maps_url: mode === "delivery" ? form.maps_url.trim() : null,
         pay_with: form.pay_with.trim() ? parseWhole(form.pay_with) : null,
         notes: form.notes.trim(),
       });
       localStorage.setItem(ORDER_TOKEN_KEY, res.token);
+      saveOrderSnapshot(res.token, {
+        code: res.code,
+        mode,
+        status: res.status,
+        total: res.total,
+        items: payloadItems,
+        pickup_time: pickupVal,
+        cake_date: cakeVal,
+        address: addrVal,
+        created_at: new Date().toISOString(),
+        preparing_at: null,
+        ready_at: null,
+      });
+      saveHeaderBadge("order", res.token, { token: res.token, code: res.code });
       onOrderCreated?.({ token: res.token, code: res.code });
       setLines([]);
       setForm((f) => ({ ...emptyOrderForm, name: f.name, phone: f.phone }));
@@ -267,8 +297,8 @@ export function BagSheet({
             )}
 
             <div className="bag-submit-stack">
-              <button type="submit" className="btn btn-primary btn-block btn-lg" disabled={busy}>
-                <IconReceipt size={18} />
+              <button type="submit" className={`btn btn-primary btn-block btn-lg${busy ? " is-loading" : ""}`} disabled={busy}>
+                {busy ? <Spinner size={18} /> : <IconReceipt size={18} />}
                 <span>{t("bag.sendDirect")}</span>
                 <span className="btn-amount">{money(total)}</span>
               </button>

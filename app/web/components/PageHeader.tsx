@@ -3,7 +3,13 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { api, ApiError } from "@/lib/api";
-import { isOrderClosed, ORDER_TOKEN_KEY, type PublicOrderState } from "@/lib/orders-ui";
+import {
+  isOrderClosed,
+  loadHeaderBadge,
+  ORDER_TOKEN_KEY,
+  saveHeaderBadge,
+  type PublicOrderState,
+} from "@/lib/orders-ui";
 import { isClosed as isQueueClosed, TOKEN_KEY as QUEUE_TOKEN_KEY, type QueueState } from "@/lib/queue-ui";
 import { IconCalendar, IconReceipt, IconUsers, IconUtensils } from "./Icons";
 import { LangToggle, useLang } from "./LangProvider";
@@ -37,31 +43,59 @@ export function PageHeader({
   useEffect(() => {
     try {
       const oTok = localStorage.getItem(ORDER_TOKEN_KEY);
-      if (oTok) {
-        api
-          .get<PublicOrderState>(`/api/orders/status?t=${encodeURIComponent(oTok)}`)
-          .then((s) => {
-            if (!isOrderClosed(s.status)) setActiveOrder({ token: oTok, code: s.code });
-            else localStorage.removeItem(ORDER_TOKEN_KEY);
-          })
-          .catch((e) => {
-            if (e instanceof ApiError && e.status === 404) localStorage.removeItem(ORDER_TOKEN_KEY);
-          });
+      if (oTok && current !== "order") {
+        const cached = loadHeaderBadge("order", oTok);
+        if (cached !== undefined) {
+          setActiveOrder(cached);
+        } else {
+          api
+            .get<PublicOrderState>(`/api/orders/status?t=${encodeURIComponent(oTok)}`)
+            .then((s) => {
+              if (!isOrderClosed(s.status)) {
+                const badge = { token: oTok, code: s.code };
+                setActiveOrder(badge);
+                saveHeaderBadge("order", oTok, badge);
+              } else {
+                localStorage.removeItem(ORDER_TOKEN_KEY);
+                saveHeaderBadge("order", oTok, null);
+              }
+            })
+            .catch((e) => {
+              if (e instanceof ApiError && e.status === 404) {
+                localStorage.removeItem(ORDER_TOKEN_KEY);
+                saveHeaderBadge("order", oTok, null);
+              }
+            });
+        }
       }
       const qTok = localStorage.getItem(QUEUE_TOKEN_KEY);
-      if (qTok) {
-        api
-          .get<QueueState>(`/api/queue/status?t=${encodeURIComponent(qTok)}`)
-          .then((s) => {
-            if (!isQueueClosed(s.status)) setActiveQueue({ token: qTok, code: s.code });
-            else localStorage.removeItem(QUEUE_TOKEN_KEY);
-          })
-          .catch((e) => {
-            if (e instanceof ApiError && e.status === 404) localStorage.removeItem(QUEUE_TOKEN_KEY);
-          });
+      if (qTok && current !== "queue") {
+        const cached = loadHeaderBadge("queue", qTok);
+        if (cached !== undefined) {
+          setActiveQueue(cached);
+        } else {
+          api
+            .get<QueueState>(`/api/queue/status?t=${encodeURIComponent(qTok)}`)
+            .then((s) => {
+              if (!isQueueClosed(s.status)) {
+                const badge = { token: qTok, code: s.code };
+                setActiveQueue(badge);
+                saveHeaderBadge("queue", qTok, badge);
+              } else {
+                localStorage.removeItem(QUEUE_TOKEN_KEY);
+                saveHeaderBadge("queue", qTok, null);
+              }
+            })
+            .catch((e) => {
+              if (e instanceof ApiError && e.status === 404) {
+                localStorage.removeItem(QUEUE_TOKEN_KEY);
+                saveHeaderBadge("queue", qTok, null);
+              }
+            });
+        }
       }
     } catch {}
-  }, []);
+  }, [current]);
 
   const shownOrder = activeOrderOverride !== undefined ? activeOrderOverride : activeOrder;
 

@@ -6,12 +6,14 @@ import { useCallback, useEffect, useState } from "react";
 import { api, ApiError } from "@/lib/api";
 import type { Key } from "@/lib/i18n";
 import { isClosed, layersFor, TOKEN_KEY, type QueueState } from "@/lib/queue-ui";
+import { saveHeaderBadge } from "@/lib/orders-ui";
 import { usePoll } from "@/lib/use-poll";
 import { CakeProgress } from "../CakeProgress";
 import { IconClock, IconUtensils } from "../Icons";
 import { useLang } from "../LangProvider";
 import { OfflineNotice } from "../OfflineNotice";
 import { PageHeader } from "../PageHeader";
+import { QueueStatusSkeleton, Spinner } from "../Skeleton";
 
 export function QueueStatusPage() {
   const { lang, t } = useLang();
@@ -21,6 +23,7 @@ export function QueueStatusPage() {
   const [offline, setOffline] = useState(false);
   const [updatedAt, setUpdatedAt] = useState<Date | null>(null);
   const [confirming, setConfirming] = useState(false);
+  const [cancelling, setCancelling] = useState(false);
 
   const refresh = useCallback(async () => {
     if (!token) return setNotFound(true);
@@ -30,10 +33,12 @@ export function QueueStatusPage() {
       setOffline(false);
       setUpdatedAt(new Date());
       localStorage.setItem(TOKEN_KEY, token);
+      saveHeaderBadge("queue", token, isClosed(s.status) ? null : { token, code: s.code });
     } catch (e) {
       if (e instanceof ApiError && e.status === 404) {
         setNotFound(true);
         if (localStorage.getItem(TOKEN_KEY) === token) localStorage.removeItem(TOKEN_KEY);
+        saveHeaderBadge("queue", token, null);
       } else setOffline(true);
     }
   }, [token]);
@@ -44,12 +49,15 @@ export function QueueStatusPage() {
   usePoll(refresh, 10_000, !notFound && (!state || !isClosed(state.status)));
 
   const cancel = async () => {
+    setCancelling(true);
     try {
       await api.post("/api/queue/cancel", { t: token });
       setConfirming(false);
       refresh();
     } catch {
       setOffline(true);
+    } finally {
+      setCancelling(false);
     }
   };
 
@@ -68,7 +76,7 @@ export function QueueStatusPage() {
             </Link>
           </div>
         ) : !state ? (
-          <p className="muted loading">{t("common.loading")}</p>
+          <QueueStatusSkeleton />
         ) : (
           <>
             <div className={`ticket is-${state.status}`}>
@@ -129,8 +137,9 @@ export function QueueStatusPage() {
                     <div className="confirm" role="alertdialog" aria-label={t("q.cancelAsk")}>
                       <p>{t("q.cancelAsk")}</p>
                       <div className="row-gap">
-                        <button type="button" className="btn btn-danger btn-sm" onClick={cancel}>
-                          {t("q.cancelYes")}
+                        <button type="button" className={`btn btn-danger btn-sm${cancelling ? " is-loading" : ""}`} disabled={cancelling} onClick={cancel}>
+                          {cancelling && <Spinner size={14} />}
+                          <span>{t("q.cancelYes")}</span>
                         </button>
                         <button type="button" className="btn btn-ghost btn-sm" onClick={() => setConfirming(false)} autoFocus>
                           {t("q.cancelNo")}

@@ -8,7 +8,7 @@ import {
   adminSummaryCounts,
   listAdminOrders,
   listAdminReservations,
-  purgeOldOrdersAndReservations,
+  schedulePurgeOldOrdersAndReservations,
   transitionOrder,
   transitionReservation,
 } from "../db/orders";
@@ -64,10 +64,18 @@ adminData.get("/summary", async (c) => {
   return c.json(await adminSummaryCounts(c.env.DB, day));
 });
 
+function safeCtx(c: { executionCtx?: { waitUntil?: (p: Promise<unknown>) => void } }) {
+  try {
+    return c.executionCtx;
+  } catch {
+    return undefined;
+  }
+}
+
 // ── Comandas / Pedidos ──────────────────────────────────────────────────
 adminData.get("/orders", async (c) => {
   const { day } = localNow();
-  await purgeOldOrdersAndReservations(c.env.DB, day);
+  schedulePurgeOldOrdersAndReservations(c.env.DB, day, safeCtx(c));
   return c.json({ orders: await listAdminOrders(c.env.DB, day) });
 });
 
@@ -83,7 +91,7 @@ adminData.patch("/orders/:id", async (c) => {
 // ── Reservaciones ───────────────────────────────────────────────────────
 adminData.get("/reservations", async (c) => {
   const { day } = localNow();
-  await purgeOldOrdersAndReservations(c.env.DB, day);
+  schedulePurgeOldOrdersAndReservations(c.env.DB, day, safeCtx(c));
   return c.json({ reservations: await listAdminReservations(c.env.DB, day) });
 });
 

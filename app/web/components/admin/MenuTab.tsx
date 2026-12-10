@@ -9,6 +9,7 @@ import { DishPhoto } from "../DishPhoto";
 import { describe, Field } from "../Field";
 import { IconArrowUp, IconClose, IconPlus, IconSearch } from "../Icons";
 import { Sheet } from "../Sheet";
+import { MenuTabSkeleton, Spinner } from "../Skeleton";
 import type { Guard } from "./AdminApp";
 import { ItemForm, type SaveResult } from "./ItemForm";
 
@@ -114,7 +115,7 @@ export function MenuTab({ guard, offline }: { guard: Guard; offline: boolean }) 
     };
   }, [cats]);
 
-  if (!cats) return <p className="muted loading">Cargando el menú…</p>;
+  if (!cats) return <MenuTabSkeleton />;
   const query = fold(q.trim());
   const shown = cats.map((c) => ({
     ...c,
@@ -340,8 +341,9 @@ function CategoryForm({ category, guard, offline, onDone }: { category?: AdminCa
           {msg}
         </p>
       )}
-      <button className="btn btn-primary btn-lg" disabled={offline || busy}>
-        {category ? "Guardar cambios" : "Agregar categoría"}
+      <button className={`btn btn-primary btn-lg${busy ? " is-loading" : ""}`} disabled={offline || busy}>
+        {busy && <Spinner size={17} />}
+        <span>{category ? "Guardar cambios" : "Agregar categoría"}</span>
       </button>
     </form>
   );

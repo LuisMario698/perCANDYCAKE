@@ -7,6 +7,7 @@ import { usePoll } from "@/lib/use-poll";
 import { ComandaBoard } from "../comandas/ComandaBoard";
 import { IconArrowRight, IconCalendar, IconExternal, IconReceipt, IconSettings, IconUsers, IconUtensils } from "../Icons";
 import { useOnline } from "../OfflineNotice";
+import { AdminShellSkeleton } from "../Skeleton";
 import { Login } from "./Login";
 import { MenuTab } from "./MenuTab";
 import { QueueTab } from "./QueueTab";
@@ -94,7 +95,7 @@ export function AdminApp() {
   }, [email, offline]);
   usePoll(loadSummary, 6000, Boolean(email) && !offline);
 
-  if (email === undefined) return <main className="admin-shell" aria-busy="true" />;
+  if (email === undefined) return <AdminShellSkeleton mode="admin" />;
   if (email === null) return <Login offline={offline} onIn={(e) => { setNetDown(false); setEmail(e); }} />;
 
   const tabBadge = (id: Tab) => {

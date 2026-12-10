@@ -112,3 +112,81 @@ export function formatCakeDate(iso: string): string {
   const [y, m, day] = d.split("-");
   return `${day}/${m}/${y}${hm ? ` · ${hm}` : ""}`;
 }
+
+export type PublicReservationSnap = {
+  code: string;
+  status: ReservationStatus;
+  res_date?: string;
+  res_time?: string;
+  party?: string;
+  waHref: string;
+};
+
+const ORD_SNAP_PREFIX = "cc_ord_snap_";
+const RES_SNAP_PREFIX = "cc_res_snap_";
+const BADGE_CACHE_PREFIX = "cc_hdr_badge_";
+const BADGE_TTL_MS = 20_000;
+
+export function saveOrderSnapshot(token: string, state: PublicOrderState): void {
+  try {
+    if (!token) return;
+    sessionStorage.setItem(`${ORD_SNAP_PREFIX}${token}`, JSON.stringify(state));
+  } catch {}
+}
+
+export function loadOrderSnapshot(token: string): PublicOrderState | null {
+  try {
+    if (!token) return null;
+    const raw = sessionStorage.getItem(`${ORD_SNAP_PREFIX}${token}`);
+    return raw ? (JSON.parse(raw) as PublicOrderState) : null;
+  } catch {
+    return null;
+  }
+}
+
+export function clearOrderSnapshot(token: string): void {
+  try {
+    if (token) sessionStorage.removeItem(`${ORD_SNAP_PREFIX}${token}`);
+  } catch {}
+}
+
+export function saveReservationSnapshot(token: string, snap: PublicReservationSnap): void {
+  try {
+    if (!token) return;
+    sessionStorage.setItem(`${RES_SNAP_PREFIX}${token}`, JSON.stringify(snap));
+  } catch {}
+}
+
+export function loadReservationSnapshot(token: string): PublicReservationSnap | null {
+  try {
+    if (!token) return null;
+    const raw = sessionStorage.getItem(`${RES_SNAP_PREFIX}${token}`);
+    return raw ? (JSON.parse(raw) as PublicReservationSnap) : null;
+  } catch {
+    return null;
+  }
+}
+
+export function clearReservationSnapshot(token?: string): void {
+  try {
+    if (token) sessionStorage.removeItem(`${RES_SNAP_PREFIX}${token}`);
+  } catch {}
+}
+
+export function saveHeaderBadge(kind: "order" | "queue", token: string, value: { token: string; code: string } | null): void {
+  try {
+    sessionStorage.setItem(`${BADGE_CACHE_PREFIX}${kind}`, JSON.stringify({ forToken: token, value, ts: Date.now() }));
+  } catch {}
+}
+
+export function loadHeaderBadge(kind: "order" | "queue", token: string): { token: string; code: string } | null | undefined {
+  try {
+    const raw = sessionStorage.getItem(`${BADGE_CACHE_PREFIX}${kind}`);
+    if (!raw) return undefined;
+    const parsed = JSON.parse(raw) as { forToken: string; value: { token: string; code: string } | null; ts: number };
+    if (parsed.forToken !== token || Date.now() - parsed.ts > BADGE_TTL_MS) return undefined;
+    return parsed.value;
+  } catch {
+    return undefined;
+  }
+}
