@@ -12,6 +12,13 @@ describe("validateOrderForm", () => {
   it("a domicilio exige dirección y no hora", () => {
     expect(validateOrderForm({ ...ok, pickup_time: "" }, "delivery", ctx)).toEqual({ address: "err.address" });
   });
+  it("comer aquí permite sin reservación (con mesa opcional) y exige folio u horario cuando es con reservación", () => {
+    expect(validateOrderForm({ ...ok, pickup_time: "", dine_in_type: "without_reservation", party_size: 3 }, "dine_in", ctx)).toEqual({});
+    expect(validateOrderForm({ ...ok, pickup_time: "", dine_in_type: "with_reservation", reservation_ref: "" }, "dine_in", ctx)).toEqual({
+      reservation_ref: "err.reservationRef",
+    });
+    expect(validateOrderForm({ ...ok, pickup_time: "", dine_in_type: "with_reservation", reservation_ref: "R-004 · 14:30" }, "dine_in", ctx)).toEqual({});
+  });
   it("con pastel exige fecha desde hoy", () => {
     expect(validateOrderForm(ok, "pickup", { ...ctx, hasCake: true })).toEqual({ cake_date: "err.cakeDate" });
     expect(validateOrderForm({ ...ok, cake_date: "2026-12-05T12:00" }, "pickup", { ...ctx, hasCake: true })).toEqual({ cake_date: "err.cakeDate" });

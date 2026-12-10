@@ -5,7 +5,7 @@ Sitio desplegado: https://candycake.luismario698g.workers.dev
 
 - **Clientes (`/`):**
   - Menú digital editorial con landing del establecimiento, fotografía en los 106 platillos y **Bottom Sheet nativo** (con cierre por arrastre) para seleccionar variantes, tamaños, cantidad y notas de cocina.
-  - Envío directo de pedidos a cocina (`/api/orders`) con seguimiento en tiempo real en `/pedido` (`Recibido` → `En cocina` → `Listo`), manteniendo WhatsApp como canal complementario opcional.
+  - Envío directo de pedidos a cocina (`/api/orders`) en 3 modalidades (**Comer aquí** con o sin reservación, **Para llevar** y **A domicilio**) con seguimiento en tiempo real en `/pedido` (`Recibido` → `En cocina` → `Listo`), manteniendo WhatsApp como canal complementario opcional.
   - Reservación directa en `/reservar` con folio y seguimiento de confirmación (más opción de WhatsApp).
   - Fila virtual matutina en `/fila` y `/fila/estado`.
   - Instalable como PWA (`/manifest.webmanifest`) con soporte sin conexión para consultar el menú.
@@ -19,7 +19,7 @@ Sitio desplegado: https://candycake.luismario698g.workers.dev
 - `src/`: Worker de Cloudflare con Hono, que sirve la API en `/api/*`.
 - `migrations/`: esquema, menú, catálogo de imágenes y tablas de comandas/reservaciones en D1 (`candycake-demo-db`).
 - `web/`: Next.js 16 con export estático (`web/out`). El Worker lo sirve como assets.
-- `web/public/sw.js` (`cc-v7`) y `sw-strategy.js`: service worker escrito a mano.
+- `web/public/sw.js` (`cc-v8`) y `sw-strategy.js`: service worker escrito a mano.
 
 ## Comandos (desde `app/`)
 

@@ -6,18 +6,22 @@ import { api, type Config } from "@/lib/api";
 import { total as cartTotal, hasCake as cartHasCake, setQty, type CartLine } from "@/lib/cart";
 import { money } from "@/lib/format";
 import { pick } from "@/lib/i18n";
-import { emptyOrderForm, toOrder, validateOrderForm, type FormErrors, type Mode, type OrderForm } from "@/lib/order-form";
+import { emptyOrderForm, toOrder, validateOrderForm, type DineInType, type FormErrors, type Mode, type OrderForm } from "@/lib/order-form";
 import {
+  loadHeaderBadge,
+  loadReservationSnapshot,
   ORDER_TOKEN_KEY,
+  RES_TOKEN_KEY,
   saveHeaderBadge,
   saveOrderSnapshot,
   type OrderItemPayload,
   type OrderStatus,
 } from "@/lib/orders-ui";
+import { TOKEN_KEY as QUEUE_TOKEN_KEY } from "@/lib/queue-ui";
 import { buildOrderMessage, waLink } from "@/lib/whatsapp";
 import { localNow } from "@shared/time";
 import { Field } from "../Field";
-import { IconClose, IconMapPin, IconReceipt, IconStore, IconWhatsApp } from "../Icons";
+import { IconCalendar, IconClose, IconMapPin, IconReceipt, IconStore, IconUsers, IconUtensils, IconWhatsApp } from "../Icons";
 import { useLang } from "../LangProvider";
 import { GlassConfirmOrb } from "../LiquidGlassFeedback";
 import { Sheet, Stepper } from "../Sheet";
@@ -48,6 +52,7 @@ export function BagSheet({
   const { lang, t } = useLang();
   const [mode, setMode] = useState<Mode>("pickup");
   const [form, setForm] = useState<OrderForm>(emptyOrderForm);
+  const [linkedResCode, setLinkedResCode] = useState<string | null>(null);
   const [errors, setErrors] = useState<FormErrors>({});
   const [submitError, setSubmitError] = useState("");
   const [busy, setBusy] = useState(false);
@@ -65,14 +70,42 @@ export function BagSheet({
     if (!open) {
       setCreated(null);
       setSubmitError("");
+      return;
     }
-  }, [open]);
+    try {
+      const resTok = localStorage.getItem(RES_TOKEN_KEY) ?? "";
+      const resSnap = resTok ? loadReservationSnapshot(resTok) : null;
+      if (resSnap && resSnap.status !== "cancelled" && resSnap.status !== "seated") {
+        setLinkedResCode(resSnap.code);
+        const partyNum = Number(resSnap.party);
+        setForm((f) => ({
+          ...f,
+          reservation_ref: f.reservation_ref || `${resSnap.code}${resSnap.res_time ? ` · ${resSnap.res_time}` : ""}`,
+          party_size: Number.isInteger(partyNum) && partyNum >= 1 && partyNum <= 20 ? partyNum : f.party_size,
+        }));
+      } else {
+        setLinkedResCode(null);
+      }
+      const qTok = localStorage.getItem(QUEUE_TOKEN_KEY) ?? "";
+      const qBadge = qTok ? loadHeaderBadge("queue", qTok) : null;
+      if (qBadge) {
+        setForm((f) => ({
+          ...f,
+          table_note: f.table_note || `${lang === "en" ? "Waitlist" : "Turno"} ${qBadge.code}`,
+        }));
+      }
+    } catch {}
+  }, [open, lang]);
 
   const total = cartTotal(lines);
   const hasCake = cartHasCake(lines);
   const set = (k: keyof OrderForm) => (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
     setForm((f) => ({ ...f, [k]: e.target.value }));
     if (errors[k]) setErrors((x) => ({ ...x, [k]: undefined }));
+  };
+  const setDineInType = (next: DineInType) => {
+    setForm((f) => ({ ...f, dine_in_type: next }));
+    if (errors.reservation_ref) setErrors((x) => ({ ...x, reservation_ref: undefined }));
   };
   const err = (k: keyof OrderForm) => (errors[k] ? t(errors[k]!) : undefined);
   const aria = (k: keyof OrderForm, hint = false) => ({
@@ -115,12 +148,20 @@ export function BagSheet({
       price: l.price,
       note: l.note || null,
     }));
+    const dineInTypeVal = mode === "dine_in" ? form.dine_in_type : null;
+    const partyVal = mode === "dine_in" ? form.party_size : null;
+    const resRefVal = mode === "dine_in" && form.dine_in_type === "with_reservation" ? form.reservation_ref.trim() : null;
+    const tableVal = mode === "dine_in" && form.dine_in_type === "without_reservation" ? form.table_note.trim() || null : null;
     const pickupVal = mode === "pickup" ? form.pickup_time : null;
     const cakeVal = hasCake ? form.cake_date : null;
     const addrVal = mode === "delivery" ? form.address.trim() : null;
     try {
       const res = await api.post<{ code: string; token: string; status: OrderStatus; total: number }>("/api/orders", {
         mode,
+        dine_in_type: dineInTypeVal,
+        party_size: partyVal,
+        reservation_ref: resRefVal,
+        table_note: tableVal,
         name: form.name.trim(),
         phone: form.phone.trim(),
         lang,
@@ -142,6 +183,10 @@ export function BagSheet({
       saveOrderSnapshot(res.token, {
         code: res.code,
         mode,
+        dine_in_type: dineInTypeVal,
+        party_size: partyVal,
+        reservation_ref: resRefVal,
+        table_note: tableVal,
         status: res.status,
         total: res.total,
         items: payloadItems,
@@ -174,7 +219,7 @@ export function BagSheet({
 
   if (created) {
     return (
-      <Sheet open={open} onClose={onClose} label={t("bag.sentTitle")}>
+      <Sheet open={open} onClose={onClose} label={t("bag.sentTitle")} alwaysBottom>
         <div className="sent glass-celebrate-card">
           <GlassConfirmOrb size={62} />
           <p className="eyebrow">{t("ord.folio")}</p>
@@ -200,9 +245,9 @@ export function BagSheet({
   }
 
   return (
-    <Sheet open={open} onClose={onClose} label={t("bag.title")}>
+    <Sheet open={open} onClose={onClose} label={t("bag.title")} alwaysBottom>
       <div className="bag">
-        <div className="bag-top">
+        <div className="bag-top" data-sheet-drag>
           <h2 className="h-sheet">{t("bag.title")}</h2>
           <button type="button" className="icon-btn" onClick={onClose} aria-label={t("common.close")} data-skip-focus>
             <IconClose size={17} />
@@ -237,7 +282,11 @@ export function BagSheet({
               <strong>{money(total)}</strong>
             </p>
 
-            <div className="segmented" role="group" aria-label={`${t("bag.pickup")} / ${t("bag.delivery")}`}>
+            <div className="segmented is-3" role="group" aria-label={`${t("bag.dineIn")} / ${t("bag.pickup")} / ${t("bag.delivery")}`}>
+              <button type="button" aria-pressed={mode === "dine_in"} onClick={() => setMode("dine_in")}>
+                <IconUtensils size={15} />
+                <span>{t("bag.dineIn")}</span>
+              </button>
               <button type="button" aria-pressed={mode === "pickup"} onClick={() => setMode("pickup")}>
                 <IconStore size={15} />
                 <span>{t("bag.pickup")}</span>
@@ -249,6 +298,97 @@ export function BagSheet({
             </div>
 
             <div className="form-grid">
+              {mode === "dine_in" && (
+                <div className="dinein-box">
+                  <span className="dinein-heading">{t("bag.dineInModeLabel")}</span>
+                  <div className="dinein-choice-grid" role="radiogroup" aria-label={t("bag.dineInModeLabel")}>
+                    <button
+                      type="button"
+                      role="radio"
+                      aria-checked={form.dine_in_type === "without_reservation"}
+                      className={`dinein-choice${form.dine_in_type === "without_reservation" ? " is-active" : ""}`}
+                      onClick={() => setDineInType("without_reservation")}
+                    >
+                      <span className="dinein-choice-ico" aria-hidden="true">
+                        <IconUsers size={16} />
+                      </span>
+                      <span className="dinein-choice-copy">
+                        <strong>{t("bag.withoutRes")}</strong>
+                        <small>{t("bag.withoutResSub")}</small>
+                      </span>
+                    </button>
+
+                    <button
+                      type="button"
+                      role="radio"
+                      aria-checked={form.dine_in_type === "with_reservation"}
+                      className={`dinein-choice${form.dine_in_type === "with_reservation" ? " is-active" : ""}`}
+                      onClick={() => setDineInType("with_reservation")}
+                    >
+                      <span className="dinein-choice-ico" aria-hidden="true">
+                        <IconCalendar size={16} />
+                      </span>
+                      <span className="dinein-choice-copy">
+                        <strong>{t("bag.withRes")}</strong>
+                        <small>{t("bag.withResSub")}</small>
+                      </span>
+                    </button>
+                  </div>
+
+                  <div className="field field-row qty-box" id="bag-party_size">
+                    <span className="label">{t("bag.partySize")}</span>
+                    <Stepper
+                      value={form.party_size}
+                      min={1}
+                      max={20}
+                      onChange={(n) => setForm((f) => ({ ...f, party_size: n }))}
+                      labels={{ less: t("add.less"), more: t("add.more") }}
+                    />
+                  </div>
+
+                  {form.dine_in_type === "with_reservation" ? (
+                    <div className="dinein-subfields">
+                      {linkedResCode && (
+                        <p className="dinein-linked-pill">
+                          <IconCalendar size={13} />
+                          <span>
+                            {t("bag.resDetected")}: <strong>{linkedResCode}</strong>
+                          </span>
+                        </p>
+                      )}
+                      <Field id="bag-reservation_ref" label={t("bag.resRef")} error={err("reservation_ref")}>
+                        <input
+                          id="bag-reservation_ref"
+                          className="input"
+                          placeholder={t("bag.resRefPh")}
+                          maxLength={80}
+                          value={form.reservation_ref}
+                          onChange={set("reservation_ref")}
+                          {...aria("reservation_ref")}
+                        />
+                      </Field>
+                      <Link href="/reservar" className="dinein-helper-link" onClick={onClose}>
+                        <IconCalendar size={14} />
+                        <span>{t("bag.resCreateLink")}</span>
+                      </Link>
+                    </div>
+                  ) : (
+                    <div className="dinein-subfields">
+                      <Field id="bag-table_note" label={t("bag.tableOrTurn")} hint={t("bag.walkInQueueHint")}>
+                        <input
+                          id="bag-table_note"
+                          className="input"
+                          placeholder={t("bag.tableOrTurnPh")}
+                          maxLength={80}
+                          value={form.table_note}
+                          onChange={set("table_note")}
+                        />
+                      </Field>
+                    </div>
+                  )}
+                </div>
+              )}
+
               <Field id="bag-name" label={t("bag.name")} error={err("name")}>
                 <input id="bag-name" className="input" autoComplete="name" value={form.name} onChange={set("name")} maxLength={40} {...aria("name")} />
               </Field>
@@ -256,11 +396,13 @@ export function BagSheet({
                 <input id="bag-phone" className="input" type="tel" inputMode="tel" autoComplete="tel" value={form.phone} onChange={set("phone")} {...aria("phone", true)} />
               </Field>
 
-              {mode === "pickup" ? (
+              {mode === "pickup" && (
                 <Field id="bag-pickup_time" label={t("bag.pickupTime")} error={err("pickup_time")}>
                   <input id="bag-pickup_time" className="input" type="time" min="07:30" max="21:00" step={900} value={form.pickup_time} onChange={set("pickup_time")} {...aria("pickup_time")} />
                 </Field>
-              ) : (
+              )}
+
+              {mode === "delivery" && (
                 <>
                   <Field id="bag-address" label={t("bag.address")} error={err("address")}>
                     <textarea id="bag-address" className="textarea" autoComplete="street-address" rows={2} value={form.address} onChange={set("address")} {...aria("address")} />

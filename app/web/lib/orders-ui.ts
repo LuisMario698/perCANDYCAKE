@@ -18,9 +18,16 @@ export type OrderItemPayload = {
   note: string | null;
 };
 
+export type OrderMode = "dine_in" | "pickup" | "delivery";
+export type DineInType = "with_reservation" | "without_reservation";
+
 export type PublicOrderState = {
   code: string;
-  mode: "pickup" | "delivery";
+  mode: OrderMode;
+  dine_in_type?: DineInType | null;
+  reservation_ref?: string | null;
+  table_note?: string | null;
+  party_size?: number | null;
   status: OrderStatus;
   total: number;
   items: OrderItemPayload[];
@@ -36,7 +43,11 @@ export type AdminOrderEntry = {
   id: number;
   day: string;
   code: string;
-  mode: "pickup" | "delivery";
+  mode: OrderMode;
+  dine_in_type?: DineInType | null;
+  reservation_ref?: string | null;
+  table_note?: string | null;
+  party_size?: number | null;
   name: string;
   phone: string;
   lang: Lang;
@@ -86,6 +97,7 @@ export function orderStepIndex(s: OrderStatus): number {
 export function buildOrderCustomerMessage(o: Pick<AdminOrderEntry, "lang" | "code" | "name" | "mode" | "status">): string {
   if (o.lang === "en") {
     if (o.status === "ready") {
+      if (o.mode === "dine_in") return `Hi ${o.name}, your Candy Cake order ${o.code} is ready to be served at your table.`;
       return o.mode === "delivery"
         ? `Hi ${o.name}, your Candy Cake order ${o.code} is ready and on its way.`
         : `Hi ${o.name}, your Candy Cake order ${o.code} is ready for pickup.`;
@@ -93,6 +105,7 @@ export function buildOrderCustomerMessage(o: Pick<AdminOrderEntry, "lang" | "cod
     return `Hi ${o.name}, we received your Candy Cake order ${o.code} and are preparing it now.`;
   }
   if (o.status === "ready") {
+    if (o.mode === "dine_in") return `Hola ${o.name}, tu pedido ${o.code} en Candy Cake está listo para servirse en mesa.`;
     return o.mode === "delivery"
       ? `Hola ${o.name}, tu pedido ${o.code} de Candy Cake está listo y va en camino.`
       : `Hola ${o.name}, tu pedido ${o.code} de Candy Cake ya está listo para recoger.`;

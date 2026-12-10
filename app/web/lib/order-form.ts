@@ -3,9 +3,16 @@ import { normalizePhone } from "./format";
 import type { Key, Lang } from "./i18n";
 import type { Order } from "./whatsapp";
 
+export type Mode = "dine_in" | "pickup" | "delivery";
+export type DineInType = "without_reservation" | "with_reservation";
+
 export type OrderForm = {
   name: string;
   phone: string;
+  dine_in_type: DineInType;
+  party_size: number;
+  reservation_ref: string;
+  table_note: string;
   pickup_time: string;
   address: string;
   references: string;
@@ -14,12 +21,15 @@ export type OrderForm = {
   pay_with: string;
   notes: string;
 };
-export type Mode = "pickup" | "delivery";
 export type FormErrors = Partial<Record<keyof OrderForm, Key>>;
 
 export const emptyOrderForm: OrderForm = {
   name: "",
   phone: "",
+  dine_in_type: "without_reservation",
+  party_size: 2,
+  reservation_ref: "",
+  table_note: "",
   pickup_time: "",
   address: "",
   references: "",
@@ -40,6 +50,10 @@ export function validateOrderForm(f: OrderForm, mode: Mode, ctx: { hasCake: bool
   const name = f.name.trim();
   if (!name || [...name].length > 40) e.name = "err.name";
   if (!normalizePhone(f.phone)) e.phone = "err.phone";
+  if (mode === "dine_in") {
+    if (!Number.isInteger(f.party_size) || f.party_size < 1 || f.party_size > 20) e.party_size = "err.party_size";
+    if (f.dine_in_type === "with_reservation" && f.reservation_ref.trim().length < 2) e.reservation_ref = "err.reservationRef";
+  }
   if (mode === "pickup" && !/^\d{2}:\d{2}$/.test(f.pickup_time)) e.pickup_time = "err.pickupTime";
   if (mode === "delivery" && f.address.trim().length < 5) e.address = "err.address";
   if (ctx.hasCake && !(/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}$/.test(f.cake_date) && f.cake_date.slice(0, 10) >= ctx.today)) e.cake_date = "err.cakeDate";
@@ -60,6 +74,10 @@ function cakeDateText(v: string): string {
 export function toOrder(f: OrderForm, mode: Mode, lang: Lang, lines: CartLine[], hasCake: boolean): Order {
   return {
     mode,
+    dine_in_type: mode === "dine_in" ? f.dine_in_type : undefined,
+    party_size: mode === "dine_in" ? f.party_size : undefined,
+    reservation_ref: mode === "dine_in" && f.dine_in_type === "with_reservation" ? f.reservation_ref.trim() : undefined,
+    table_note: mode === "dine_in" && f.dine_in_type === "without_reservation" ? f.table_note.trim() || undefined : undefined,
     lang,
     customer: { name: f.name.trim(), phone: normalizePhone(f.phone) ?? f.phone },
     items: lines.map((l) => ({

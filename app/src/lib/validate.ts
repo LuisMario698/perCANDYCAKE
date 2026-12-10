@@ -204,8 +204,15 @@ export type OrderItemValue = {
   note: string | null;
 };
 
+export type OrderMode = "dine_in" | "pickup" | "delivery";
+export type DineInType = "with_reservation" | "without_reservation";
+
 export type OrderCreateValue = {
-  mode: "pickup" | "delivery";
+  mode: OrderMode;
+  dine_in_type: DineInType | null;
+  reservation_ref: string | null;
+  table_note: string | null;
+  party_size: number | null;
   name: string;
   phone: string;
   lang: "es" | "en";
@@ -224,7 +231,7 @@ export function validateOrderInput(input: unknown, today: string): Validation<Or
   const o = (input && typeof input === "object" ? input : {}) as Record<string, unknown>;
   const f: string[] = [];
   const mode = o.mode;
-  if (mode !== "pickup" && mode !== "delivery") f.push("mode");
+  if (mode !== "dine_in" && mode !== "pickup" && mode !== "delivery") f.push("mode");
   const name = typeof o.name === "string" ? o.name.trim() : "";
   if (len(name) < 1 || len(name) > 40) f.push("name");
   const rawPhone = typeof o.phone === "string" ? o.phone.trim() : "";
@@ -282,6 +289,32 @@ export function validateOrderInput(input: unknown, today: string): Validation<Or
   const pickup_time = mode === "pickup" ? (typeof o.pickup_time === "string" ? o.pickup_time.trim() : "") : "";
   if (mode === "pickup" && !HM.test(pickup_time)) f.push("pickup_time");
 
+  let dine_in_type: DineInType | null = null;
+  let reservation_ref: string | null = null;
+  let table_note: string | null = null;
+  let party_size: number | null = null;
+  if (mode === "dine_in") {
+    if (o.dine_in_type === "with_reservation" || o.dine_in_type === "without_reservation") {
+      dine_in_type = o.dine_in_type;
+    } else {
+      f.push("dine_in_type");
+    }
+    if (isInt(o.party_size, 1) && (o.party_size as number) <= 20) {
+      party_size = o.party_size as number;
+    } else {
+      f.push("party_size");
+    }
+    if (dine_in_type === "with_reservation") {
+      const refText = optText(o.reservation_ref, 80);
+      if (refText === undefined || len(refText) < 2) f.push("reservation_ref");
+      else reservation_ref = refText;
+    } else {
+      const tbl = optText(o.table_note, 80);
+      if (tbl === undefined) f.push("table_note");
+      else table_note = tbl || null;
+    }
+  }
+
   const address = mode === "delivery" ? optText(o.address, 240) : "";
   if (mode === "delivery" && (address === undefined || len(address) < 5)) f.push("address");
   const references_text = mode === "delivery" ? optText(o.references, 200) : "";
@@ -315,7 +348,11 @@ export function validateOrderInput(input: unknown, today: string): Validation<Or
   return {
     ok: true,
     value: {
-      mode: mode as "pickup" | "delivery",
+      mode: mode as OrderMode,
+      dine_in_type,
+      reservation_ref,
+      table_note,
+      party_size,
       name,
       phone,
       lang,

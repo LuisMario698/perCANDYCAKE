@@ -941,6 +941,153 @@ textarea {
   box-shadow: var(--shadow-xs);
 }
 
+.segmented.is-3 button {
+  font-size: 0.8125rem;
+  padding: 0 8px;
+  gap: 5px;
+  white-space: nowrap;
+}
+
+@media (max-width: 390px) {
+  .segmented.is-3 button {
+    font-size: 0.76rem;
+    padding: 0 5px;
+    gap: 4px;
+  }
+}
+
+/* ── Modalidad Comer aquí (con y sin reservación) ────── */
+.dinein-box {
+  display: grid;
+  gap: 12px;
+  padding: 13px;
+  border-radius: var(--radius-m);
+  background: linear-gradient(180deg, rgba(243, 238, 230, 0.55) 0%, rgba(255, 255, 255, 0.88) 100%);
+  border: 1px solid rgba(35, 20, 14, 0.11);
+  animation: fade-up 200ms var(--ease-out);
+}
+
+.dinein-heading {
+  font-family: var(--font-display);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.015em;
+  color: var(--ink-2);
+}
+
+.dinein-choice-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+@media (max-width: 430px) {
+  .dinein-choice-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.dinein-choice {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 11px 12px;
+  border-radius: 13px;
+  border: 1px solid rgba(35, 20, 14, 0.13);
+  background: var(--surface);
+  text-align: left;
+  cursor: pointer;
+  transition:
+    border-color 160ms var(--ease-out),
+    background-color 160ms var(--ease-out),
+    box-shadow 180ms var(--ease-out),
+    transform 120ms var(--ease-spring);
+}
+
+.dinein-choice:active {
+  transform: scale(0.988);
+}
+
+.dinein-choice.is-active {
+  border-color: var(--magenta);
+  background: var(--magenta-tint);
+  box-shadow: 0 0 0 3px rgba(179, 43, 89, 0.11);
+}
+
+.dinein-choice-ico {
+  flex: none;
+  width: 32px;
+  height: 32px;
+  border-radius: 9px;
+  display: grid;
+  place-items: center;
+  background: var(--surface-2);
+  color: var(--ink-2);
+  transition: background-color 160ms, color 160ms;
+}
+
+.dinein-choice.is-active .dinein-choice-ico {
+  background: var(--magenta);
+  color: var(--white);
+}
+
+.dinein-choice-copy {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+
+.dinein-choice-copy strong {
+  font-family: var(--font-display);
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--ink);
+  line-height: 1.22;
+}
+
+.dinein-choice-copy small {
+  font-size: 0.74rem;
+  line-height: 1.32;
+  color: var(--ink-soft);
+}
+
+.dinein-subfields {
+  display: grid;
+  gap: 9px;
+}
+
+.dinein-linked-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  width: fit-content;
+  max-width: 100%;
+  padding: 5px 10px;
+  border-radius: 999px;
+  background: var(--green-tint);
+  border: 1px solid rgba(22, 121, 58, 0.24);
+  color: var(--green-dark);
+  font-size: 0.76rem;
+  font-weight: 500;
+}
+
+.dinein-helper-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  width: fit-content;
+  font-family: var(--font-display);
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--magenta-dark);
+  text-decoration: none;
+  padding: 2px 0;
+}
+
+.dinein-helper-link:hover {
+  text-decoration: underline;
+}
+
 /* ── Hoja inferior en móvil / Modal flotante centrado en PC ── */
 .sheet-backdrop {
   position: fixed;
@@ -4173,6 +4320,25 @@ fieldset.field[data-invalid="true"] .option {
 .kds-mode-pill.is-delivery {
   background: #eef4ff;
   color: #1d4ed8;
+}
+
+.kds-mode-pill.is-dine_in {
+  background: var(--magenta-tint);
+  color: var(--magenta-dark);
+  border: 1px solid rgba(179, 43, 89, 0.22);
+}
+
+.kds-dinein-box {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding-top: 2px;
+}
+
+.meta-pill.is-res-pill {
+  background: var(--magenta-tint);
+  color: var(--magenta-dark);
+  border-color: rgba(179, 43, 89, 0.25);
 }
 
 .kds-head-right {

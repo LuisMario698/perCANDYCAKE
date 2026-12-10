@@ -17,6 +17,7 @@ import {
   IconBell,
   IconBellOff,
   IconCake,
+  IconCalendar,
   IconCheck,
   IconClock,
   IconClose,
@@ -25,6 +26,8 @@ import {
   IconReceipt,
   IconSearch,
   IconStore,
+  IconUsers,
+  IconUtensils,
   IconWhatsApp,
 } from "../Icons";
 import { GlassActionToast } from "../LiquidGlassFeedback";
@@ -32,7 +35,7 @@ import { ComandaBoardSkeleton, Spinner } from "../Skeleton";
 import { fold } from "@/lib/menu-types";
 
 type StageFilter = "active" | "new" | "preparing" | "ready" | "closed";
-type ModeFilter = "all" | "pickup" | "delivery" | "cake";
+type ModeFilter = "all" | "dine_in" | "pickup" | "delivery" | "cake";
 
 const STATUS_LABEL: Record<OrderStatus, string> = {
   new: "Nueva",
@@ -98,11 +101,19 @@ function ComandaCard({
         <div className="kds-folio-group">
           <span className="kds-code">{order.code}</span>
           <span className={`kds-mode-pill is-${order.mode}`}>
-            {order.mode === "pickup" ? <IconStore size={13} /> : <IconMapPin size={13} />}
+            {order.mode === "dine_in" ? (
+              <IconUtensils size={13} />
+            ) : order.mode === "pickup" ? (
+              <IconStore size={13} />
+            ) : (
+              <IconMapPin size={13} />
+            )}
             <span>
-              {order.mode === "pickup"
-                ? `Para llevar${order.pickup_time ? ` · ${order.pickup_time}` : ""}`
-                : "A domicilio"}
+              {order.mode === "dine_in"
+                ? `Comer aquí · ${order.dine_in_type === "with_reservation" ? "Con reserva" : "Sin reserva"}`
+                : order.mode === "pickup"
+                  ? `Para llevar${order.pickup_time ? ` · ${order.pickup_time}` : ""}`
+                  : "A domicilio"}
             </span>
           </span>
         </div>
@@ -148,6 +159,26 @@ function ComandaCard({
           </div>
           {order.lang === "en" && <span className="lang-chip">EN</span>}
         </div>
+
+        {order.mode === "dine_in" && (
+          <div className="kds-dinein-box">
+            <span className="meta-pill">
+              <IconUsers size={13} />
+              <span>{order.party_size ?? 1} {(order.party_size ?? 1) === 1 ? "comensal" : "comensales"}</span>
+            </span>
+            {order.dine_in_type === "with_reservation" ? (
+              <span className="meta-pill is-res-pill">
+                <IconCalendar size={13} />
+                <span>Reserva: {order.reservation_ref || "Por confirmar"}</span>
+              </span>
+            ) : (
+              <span className="meta-pill">
+                <IconUtensils size={13} />
+                <span>{order.table_note ? order.table_note : "Sin reservación · asignar en salón"}</span>
+              </span>
+            )}
+          </div>
+        )}
 
         {order.mode === "delivery" && order.address && (
           <div className="kds-delivery-box">
@@ -210,7 +241,7 @@ function ComandaCard({
                 {order.status === "ready" && (
                   <button type="button" className={`btn btn-success kds-main-btn${busy ? " is-loading" : ""}`} disabled={offline || busy} onClick={() => onAdvance(order, "completed")}>
                     {busy ? <Spinner size={16} /> : <IconCheck size={16} />}
-                    <span>Entregar pedido</span>
+                    <span>{order.mode === "dine_in" ? "Servido en mesa" : "Entregar pedido"}</span>
                   </button>
                 )}
 
@@ -304,11 +335,12 @@ export function ComandaBoard({ guard, offline }: { guard: Guard; offline: boolea
   const filtered = useMemo(() => {
     const q = fold(search.trim());
     return (orders ?? []).filter((o) => {
+      if (modeFilter === "dine_in" && o.mode !== "dine_in") return false;
       if (modeFilter === "pickup" && o.mode !== "pickup") return false;
       if (modeFilter === "delivery" && o.mode !== "delivery") return false;
       if (modeFilter === "cake" && !o.cake_date) return false;
       if (q) {
-        const hay = fold(`${o.code} ${o.name} ${o.phone} ${o.items.map((i) => `${i.name_es} ${i.variant_es ?? ""}`).join(" ")}`);
+        const hay = fold(`${o.code} ${o.name} ${o.phone} ${o.reservation_ref ?? ""} ${o.table_note ?? ""} ${o.items.map((i) => `${i.name_es} ${i.variant_es ?? ""}`).join(" ")}`);
         if (!hay.includes(q)) return false;
       }
       return true;
@@ -414,6 +446,7 @@ export function ComandaBoard({ guard, offline }: { guard: Guard; offline: boolea
           {(
             [
               ["all", "Todas"],
+              ["dine_in", "Comer aquí"],
               ["pickup", "Para llevar"],
               ["delivery", "A domicilio"],
               ["cake", "Con pastel"],

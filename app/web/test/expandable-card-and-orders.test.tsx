@@ -69,6 +69,48 @@ describe("validateOrderInput y validateReservationInput", () => {
       expect(ok.value.total).toBe(470);
       expect(ok.value.phone).toBe("526381165691");
     }
+
+    const dineInNoRes = validateOrderInput(
+      {
+        mode: "dine_in",
+        dine_in_type: "without_reservation",
+        party_size: 4,
+        table_note: "Mesa 6",
+        name: "Ana García",
+        phone: "6381165691",
+        items: [{ itemId: 7, categorySlug: "desayunos", name_es: "Chilaquiles", qty: 1, price: 145 }],
+      },
+      "2026-12-06",
+    );
+    expect(dineInNoRes.ok).toBe(true);
+
+    const dineInMissingRes = validateOrderInput(
+      {
+        mode: "dine_in",
+        dine_in_type: "with_reservation",
+        party_size: 2,
+        reservation_ref: "",
+        name: "Ana García",
+        phone: "6381165691",
+        items: [{ itemId: 7, categorySlug: "desayunos", name_es: "Chilaquiles", qty: 1, price: 145 }],
+      },
+      "2026-12-06",
+    );
+    expect(dineInMissingRes.ok).toBe(false);
+
+    const dineInWithRes = validateOrderInput(
+      {
+        mode: "dine_in",
+        dine_in_type: "with_reservation",
+        party_size: 2,
+        reservation_ref: "R-009",
+        name: "Ana García",
+        phone: "6381165691",
+        items: [{ itemId: 7, categorySlug: "desayunos", name_es: "Chilaquiles", qty: 1, price: 145 }],
+      },
+      "2026-12-06",
+    );
+    expect(dineInWithRes.ok).toBe(true);
   });
 
   it("valida horario vespertino en reservaciones", () => {
@@ -157,6 +199,46 @@ describe("BagSheet y ComandaBoard: pedidos directos + opción WhatsApp", () => {
     expect(screen.getByRole("link", { name: /Seguir estado en vivo/ })).toBeTruthy();
     expect(screen.getByRole("link", { name: /Enviar copia por WhatsApp/ })).toBeTruthy();
     expect(setLines).toHaveBeenCalledWith([]);
+  });
+
+  it("permite ordenar para Comer aquí tanto sin reservación como con reservación", async () => {
+    let sentBody: Record<string, unknown> | null = null;
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async (_url: string, init?: RequestInit) => {
+        if (init?.body) sentBody = JSON.parse(String(init.body));
+        return new Response(JSON.stringify({ code: "P-008", token: "tok-456", status: "new", total: 235 }), { status: 201 });
+      }),
+    );
+
+    render(
+      <BagSheet
+        open={true}
+        onClose={() => {}}
+        lines={[{ itemId: 7, categorySlug: "desayunos", name_es: "Chilaquiles", name_en: "Chilaquiles", variant_es: "Con arrachera", price: 235, qty: 1 }]}
+        setLines={() => {}}
+        config={null}
+      />,
+    );
+
+    fireEvent.click(screen.getByRole("button", { name: "Comer aquí" }));
+    expect(screen.getByRole("radio", { name: /Sin reservación/ }).getAttribute("aria-checked")).toBe("true");
+
+    fireEvent.click(screen.getByRole("radio", { name: /Con reservación/ }));
+    expect(screen.getByRole("radio", { name: /Con reservación/ }).getAttribute("aria-checked")).toBe("true");
+
+    fireEvent.change(screen.getByLabelText("Folio u horario de tu reservación"), { target: { value: "R-012 · 15:00" } });
+    fireEvent.change(screen.getByLabelText("Nombre completo"), { target: { value: "Luis Morales" } });
+    fireEvent.change(screen.getByLabelText("Teléfono de contacto"), { target: { value: "6381165691" } });
+    fireEvent.click(screen.getByRole("button", { name: /Confirmar y enviar pedido/ }));
+
+    expect(await screen.findByText("P-008")).toBeTruthy();
+    expect(sentBody).toMatchObject({
+      mode: "dine_in",
+      dine_in_type: "with_reservation",
+      reservation_ref: "R-012 · 15:00",
+      party_size: 2,
+    });
   });
 
   it("el panel de comandas lista pedidos nuevos y avanza su estado a cocina", async () => {

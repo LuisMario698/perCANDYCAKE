@@ -1,6 +1,6 @@
 import { randomToken, sha256Hex } from "../lib/crypto";
 import { localNow } from "../lib/time";
-import type { OrderCreateValue, OrderItemValue, ReservationCreateValue } from "../lib/validate";
+import type { DineInType, OrderCreateValue, OrderItemValue, OrderMode, ReservationCreateValue } from "../lib/validate";
 
 export type OrderStatus = "new" | "preparing" | "ready" | "completed" | "cancelled";
 export const ACTIVE_ORDER_STATUSES: OrderStatus[] = ["new", "preparing", "ready"];
@@ -13,7 +13,11 @@ type OrderRow = {
   id: number;
   day: string;
   code: string;
-  mode: "pickup" | "delivery";
+  mode: OrderMode;
+  dine_in_type: DineInType | null;
+  reservation_ref: string | null;
+  table_note: string | null;
+  party_size: number | null;
   name: string;
   phone: string;
   lang: "es" | "en";
@@ -35,7 +39,11 @@ type OrderRow = {
 
 export type PublicOrderStatus = {
   code: string;
-  mode: "pickup" | "delivery";
+  mode: OrderMode;
+  dine_in_type: DineInType | null;
+  reservation_ref: string | null;
+  table_note: string | null;
+  party_size: number | null;
   status: OrderStatus;
   total: number;
   items: OrderItemValue[];
@@ -101,12 +109,14 @@ export async function createOrder(
   const row = await db
     .prepare(
       `INSERT INTO orders (
-         day, code, token_hash, mode, name, phone, lang, items, total,
+         day, code, token_hash, mode, dine_in_type, reservation_ref, table_note, party_size,
+         name, phone, lang, items, total,
          pickup_time, cake_date, address, references_text, maps_url, pay_with, notes, status, created_at
        )
        VALUES (
-         ?1, 'P-' || printf('%03d', (SELECT COUNT(*) FROM orders WHERE day = ?1) + 1), ?2, ?3, ?4, ?5, ?6, ?7, ?8,
-         ?9, ?10, ?11, ?12, ?13, ?14, ?15, 'new', ?16
+         ?1, 'P-' || printf('%03d', (SELECT COUNT(*) FROM orders WHERE day = ?1) + 1), ?2, ?3, ?4, ?5, ?6, ?7,
+         ?8, ?9, ?10, ?11, ?12,
+         ?13, ?14, ?15, ?16, ?17, ?18, ?19, 'new', ?20
        )
        RETURNING id, code`,
     )
@@ -114,6 +124,10 @@ export async function createOrder(
       day,
       await sha256Hex(token),
       input.mode,
+      input.dine_in_type,
+      input.reservation_ref,
+      input.table_note,
+      input.party_size,
       input.name,
       input.phone,
       input.lang,
@@ -142,6 +156,10 @@ export async function orderStatusByToken(db: D1Database, token: string): Promise
   return {
     code: row.code,
     mode: row.mode,
+    dine_in_type: row.dine_in_type,
+    reservation_ref: row.reservation_ref,
+    table_note: row.table_note,
+    party_size: row.party_size,
     status: row.status,
     total: row.total,
     items: parseItems(row.items),
@@ -169,7 +187,8 @@ export async function cancelOrderByToken(db: D1Database, token: string): Promise
 export async function listAdminOrders(db: D1Database, today: string, now = new Date()): Promise<AdminOrder[]> {
   const { results } = await db
     .prepare(
-      `SELECT id, day, code, mode, name, phone, lang, items, total, pickup_time, cake_date,
+      `SELECT id, day, code, mode, dine_in_type, reservation_ref, table_note, party_size,
+              name, phone, lang, items, total, pickup_time, cake_date,
               address, references_text, maps_url, pay_with, notes, status, created_at, preparing_at, ready_at, closed_at
        FROM orders
        WHERE status IN ('new','preparing','ready') OR day = ?1
@@ -221,7 +240,8 @@ export async function transitionOrder(db: D1Database, id: number, to: string, no
 
   const row = await db
     .prepare(
-      `SELECT id, day, code, mode, name, phone, lang, items, total, pickup_time, cake_date,
+      `SELECT id, day, code, mode, dine_in_type, reservation_ref, table_note, party_size,
+              name, phone, lang, items, total, pickup_time, cake_date,
               address, references_text, maps_url, pay_with, notes, status, created_at, preparing_at, ready_at, closed_at
        FROM orders WHERE id = ?`,
     )

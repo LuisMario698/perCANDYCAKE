@@ -4,7 +4,11 @@ export type Lang = "es" | "en";
 
 export type OrderLine = { name: string; variant?: string; qty: number; price: number; note?: string };
 export type Order = {
-  mode: "pickup" | "delivery";
+  mode: "dine_in" | "pickup" | "delivery";
+  dine_in_type?: "with_reservation" | "without_reservation";
+  party_size?: number;
+  reservation_ref?: string;
+  table_note?: string;
   items: OrderLine[];
   customer: { name: string; phone: string };
   pickup_time?: string;
@@ -37,9 +41,15 @@ export const orderTotal = (items: OrderLine[]) => items.reduce((s, l) => s + l.q
 /** Mensaje al negocio: siempre en español, con el idioma del cliente indicado. */
 export function buildOrderMessage(o: Order): string {
   const total = orderTotal(o.items);
+  const modeText =
+    o.mode === "dine_in"
+      ? `Comer aquí (${o.dine_in_type === "with_reservation" ? "Con reservación" : "Sin reservación"})`
+      : o.mode === "pickup"
+        ? "Para llevar"
+        : "A domicilio";
   const lines: string[] = [
     "*Nuevo pedido — Candy Cake*",
-    `Modo: ${o.mode === "pickup" ? "Para llevar" : "A domicilio"}`,
+    `Modo: ${modeText}`,
     `Cliente: ${o.customer.name.trim()} · ${o.customer.phone}`,
     `Idioma del cliente: ${o.lang.toUpperCase()}`,
     "",
@@ -49,6 +59,14 @@ export function buildOrderMessage(o: Order): string {
     if (l.note?.trim()) lines.push(`  Nota: ${l.note.trim()}`);
   }
   lines.push("", `Total: ${money(total)}`);
+  if (o.mode === "dine_in") {
+    if (o.party_size) lines.push(`Comensales: ${o.party_size}`);
+    if (o.dine_in_type === "with_reservation" && o.reservation_ref?.trim()) {
+      lines.push(`Reservación: ${o.reservation_ref.trim()}`);
+    } else if (o.table_note?.trim()) {
+      lines.push(`Mesa / turno: ${o.table_note.trim()}`);
+    }
+  }
   if (o.mode === "pickup" && o.pickup_time) lines.push(`Recoger a las: ${o.pickup_time}`);
   if (o.cake_date) lines.push(`Pastel para: ${o.cake_date}`);
   if (o.mode === "delivery") {

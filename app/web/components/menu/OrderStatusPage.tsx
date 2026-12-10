@@ -19,7 +19,7 @@ import {
 } from "@/lib/orders-ui";
 import { usePoll } from "@/lib/use-poll";
 import { waLink } from "@/lib/whatsapp";
-import { IconCake, IconCheck, IconMapPin, IconStore, IconWhatsApp } from "../Icons";
+import { IconCake, IconCheck, IconMapPin, IconStore, IconUtensils, IconWhatsApp } from "../Icons";
 import { useLang } from "../LangProvider";
 import { OfflineNotice, useOnline } from "../OfflineNotice";
 import { PageHeader } from "../PageHeader";
@@ -98,7 +98,10 @@ export function OrderStatusPage() {
   };
 
   const statusText = (s: PublicOrderState): string => {
-    if (s.status === "ready") return t(s.mode === "delivery" ? "ord.s.ready.delivery" : "ord.s.ready.pickup");
+    if (s.status === "ready") {
+      if (s.mode === "dine_in") return t("ord.s.ready.dine_in");
+      return t(s.mode === "delivery" ? "ord.s.ready.delivery" : "ord.s.ready.pickup");
+    }
     return t(`ord.s.${s.status}` as Key);
   };
 
@@ -131,11 +134,23 @@ export function OrderStatusPage() {
               <p className="ticket-code">{state.code}</p>
 
               <span className="order-mode-tag">
-                {state.mode === "pickup" ? <IconStore size={14} /> : <IconMapPin size={14} />}
+                {state.mode === "dine_in" ? (
+                  <IconUtensils size={14} />
+                ) : state.mode === "pickup" ? (
+                  <IconStore size={14} />
+                ) : (
+                  <IconMapPin size={14} />
+                )}
                 <span>
-                  {state.mode === "pickup"
-                    ? `${t("bag.pickup")}${state.pickup_time ? ` · ${state.pickup_time}` : ""}`
-                    : t("bag.delivery")}
+                  {state.mode === "dine_in"
+                    ? `${t("bag.dineIn")} · ${
+                        state.dine_in_type === "with_reservation"
+                          ? `${t("bag.withRes")}${state.reservation_ref ? ` (${state.reservation_ref})` : ""}`
+                          : `${t("bag.withoutRes")}${state.table_note ? ` · ${state.table_note}` : ""}`
+                      }${state.party_size ? ` · ${state.party_size} pers.` : ""}`
+                    : state.mode === "pickup"
+                      ? `${t("bag.pickup")}${state.pickup_time ? ` · ${state.pickup_time}` : ""}`
+                      : t("bag.delivery")}
                 </span>
               </span>
 
