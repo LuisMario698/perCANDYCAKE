@@ -407,19 +407,20 @@ textarea {
 
 /* Layout de 2 columnas en PC para Fila, Reservar y Seguimiento */
 .split-page {
-  width: min(100%, 1160px);
+  width: min(100%, 1120px);
   margin: 0 auto;
   padding: 22px var(--pad) calc(84px + var(--safe-bottom));
   display: grid;
   gap: 22px;
   align-items: start;
-  animation: fade-up 320ms var(--ease-out);
+  animation: fade-up 240ms var(--ease-out);
 }
 
 @media (min-width: 920px) {
   .split-page {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
-    gap: 40px;
+    grid-template-columns: minmax(0, 0.96fr) minmax(0, 520px);
+    justify-content: space-between;
+    gap: 44px;
     padding-top: 38px;
   }
 
@@ -735,6 +736,7 @@ textarea {
   display: grid;
   gap: 7px;
   align-content: start;
+  min-width: 0;
 }
 
 .field > label,
@@ -756,21 +758,24 @@ textarea {
 .select,
 .textarea {
   width: 100%;
-  min-height: 50px;
-  padding: 12px 15px;
-  border-radius: 14px;
-  border: 1px solid rgba(35, 20, 14, 0.13);
-  background: linear-gradient(180deg, #f8f4ee 0%, #fdfbf8 100%);
+  min-width: 0;
+  max-width: 100%;
+  height: 48px;
+  min-height: 48px;
+  padding: 10px 14px;
+  border-radius: 13px;
+  border: 1px solid rgba(35, 20, 14, 0.14);
+  background-color: #fbf8f3;
   color: var(--ink);
   font-size: 16px; /* evita zoom automático en iOS Safari */
   line-height: 1.35;
-  box-shadow: inset 0 1px 2px rgba(35, 20, 14, 0.06), 0 1px 0 rgba(255, 255, 255, 0.9);
+  box-shadow: inset 0 1px 2px rgba(35, 20, 14, 0.05), 0 1px 0 rgba(255, 255, 255, 0.9);
   -webkit-appearance: none;
   appearance: none;
   transition:
-    border-color 180ms var(--ease-out),
-    background-color 180ms var(--ease-out),
-    box-shadow 220ms var(--ease-out);
+    border-color 160ms var(--ease-out),
+    background-color 160ms var(--ease-out),
+    box-shadow 180ms var(--ease-out);
 }
 
 .input::placeholder,
@@ -780,7 +785,9 @@ textarea {
 }
 
 .textarea {
+  height: auto;
   min-height: 92px;
+  padding: 12px 14px;
   resize: vertical;
   line-height: 1.5;
 }
@@ -789,7 +796,8 @@ textarea {
   .input:hover:not(:focus):not(:disabled),
   .select:hover:not(:focus):not(:disabled),
   .textarea:hover:not(:focus):not(:disabled) {
-    border-color: rgba(35, 20, 14, 0.26);
+    border-color: rgba(35, 20, 14, 0.28);
+    background-color: #fdfbf8;
   }
 }
 
@@ -798,7 +806,7 @@ textarea {
 .textarea:focus {
   outline: none;
   border-color: var(--magenta);
-  background: var(--surface);
+  background-color: var(--surface);
   box-shadow:
     0 0 0 4px rgba(179, 43, 89, 0.13),
     0 8px 18px -10px rgba(179, 43, 89, 0.4);
@@ -807,7 +815,7 @@ textarea {
 .input:disabled,
 .select:disabled,
 .textarea:disabled {
-  background: var(--surface-2);
+  background-color: var(--surface-2);
   color: var(--ink-soft);
   opacity: 0.75;
   cursor: not-allowed;
@@ -824,7 +832,7 @@ textarea {
 .field[data-invalid="true"] .select,
 .field[data-invalid="true"] .textarea {
   border-color: var(--danger);
-  background: #fffafa;
+  background-color: #fff8f8;
   box-shadow: 0 0 0 4px rgba(180, 35, 24, 0.1);
 }
 
@@ -832,34 +840,35 @@ textarea {
   color: var(--danger);
 }
 
-/* Fecha, hora y fecha-hora: mismo lenguaje visual en iOS, Android y escritorio */
+/* Fecha, hora y fecha-hora: altura exacta de 48px alineada con .select e .input */
 .input[type="date"],
 .input[type="time"],
 .input[type="datetime-local"] {
-  display: block;
+  display: inline-flex;
+  align-items: center;
   min-width: 0;
+  padding-block: 0;
   text-align: left;
   font-variant-numeric: tabular-nums;
-  -webkit-min-logical-width: calc(100% - 4px);
 }
 
 .input[type="date"]::-webkit-date-and-time-value,
 .input[type="time"]::-webkit-date-and-time-value,
 .input[type="datetime-local"]::-webkit-date-and-time-value {
   text-align: left;
-  min-height: 1.35em;
+  margin: 0;
 }
 
 .input[type="date"]::-webkit-calendar-picker-indicator,
 .input[type="time"]::-webkit-calendar-picker-indicator,
 .input[type="datetime-local"]::-webkit-calendar-picker-indicator {
-  width: 30px;
-  height: 30px;
-  padding: 6px;
-  margin-right: -6px;
-  border-radius: 9px;
-  background-color: var(--surface-2);
-  opacity: 0.78;
+  width: 18px;
+  height: 18px;
+  padding: 5px;
+  margin: 0 -4px 0 auto;
+  border-radius: 8px;
+  background-color: rgba(35, 20, 14, 0.06);
+  opacity: 0.8;
   cursor: pointer;
   transition: opacity 140ms, background-color 140ms;
 }
@@ -868,7 +877,7 @@ textarea {
 .input[type="time"]::-webkit-calendar-picker-indicator:hover,
 .input[type="datetime-local"]::-webkit-calendar-picker-indicator:hover {
   opacity: 1;
-  background-color: var(--surface-3);
+  background-color: rgba(35, 20, 14, 0.11);
 }
 
 .input[type="password"] {
@@ -1170,13 +1179,13 @@ textarea {
     bottom: auto;
     left: 50%;
     right: auto;
-    width: min(580px, calc(100% - 40px));
+    width: min(640px, calc(100% - 40px));
     max-height: min(86vh, 800px);
     transform: translate(-50%, -50%);
     border-radius: var(--radius-l);
     border: 1px solid rgba(255, 255, 255, 0.7);
     padding: 22px 26px 26px;
-    animation: modal-in 240ms var(--ease-out);
+    animation: modal-in 210ms var(--ease-out);
   }
 
   .sheet-handle {
@@ -1392,9 +1401,9 @@ textarea {
 
 @media (min-width: 1024px) {
   .menu-sticky-in {
-    padding: 9px var(--pad);
-    grid-template-columns: 310px minmax(0, 1fr);
-    align-items: center;
+    padding: 10px var(--pad);
+    grid-template-columns: 272px minmax(0, 1fr);
+    align-items: start;
     gap: 16px;
   }
 }
@@ -1424,15 +1433,16 @@ textarea {
 }
 
 .search .input {
-  min-height: 44px;
+  height: 42px;
+  min-height: 42px;
   border-radius: 999px;
-  padding: 7px 40px 7px 40px;
-  background: rgba(255, 255, 255, 0.9);
-  font-size: 0.92rem;
+  padding: 0 38px 0 38px;
+  background-color: rgba(255, 255, 255, 0.92);
+  font-size: 0.9rem;
 }
 
 .search .input:focus {
-  background: var(--surface);
+  background-color: var(--surface);
 }
 
 @media (max-width: 768px) {
@@ -1475,8 +1485,16 @@ textarea {
 
 @media (min-width: 1024px) {
   .chips {
+    flex-wrap: wrap;
+    overflow-x: visible;
     padding: 2px 0;
+    gap: 6px;
     scroll-padding-inline: 0;
+  }
+  .chip {
+    min-height: 32px;
+    padding: 0 12px;
+    font-size: 0.78rem;
   }
 }
 
@@ -1546,7 +1564,7 @@ textarea {
   .desktop-order-panel {
     display: block;
     position: sticky;
-    top: 136px;
+    top: 162px;
   }
 
   /* En PC el pedido ya está visible a la derecha: ocultamos la barra móvil */
@@ -1753,10 +1771,20 @@ textarea {
   overscroll-behavior-x: contain;
 }
 
-@media (min-width: 1024px) {
+@media (min-width: 1080px) {
   .featured-rail {
     margin-inline: 0;
     padding-inline: 0;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 14px;
+    overflow: visible;
+  }
+  .feat-card {
+    width: 100%;
+  }
+  .feat-card:nth-child(n + 5) {
+    display: none;
   }
 }
 
@@ -1870,7 +1898,7 @@ textarea {
 
 @media (min-width: 960px) {
   .menu-section {
-    scroll-margin-top: 138px;
+    scroll-margin-top: 164px;
   }
 }
 
@@ -2229,30 +2257,34 @@ textarea {
 }
 
 @media (min-width: 720px) {
-  .sheet.sheet-product,
   .sheet.is-bottom-sheet {
     top: auto;
     bottom: 0;
     left: 50%;
     right: auto;
-    width: min(560px, calc(100% - 32px));
-    max-height: min(90vh, 820px);
+    width: min(540px, calc(100% - 32px));
+    max-height: min(88vh, 780px);
     transform: translateX(-50%);
     border-radius: var(--radius-l) var(--radius-l) 0 0;
     border: 1px solid rgba(255, 255, 255, 0.72);
     border-bottom: 0;
+    padding: 6px 26px 26px;
+    animation: sheet-pc-in 240ms var(--ease-out);
+  }
+  .sheet.sheet-product {
+    width: min(500px, calc(100% - 32px));
     padding: 0;
-    animation: sheet-pc-in 290ms var(--ease-out);
   }
   .sheet.is-bottom-sheet.is-closing {
-    animation: sheet-pc-out 230ms cubic-bezier(0.4, 0, 0.9, 0.6) forwards;
+    animation: sheet-pc-out 210ms cubic-bezier(0.4, 0, 0.9, 0.6) forwards;
   }
-  .sheet.is-bottom-sheet .sheet-grab {
+  .sheet.is-bottom-sheet .sheet-grab,
+  .sheet.is-bottom-sheet .sheet-handle {
     display: block;
   }
   .product-hero {
-    aspect-ratio: 16 / 9;
-    max-height: 290px;
+    aspect-ratio: 16 / 9.5;
+    max-height: 260px;
   }
   .product-body {
     padding-inline: 26px;
@@ -2889,26 +2921,41 @@ fieldset.field[data-invalid="true"] .option {
 .two-col {
   display: grid;
   gap: 14px;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
 }
 
-@media (max-width: 440px) {
+@media (max-width: 460px) {
   .two-col {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 
 .select {
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%234e382e' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E"), linear-gradient(180deg, #f8f4ee 0%, #fdfbf8 100%);
-  background-position: right 14px center, 0 0;
-  background-size: 14px 14px, 100% 100%;
-  background-repeat: no-repeat;
-  padding-right: 42px;
+  padding-block: 0;
+  padding-right: 44px;
+  line-height: 46px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
   cursor: pointer;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='26' height='26' viewBox='0 0 26 26' fill='none'%3E%3Crect width='26' height='26' rx='8' fill='%2323140e' fill-opacity='0.06'/%3E%3Cpath d='M8.5 11.25 13 15.75l4.5-4.5' stroke='%234e382e' stroke-width='2.1' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-position: right 10px center;
+  background-size: 26px 26px;
+  background-repeat: no-repeat;
 }
 
 .select:focus {
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%23b32b59' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E"), linear-gradient(180deg, #ffffff 0%, #ffffff 100%);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='26' height='26' viewBox='0 0 26 26' fill='none'%3E%3Crect width='26' height='26' rx='8' fill='%23b32b59' fill-opacity='0.12'/%3E%3Cpath d='M8.5 11.25 13 15.75l4.5-4.5' stroke='%23b32b59' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+}
+
+.field[data-invalid="true"] .select {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='26' height='26' viewBox='0 0 26 26' fill='none'%3E%3Crect width='26' height='26' rx='8' fill='%23b42318' fill-opacity='0.1'/%3E%3Cpath d='M8.5 11.25 13 15.75l4.5-4.5' stroke='%23b42318' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+}
+
+.select option {
+  background-color: #ffffff;
+  color: #23140e;
+  font-size: 0.95rem;
 }
 
 .done {
@@ -4917,8 +4964,9 @@ fieldset.field[data-invalid="true"] .option {
 
 .variant-row {
   display: grid;
-  grid-template-columns: 1fr 1fr 90px auto;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) 96px auto;
   gap: 8px;
+  align-items: center;
 }
 
 @media (max-width: 560px) {
@@ -5541,13 +5589,17 @@ fieldset.field[data-invalid="true"] .option {
 
 @media (min-width: 960px) {
   .venue-landing-in {
-    grid-template-columns: minmax(0, 1.04fr) minmax(0, 0.96fr);
+    grid-template-columns: minmax(0, 1.05fr) minmax(390px, 530px);
+    justify-content: space-between;
     align-items: center;
-    gap: 34px;
+    gap: 40px;
     padding-block: 24px 28px;
   }
   .venue-content {
     order: 1;
+  }
+  .venue-content .service-cards {
+    max-width: 540px;
   }
   .venue-visual {
     order: 2;
@@ -5558,13 +5610,13 @@ fieldset.field[data-invalid="true"] .option {
   position: relative;
   border-radius: var(--radius-l);
   overflow: hidden;
-  aspect-ratio: 16 / 9;
+  aspect-ratio: 16 / 9.5;
   max-height: 224px;
   width: 100%;
   background: var(--surface-3);
   border: 1px solid rgba(255, 255, 255, 0.72);
   box-shadow: var(--shadow-m);
-  animation: glass-stage-reveal 560ms var(--ease-out) both;
+  animation: glass-stage-reveal 320ms var(--ease-out) both;
 }
 
 @media (min-width: 640px) {
@@ -5575,8 +5627,8 @@ fieldset.field[data-invalid="true"] .option {
 
 @media (min-width: 960px) {
   .venue-visual {
-    max-height: 312px;
-    aspect-ratio: 16 / 9.4;
+    max-height: 320px;
+    aspect-ratio: 16 / 9.8;
   }
 }
 
@@ -5586,7 +5638,7 @@ fieldset.field[data-invalid="true"] .option {
   object-fit: cover;
   object-position: center 48%;
   transform-origin: center;
-  animation: venue-photo-settle 1.15s var(--ease-out) both;
+  animation: venue-photo-settle 540ms var(--ease-out) both;
 }
 
 .venue-photo-scrim {
@@ -5620,7 +5672,7 @@ fieldset.field[data-invalid="true"] .option {
   font-size: 0.75rem;
   font-weight: 600;
   color: var(--ink);
-  animation: glass-chip-drop 520ms 120ms var(--ease-spring) both;
+  animation: glass-chip-drop 260ms var(--ease-spring);
 }
 
 .venue-float-card {
@@ -5635,7 +5687,7 @@ fieldset.field[data-invalid="true"] .option {
   padding: 9px 11px;
   border-radius: 15px;
   color: var(--white);
-  animation: glass-float-up 560ms 160ms var(--ease-out) both;
+  animation: glass-float-up 280ms var(--ease-out);
 }
 
 @media (min-width: 520px) {
@@ -5720,7 +5772,7 @@ fieldset.field[data-invalid="true"] .option {
 .venue-content {
   display: grid;
   gap: 16px;
-  animation: glass-stage-reveal 520ms 80ms var(--ease-out) both;
+  animation: glass-stage-reveal 280ms var(--ease-out) both;
 }
 
 .venue-subline {
@@ -5748,7 +5800,7 @@ fieldset.field[data-invalid="true"] .option {
     transparent 72%
   );
   transform: translateX(-120%);
-  animation: glass-sheen-sweep 1.35s 240ms var(--ease-out) forwards;
+  animation: glass-sheen-sweep 820ms 60ms var(--ease-out) forwards;
   pointer-events: none;
 }
 
@@ -5779,15 +5831,15 @@ fieldset.field[data-invalid="true"] .option {
 }
 
 .glass-bar-reveal {
-  animation: fade-down 420ms 110ms var(--ease-out) both;
+  animation: fade-in 200ms var(--ease-out);
 }
 
 .featured-block {
-  animation: glass-stage-reveal 480ms 140ms var(--ease-out) both;
+  animation: glass-stage-reveal 240ms var(--ease-out);
 }
 
 .menu-section {
-  animation: glass-stage-reveal 440ms var(--ease-out) both;
+  animation: glass-stage-reveal 220ms var(--ease-out);
 }
 
 /* Orbe Liquid Glass de confirmación (pedidos, reservas) */
