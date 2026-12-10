@@ -970,22 +970,35 @@ textarea {
 }
 
 .sheet-grab {
-  padding: 6px 0 2px;
+  padding: 10px 0 4px;
+  min-height: 28px;
   touch-action: none;
   cursor: grab;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.sheet-grab:active {
+  cursor: grabbing;
 }
 
 .sheet-handle {
-  width: 40px;
-  height: 4px;
+  width: 42px;
+  height: 5px;
   border-radius: 99px;
   background: var(--line-strong);
-  margin: 4px auto 14px;
+  margin: 2px auto 10px;
 }
 
 .sheet.is-dragging {
-  animation: none;
-  transition: none;
+  animation: none !important;
+  transition: none !important;
+}
+
+.sheet.is-drag-closing,
+.sheet-backdrop.is-drag-closing {
+  animation: none !important;
+  pointer-events: none;
 }
 
 .sheet.is-closing {

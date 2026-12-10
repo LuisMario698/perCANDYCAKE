@@ -89,7 +89,7 @@ function ProductForm({
 
   return (
     <form className="product-sheet" onSubmit={submit} noValidate>
-      <div className="product-hero">
+      <div className="product-hero" data-sheet-drag>
         <DishPhoto src={item.image} categorySlug={categorySlug} className="product-hero-photo" priority />
         <button type="button" className="product-close liquid-glass-pill" onClick={onClose} aria-label={closeLabel} data-skip-focus>
           <IconClose size={16} />
