@@ -5,6 +5,7 @@ import { validateOrderInput, validateReservationInput } from "@shared/validate";
 import { ComandaBoard } from "@/components/comandas/ComandaBoard";
 import { BagSheet } from "@/components/menu/BagSheet";
 import { ItemRow } from "@/components/menu/ItemRow";
+import { ProductSheet } from "@/components/menu/ProductSheet";
 import type { MenuItem } from "@/lib/menu-types";
 
 beforeEach(() => {
@@ -85,28 +86,30 @@ describe("validateOrderInput y validateReservationInput", () => {
   });
 });
 
-describe("ItemRow: tarjeta desplegable", () => {
-  it("se despliega en línea al tocarla y agrega la variante seleccionada con nota", () => {
-    const onToggle = vi.fn();
-    const onAdd = vi.fn();
-    const { rerender } = render(
+describe("ItemRow y ProductSheet: selección en Bottom Sheet", () => {
+  it("la fila abre el sheet al tocarla", () => {
+    const onOpen = vi.fn();
+    render(
       <ul>
-        <ItemRow item={chilaquiles} categorySlug="desayunos" isCake={false} expanded={false} onToggle={onToggle} onAdd={onAdd} />
+        <ItemRow item={chilaquiles} categorySlug="desayunos" isCake={false} onOpen={onOpen} />
       </ul>,
     );
-
     const trigger = screen.getByRole("button", { name: /Seleccionar: Chilaquiles/ });
-    expect(trigger.getAttribute("aria-expanded")).toBe("false");
+    expect(trigger.getAttribute("aria-haspopup")).toBe("dialog");
     fireEvent.click(trigger);
-    expect(onToggle).toHaveBeenCalledTimes(1);
+    expect(onOpen).toHaveBeenCalledTimes(1);
+  });
 
-    rerender(
-      <ul>
-        <ItemRow item={chilaquiles} categorySlug="desayunos" isCake={false} expanded={true} onToggle={onToggle} onAdd={onAdd} />
-      </ul>,
-    );
+  it("el sheet agrega la variante seleccionada con cantidad y nota", () => {
+    const onAdd = vi.fn();
+    const onClose = vi.fn();
+    render(<ProductSheet selection={{ item: chilaquiles, categorySlug: "desayunos", isCake: false }} onClose={onClose} onAdd={onAdd} />);
 
-    expect(screen.getByRole("button", { name: /Seleccionar: Chilaquiles/ }).getAttribute("aria-expanded")).toBe("true");
+    expect(screen.getByRole("dialog", { name: "Chilaquiles" })).toBeTruthy();
+    // Sin elegir variante no agrega.
+    fireEvent.click(screen.getByRole("button", { name: /Agregar al pedido/ }));
+    expect(onAdd).not.toHaveBeenCalled();
+
     fireEvent.click(screen.getByLabelText(/Con arrachera/));
     fireEvent.click(screen.getByRole("button", { name: "Agregar uno" }));
     fireEvent.change(screen.getByPlaceholderText(/sin cebolla/i), { target: { value: "salsa verde" } });
@@ -121,6 +124,9 @@ describe("ItemRow: tarjeta desplegable", () => {
         note: "salsa verde",
       }),
     );
+
+    fireEvent.click(screen.getByRole("button", { name: "Cerrar" }));
+    expect(onClose).toHaveBeenCalled();
   });
 });
 

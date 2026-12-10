@@ -25,6 +25,7 @@ import { PageHeader } from "../PageHeader";
 import { Stepper } from "../Sheet";
 import { BagSheet } from "./BagSheet";
 import { ItemRow, rowPrice } from "./ItemRow";
+import { ProductSheet, type ProductSelection } from "./ProductSheet";
 
 function MenuSkeleton() {
   return (
@@ -58,7 +59,7 @@ export function MenuPage() {
   const [failed, setFailed] = useState(false);
   const [query, setQuery] = useState("");
   const [active, setActive] = useState<string>("");
-  const [expandedId, setExpandedId] = useState<number | null>(null);
+  const [selected, setSelected] = useState<ProductSelection | null>(null);
   const [bagOpen, setBagOpen] = useState(false);
   const [lines, setLinesState] = useState<CartLine[]>([]);
   const [bump, setBump] = useState(0);
@@ -182,13 +183,7 @@ export function MenuPage() {
     toastTimer.current = setTimeout(() => setToast(null), 2200);
   };
 
-  const focusAndExpandDish = (itemId: number) => {
-    setExpandedId(itemId);
-    requestAnimationFrame(() => {
-      const el = document.getElementById(`dish-${itemId}`);
-      el?.scrollIntoView?.({ behavior: "smooth", block: "center" });
-    });
-  };
+  const openProduct = (item: MenuItem, categorySlug: string) => setSelected({ item, categorySlug, isCake: categorySlug === "pasteles" });
 
   const n = count(lines);
   const bagSubtotal = total(lines);
@@ -307,8 +302,9 @@ export function MenuPage() {
                     <button
                       key={item.id}
                       type="button"
-                      className={`feat-card${expandedId === item.id ? " is-selected" : ""}`}
-                      onClick={() => focusAndExpandDish(item.id)}
+                      className={`feat-card${selected?.item.id === item.id ? " is-selected" : ""}`}
+                      onClick={() => openProduct(item, slug)}
+                      aria-haspopup="dialog"
                       aria-label={`${t("menu.add")}: ${name}, ${price}`}
                     >
                       <div className="feat-media">
@@ -360,14 +356,8 @@ export function MenuPage() {
                     categorySlug={c.slug}
                     isCake={c.slug === "pasteles"}
                     inBag={qtyByItem.get(i.id) ?? 0}
-                    expanded={expandedId === i.id}
-                    onToggle={() => setExpandedId((cur) => (cur === i.id ? null : i.id))}
-                    onAdd={(line) => {
-                      setLines(addLine(lines, line));
-                      setExpandedId(null);
-                      setBump((b) => b + 1);
-                      showAddedToast(`${t("menu.addedToast")} · ${pick(line, "name", lang)}`);
-                    }}
+                    active={selected?.item.id === i.id}
+                    onOpen={() => openProduct(i, c.slug)}
                   />
                 ))}
               </ul>
@@ -473,6 +463,17 @@ export function MenuPage() {
           <span className="bag-bar-total">{money(bagSubtotal)}</span>
         </button>
       )}
+
+      <ProductSheet
+        selection={selected}
+        onClose={() => setSelected(null)}
+        onAdd={(line) => {
+          setLines(addLine(lines, line));
+          setSelected(null);
+          setBump((b) => b + 1);
+          showAddedToast(`${t("menu.addedToast")} · ${pick(line, "name", lang)}`);
+        }}
+      />
 
       <BagSheet
         open={bagOpen}
