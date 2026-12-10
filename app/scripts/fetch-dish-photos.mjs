@@ -295,7 +295,7 @@ async function main() {
 
       if (!saved) {
         failed++;
-        console.warn(`⚠️  Sin foto descargable para ${key}`);
+        console.warn(`[WARN] Sin foto descargable para ${key}`);
       }
     }
   }

@@ -83,7 +83,6 @@ body {
   line-height: 1.5;
   min-height: 100vh;
   min-height: 100dvh;
-  overflow-x: hidden;
   overflow-x: clip;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
@@ -2070,13 +2069,30 @@ textarea {
 }
 
 @media (min-width: 720px) {
-  .sheet.sheet-product {
-    width: min(560px, calc(100% - 40px));
+  .sheet.sheet-product,
+  .sheet.is-bottom-sheet {
+    top: auto;
+    bottom: 0;
+    left: 50%;
+    right: auto;
+    width: min(560px, calc(100% - 32px));
+    max-height: min(90vh, 820px);
+    transform: translateX(-50%);
+    border-radius: var(--radius-l) var(--radius-l) 0 0;
+    border: 1px solid rgba(255, 255, 255, 0.72);
+    border-bottom: 0;
     padding: 0;
+    animation: sheet-pc-in 290ms var(--ease-out);
+  }
+  .sheet.is-bottom-sheet.is-closing {
+    animation: sheet-pc-out 230ms cubic-bezier(0.4, 0, 0.9, 0.6) forwards;
+  }
+  .sheet.is-bottom-sheet .sheet-grab {
+    display: block;
   }
   .product-hero {
     aspect-ratio: 16 / 9;
-    max-height: 300px;
+    max-height: 290px;
   }
   .product-body {
     padding-inline: 26px;
@@ -5844,6 +5860,24 @@ fieldset.field[data-invalid="true"] .option {
   to {
     opacity: 1;
     transform: translate(-50%, 0) scale(1);
+  }
+}
+
+@keyframes sheet-pc-in {
+  from {
+    transform: translate(-50%, 100%);
+  }
+  to {
+    transform: translate(-50%, 0);
+  }
+}
+
+@keyframes sheet-pc-out {
+  from {
+    transform: translate(-50%, 0);
+  }
+  to {
+    transform: translate(-50%, 100%);
   }
 }
 

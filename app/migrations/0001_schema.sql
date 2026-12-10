@@ -1,4 +1,4 @@
--- Esquema base de la demo de Candy Cake
+-- Esquema base de Candy Cake
 CREATE TABLE categories (
   id INTEGER PRIMARY KEY AUTOINCREMENT,
   slug TEXT NOT NULL UNIQUE,

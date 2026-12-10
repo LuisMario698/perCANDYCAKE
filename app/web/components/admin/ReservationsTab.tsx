@@ -11,6 +11,7 @@ import { OCCASION_TEXT } from "@/lib/reservation";
 import { usePoll } from "@/lib/use-poll";
 import { waLink } from "@/lib/whatsapp";
 import { IconCalendar, IconCheck, IconClock, IconUsers, IconWhatsApp } from "../Icons";
+import { GlassActionToast } from "../LiquidGlassFeedback";
 import { ReservationsTabSkeleton, Spinner } from "../Skeleton";
 import type { Guard } from "./AdminApp";
 
@@ -26,6 +27,13 @@ export function ReservationsTab({ guard, offline }: { guard: Guard; offline: boo
   const [filter, setFilter] = useState<"active" | "closed">("active");
   const [busyId, setBusyId] = useState<number | null>(null);
   const [notice, setNotice] = useState("");
+  const [glassFeedback, setGlassFeedback] = useState<{ title: string; subtitle?: string } | null>(null);
+
+  useEffect(() => {
+    if (!glassFeedback) return;
+    const timer = setTimeout(() => setGlassFeedback(null), 2200);
+    return () => clearTimeout(timer);
+  }, [glassFeedback]);
 
   const load = useCallback(async () => {
     try {
@@ -47,6 +55,7 @@ export function ReservationsTab({ guard, offline }: { guard: Guard; offline: boo
     setBusyId(res.id);
     try {
       await guard(api.patch(`/api/admin/reservations/${res.id}`, { status: to }));
+      setGlassFeedback({ title: `${res.code} · ${STATUS_TEXT[to]}`, subtitle: res.name });
       await load();
     } catch {
       setNotice(`No se pudo actualizar ${res.code}. Revisa la conexión.`);
@@ -63,6 +72,7 @@ export function ReservationsTab({ guard, offline }: { guard: Guard; offline: boo
 
   return (
     <section className="admin-section" aria-labelledby="res-admin-title">
+      {glassFeedback && <GlassActionToast position="top" title={glassFeedback.title} subtitle={glassFeedback.subtitle} />}
       <div className="admin-head-row sticky-bar">
         <h1 id="res-admin-title" className="admin-title">
           Reservaciones <span className="admin-count">{active.length}</span>

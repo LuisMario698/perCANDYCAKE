@@ -80,6 +80,6 @@ export function buildReservationMessage(r: Reservation): string {
 /** Aviso al cliente desde el panel, en su idioma. */
 export function buildTableReadyMessage(lang: Lang, code: string, name: string): string {
   return lang === "en"
-    ? `Hi ${name}! Your table at Candy Cake is ready 🎂 Show your code ${code} when you arrive.`
-    : `¡Hola ${name}! Tu mesa en Candy Cake está lista 🎂 Muestra tu código ${code} al llegar.`;
+    ? `Hi ${name}! Your table at Candy Cake is ready. Show your code ${code} when you arrive.`
+    : `¡Hola ${name}! Tu mesa en Candy Cake está lista. Muestra tu código ${code} al llegar.`;
 }

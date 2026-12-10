@@ -1,7 +1,7 @@
 // Service worker de Candy Cake (clientes y staff). Las reglas viven en sw-strategy.js (probadas con Vitest).
 importScripts("/sw-strategy.js");
 
-var VERSION = "cc-v6";
+var VERSION = "cc-v7";
 var PAGES = VERSION + "-pages";
 var ASSETS = VERSION + "-assets";
 var DATA = VERSION + "-data";
@@ -59,7 +59,11 @@ function put(cacheName, req, res) {
 }
 
 function networkFirst(req) {
-  var net = fetch(req).then(function (res) { return put(PAGES, req, res); });
+  var netReq = req;
+  try {
+    netReq = new Request(req, { cache: "no-cache" });
+  } catch (e) {}
+  var net = fetch(netReq).then(function (res) { return put(PAGES, req, res); });
   return caches.match(req, { ignoreSearch: true }).then(function (cached) {
     if (!cached) {
       return net.catch(function () { return caches.match("/offline"); });

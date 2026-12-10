@@ -9,6 +9,9 @@ app.use("*", async (c, next) => {
   await next();
   const res = new Response(c.res.body, c.res);
   res.headers.set("X-Robots-Tag", "noindex, nofollow");
+  if (c.req.path === "/sw.js" || c.req.path === "/sw-strategy.js") {
+    res.headers.set("Cache-Control", "no-cache, no-store, must-revalidate");
+  }
   c.res = res;
 });
 

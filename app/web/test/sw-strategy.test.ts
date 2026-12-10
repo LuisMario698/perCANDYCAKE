@@ -4,9 +4,9 @@ import { describe, expect, it } from "vitest";
 
 type Strategy = (url: URL, method: string, mode?: string) => string;
 const src = readFileSync(path.join(import.meta.dirname, "../public/sw-strategy.js"), "utf8");
-const self: { strategyFor?: Strategy; location: { origin: string } } = { location: { origin: "https://demo.test" } };
+const self: { strategyFor?: Strategy; location: { origin: string } } = { location: { origin: "https://candycake.test" } };
 new Function("self", src)(self);
-const s = (p: string, method = "GET", mode?: string) => self.strategyFor!(new URL(p, "https://demo.test"), method, mode);
+const s = (p: string, method = "GET", mode?: string) => self.strategyFor!(new URL(p, "https://candycake.test"), method, mode);
 
 describe("strategyFor", () => {
   it("nunca guarda la fila, la sesión ni escrituras", () => {

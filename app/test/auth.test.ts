@@ -42,7 +42,6 @@ describe("hash de contraseña", () => {
 
 describe("cambiar la contraseña con scripts/seed-admin.mjs", () => {
   it("funciona aunque haya una sesión abierta, la cierra y deja entrar con la nueva", async () => {
-    // @ts-expect-error módulo .mjs sin tipos
     const { seedSql } = await import("../scripts/seed-sql.mjs");
     await env.DB.prepare("UPDATE users SET id = 1").run();
     const old = await login();

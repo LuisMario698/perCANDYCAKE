@@ -50,4 +50,23 @@ describe("SwRegister", () => {
     await waitFor(() => expect(postMessage).toHaveBeenCalledTimes(2));
     expect(postMessage.mock.calls[1][0].urls).toContain("http://localhost:3000/_next/static/chunks/tarde.js");
   });
+
+  it("si ya existía un service worker previo, recarga la página al activarse una versión nueva", async () => {
+    vi.stubEnv("NODE_ENV", "production");
+    const reload = vi.spyOn(window.location, "reload").mockImplementation(() => {});
+    const target = new EventTarget();
+    Object.defineProperty(navigator, "serviceWorker", {
+      configurable: true,
+      value: {
+        register: vi.fn(async () => ({ update: vi.fn(async () => {}) })),
+        ready: Promise.resolve({ active: { postMessage: vi.fn() } }),
+        controller: { scriptURL: "/sw.js" },
+        addEventListener: target.addEventListener.bind(target),
+        removeEventListener: target.removeEventListener.bind(target),
+      },
+    });
+    render(<SwRegister />);
+    target.dispatchEvent(new Event("controllerchange"));
+    expect(reload).toHaveBeenCalledTimes(1);
+  });
 });

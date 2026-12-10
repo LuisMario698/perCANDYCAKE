@@ -8,7 +8,7 @@ const base: Order = {
     { name: "Chilaquiles", variant: "Con huevo", qty: 2, price: 150, note: "sin cebolla" },
     { name: "Arrachera Sonora", qty: 1, price: 355 },
   ],
-  customer: { name: "Pan & café ñ 🎂", phone: "526381165691" },
+  customer: { name: "Pan & café ñ #1", phone: "526381165691" },
   pickup_time: "13:30",
   lang: "es",
 };
@@ -16,7 +16,7 @@ const base: Order = {
 describe("buildOrderMessage", () => {
   it("suma el total, calcula el cambio y conserva caracteres especiales", () => {
     const msg = buildOrderMessage({ ...base, pay_with: 1000 });
-    expect(msg).toContain("Cliente: Pan & café ñ 🎂 · 526381165691");
+    expect(msg).toContain("Cliente: Pan & café ñ #1 · 526381165691");
     expect(msg).toContain("• 2 × Chilaquiles (Con huevo) — $300");
     expect(msg).toContain("  Nota: sin cebolla");
     expect(msg).toContain("Total: $655");
@@ -66,8 +66,9 @@ describe("otros mensajes", () => {
     expect(r).toContain("Reservación");
     expect(r).toContain("Personas: 4");
     expect(r).toContain("Idioma del cliente: EN");
-    expect(buildTableReadyMessage("en", "A-003", "Ana")).toBe("Hi Ana! Your table at Candy Cake is ready 🎂 Show your code A-003 when you arrive.");
-    expect(buildTableReadyMessage("es", "A-003", "Ana")).toBe("¡Hola Ana! Tu mesa en Candy Cake está lista 🎂 Muestra tu código A-003 al llegar.");
+    expect(r).not.toMatch(/demo|vibe/i);
+    expect(buildTableReadyMessage("en", "A-003", "Ana")).toBe("Hi Ana! Your table at Candy Cake is ready. Show your code A-003 when you arrive.");
+    expect(buildTableReadyMessage("es", "A-003", "Ana")).toBe("¡Hola Ana! Tu mesa en Candy Cake está lista. Muestra tu código A-003 al llegar.");
   });
 });
 

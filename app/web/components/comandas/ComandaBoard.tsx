@@ -27,6 +27,7 @@ import {
   IconStore,
   IconWhatsApp,
 } from "../Icons";
+import { GlassActionToast } from "../LiquidGlassFeedback";
 import { ComandaBoardSkeleton, Spinner } from "../Skeleton";
 import { fold } from "@/lib/menu-types";
 
@@ -246,7 +247,14 @@ export function ComandaBoard({ guard, offline }: { guard: Guard; offline: boolea
   const [search, setSearch] = useState("");
   const [soundOn, setSoundOn] = useState(false);
   const [notice, setNotice] = useState("");
+  const [glassFeedback, setGlassFeedback] = useState<{ title: string; subtitle?: string } | null>(null);
   const knownNewIds = useRef<Set<number> | null>(null);
+
+  useEffect(() => {
+    if (!glassFeedback) return;
+    const timer = setTimeout(() => setGlassFeedback(null), 2200);
+    return () => clearTimeout(timer);
+  }, [glassFeedback]);
 
   const load = useCallback(async () => {
     try {
@@ -271,6 +279,7 @@ export function ComandaBoard({ guard, offline }: { guard: Guard; offline: boolea
     setBusyId(o.id);
     try {
       await guard(api.patch(`/api/admin/orders/${o.id}`, { status: next }));
+      setGlassFeedback({ title: `${o.code} · ${STATUS_LABEL[next]}`, subtitle: o.name });
       await load();
     } catch {
       setNotice(`No se pudo actualizar la comanda ${o.code}. Revisa la conexión.`);
@@ -320,6 +329,7 @@ export function ComandaBoard({ guard, offline }: { guard: Guard; offline: boolea
 
   return (
     <section className="kds-section" aria-labelledby="kds-title">
+      {glassFeedback && <GlassActionToast position="top" title={glassFeedback.title} subtitle={glassFeedback.subtitle} />}
       <div className="kds-toolbar">
         <div className="kds-title-wrap">
           <h1 id="kds-title" className="admin-title">

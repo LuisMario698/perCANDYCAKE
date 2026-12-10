@@ -37,6 +37,7 @@ export function ProductSheet({
       onClose={onClose}
       label={shown ? pick(shown.item, "name", lang) : t("menu.add")}
       className="sheet-product"
+      alwaysBottom
     >
       {shown && <ProductForm key={shown.item.id} {...shown} onClose={onClose} onAdd={onAdd} closeLabel={t("common.close")} />}
     </Sheet>

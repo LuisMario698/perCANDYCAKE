@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { api, ApiError, type Config } from "@/lib/api";
 import { describe, Field } from "../Field";
+import { GlassActionToast } from "../LiquidGlassFeedback";
 import { SettingsFormSkeleton, Spinner } from "../Skeleton";
 import type { Guard } from "./AdminApp";
 
@@ -66,6 +67,7 @@ export function SettingsTab({ guard, offline, email, onOut }: { guard: Guard; of
 
   return (
     <section className="admin-section settings" aria-labelledby="settings-title">
+      {saved === "Ajustes guardados." && <GlassActionToast position="top" title="Ajustes guardados" subtitle="Configuración actualizada" />}
       <div className="admin-head-row">
         <h1 id="settings-title" className="admin-title">
           Ajustes

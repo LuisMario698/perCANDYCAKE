@@ -1,10 +1,10 @@
-# Diseño: menú digital, fila virtual y panel administrativo para Candy Cake (demo ViBE)
+# Diseño: menú digital, fila virtual y panel administrativo para Candy Cake 
 
 Fecha: 2026-12-06 · Estado: revisado, listo para aprobación
 
 ## 1. Intención
 
-ViBE quiere mostrarle al dueño de Candy Cake (Puerto Peñasco, Sonora) una mejora funcional de su sitio que ataque lo que el estudio de esencia encontró: filas en las mañanas de fin de semana, una vitrina que solo ve quien entra, encargos y pedidos que dependen de mensajes sueltos de WhatsApp. La demo debe sentirse como parte de su marca (mismos colores, tipografías y tono que candycakepco.com) y funcionar de verdad, para que el dueño la pruebe en su teléfono y el personal en una tablet.
+Candy Cake quiere mostrarle al dueño de Candy Cake (Puerto Peñasco, Sonora) una mejora funcional de su sitio que ataque lo que el estudio de esencia encontró: filas en las mañanas de fin de semana, una vitrina que solo ve quien entra, encargos y pedidos que dependen de mensajes sueltos de WhatsApp. La demo debe sentirse como parte de su marca (mismos colores, tipografías y tono que candycakepco.com) y funcionar de verdad, para que el dueño la pruebe en su teléfono y el personal en una tablet.
 
 Contexto: estudio de esencia en `estudio-esencia/index.html` (publicado como artifact "Esencia Candy Cake") y el documento académico del ITSPP sobre fila virtual y panel del personal.
 
@@ -65,7 +65,7 @@ El usuario eligió **A**.
 
 ### 7.2 Páginas
 
-**Franja de demo en todas las páginas del cliente:** "Demo de ViBE para Candy Cake · no es el sitio oficial · los pedidos llegan a un teléfono de prueba".
+**navegación en todas las páginas del cliente:** "Candy Cake".
 
 1. **`/` Menú**
    - Cabecera con logo, horario de hoy y tres accesos: Fila virtual, Reservar, Mi bolsa.

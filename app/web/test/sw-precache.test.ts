@@ -15,12 +15,12 @@ function boot() {
   stored = {};
   handlers = {};
   const self: Record<string, unknown> = {
-    location: { origin: "https://demo.test" },
+    location: { origin: "https://candycake.test" },
     addEventListener: (type: string, fn: Handler) => (handlers[type] = fn),
     skipWaiting: () => Promise.resolve(),
     clients: { claim: () => Promise.resolve() },
   };
-  const key = (u: string) => new URL(u, "https://demo.test").pathname;
+  const key = (u: string) => new URL(u, "https://candycake.test").pathname;
   const caches = {
     open: async (name: string) => {
       const set = (stored[name] ??= new Set());
@@ -53,10 +53,10 @@ describe("service worker: primera visita", () => {
     await fire("message", {
       type: "warm",
       urls: [
-        "https://demo.test/_next/static/chunks/app-page.js",
-        "https://demo.test/_next/static/css/app.css",
-        "https://demo.test/img/g-pizzas.jpg",
-        "https://demo.test/api/queue/status?t=abc",
+        "https://candycake.test/_next/static/chunks/app-page.js",
+        "https://candycake.test/_next/static/css/app.css",
+        "https://candycake.test/img/g-pizzas.jpg",
+        "https://candycake.test/api/queue/status?t=abc",
         "https://otro.test/_next/static/chunks/x.js",
       ],
     });

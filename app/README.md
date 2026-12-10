@@ -1,6 +1,6 @@
 # Candy Cake · Menú digital, comandas en vivo, fila virtual y administración
 
-Sitio desplegado: https://candycake-demo.luismario698g.workers.dev
+Sitio desplegado: https://candycake.luismario698g.workers.dev
 (no se indexa en buscadores: `X-Robots-Tag: noindex`).
 
 - **Clientes (`/`):**
@@ -19,7 +19,7 @@ Sitio desplegado: https://candycake-demo.luismario698g.workers.dev
 - `src/`: Worker de Cloudflare con Hono, que sirve la API en `/api/*`.
 - `migrations/`: esquema, menú, catálogo de imágenes y tablas de comandas/reservaciones en D1 (`candycake-demo-db`).
 - `web/`: Next.js 16 con export estático (`web/out`). El Worker lo sirve como assets.
-- `web/public/sw.js` (`cc-v6`) y `sw-strategy.js`: service worker escrito a mano.
+- `web/public/sw.js` (`cc-v7`) y `sw-strategy.js`: service worker escrito a mano.
 
 ## Comandos (desde `app/`)
 
@@ -47,4 +47,4 @@ Corre `./scripts/seed-remote-admin.sh` (o cámbiala desde `/admin` → Ajustes).
 
 ## Al reemplazar imágenes o íconos
 
-El service worker guarda `/img` e `/icons` con `cache-first`. Si reemplazas un archivo conservando su nombre, sube `VERSION` en `web/public/sw.js` (por ejemplo, de `cc-v5` a `cc-v6`) para que los teléfonos descarguen la versión nueva.
+El service worker guarda `/img` e `/icons` con `cache-first`. Si reemplazas un archivo conservando su nombre, sube `VERSION` en `web/public/sw.js` (por ejemplo, de `cc-v6` a `cc-v7`) para que los teléfonos descarguen la versión nueva.

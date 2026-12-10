@@ -16,12 +16,14 @@ export function Sheet({
   label,
   children,
   className = "",
+  alwaysBottom = false,
 }: {
   open: boolean;
   onClose: () => void;
   label: string;
   children: ReactNode;
   className?: string;
+  alwaysBottom?: boolean;
 }) {
   const ref = useRef<HTMLDivElement>(null);
   // onClose va en una ref: si el padre se vuelve a pintar (p. ej. el refresco de la fila), el foco no se mueve.
@@ -67,12 +69,13 @@ export function Sheet({
     };
   }, [open]);
 
-  // Arrastre de la manija hacia abajo para cerrar (solo en móvil).
+  // Arrastre de la manija hacia abajo para cerrar.
   const drag = useRef<{ y: number; t: number; dy: number } | null>(null);
-  const isMobile = () => typeof window !== "undefined" && window.matchMedia?.("(max-width: 719px)").matches;
+  const canDrag = () =>
+    alwaysBottom || (typeof window !== "undefined" && window.matchMedia?.("(max-width: 719px)").matches);
 
   const onDown = (e: React.PointerEvent<HTMLDivElement>) => {
-    if (!isMobile()) return;
+    if (!canDrag()) return;
     drag.current = { y: e.clientY, t: performance.now(), dy: 0 };
     e.currentTarget.setPointerCapture?.(e.pointerId);
     ref.current?.classList.add("is-dragging");
@@ -81,7 +84,8 @@ export function Sheet({
     const d = drag.current;
     if (!d || !ref.current) return;
     d.dy = Math.max(0, e.clientY - d.y);
-    ref.current.style.transform = `translateY(${d.dy}px)`;
+    const xShift = alwaysBottom && typeof window !== "undefined" && window.innerWidth >= 720 ? "translateX(-50%) " : "";
+    ref.current.style.transform = `${xShift}translateY(${d.dy}px)`;
   };
   const onUp = () => {
     const d = drag.current;
@@ -108,7 +112,7 @@ export function Sheet({
     <>
       <div className={`sheet-backdrop${closing ? " is-closing" : ""}`} onClick={onClose} aria-hidden="true" />
       <div
-        className={`sheet${className ? ` ${className}` : ""}${closing ? " is-closing" : ""}`}
+        className={`sheet${alwaysBottom ? " is-bottom-sheet" : ""}${className ? ` ${className}` : ""}${closing ? " is-closing" : ""}`}
         role="dialog"
         aria-modal="true"
         aria-label={label}

@@ -20,7 +20,7 @@
 - WhatsApp destino inicial: `526381165691`; enlaces `https://wa.me/<número>?text=<encodeURIComponent(mensaje)>`.
 - Mensajes de WhatsApp al negocio siempre en español, con línea "Idioma del cliente: ES|EN". Aviso al cliente desde el panel en el idioma del cliente.
 - Precios enteros en MXN; mostrar `$1,234` (es-MX). Pago solo en efectivo.
-- Todas las respuestas con `X-Robots-Tag: noindex`; todas las páginas con `<meta name="robots" content="noindex">` y la franja: "Demo de ViBE para Candy Cake · no es el sitio oficial · los pedidos llegan a un teléfono de prueba" (EN: "ViBE demo for Candy Cake · not the official site · orders go to a test phone").
+- Todas las respuestas con `X-Robots-Tag: noindex`; todas las páginas con `<meta name="robots" content="noindex">` y la franja: "Candy Cake" (EN: "Candy Cake").
 - Identidad: crema `#FFF9F0`, café `#4E2C20`, magenta `#B32B59`, naranja `#EC861A` (solo relleno, nunca texto sobre crema), amarillo `#F4C200`, verde éxito `#1F7A36`; Poppins 600/700 + Inter 400–600.
 - Texto de base o de usuario se pinta con JSX normal (React escapa); nunca `dangerouslySetInnerHTML`.
 - Contraseñas PBKDF2-SHA256, 100000 iteraciones, sal de 16 bytes; sesión 12 h, cookie `cc_session` `HttpOnly; Secure; SameSite=Strict; Path=/`.
@@ -142,7 +142,7 @@
 ### Task 6: Proyecto Next, PWA y módulos compartidos del cliente
 
 **Files:**
-- Create: `app/web/package.json`, `app/web/next.config.ts`, `app/web/tsconfig.json`, `app/web/vitest.config.ts`, `app/web/app/layout.tsx`, `app/web/app/globals.css`, `app/web/app/manifest.ts`, `app/web/app/offline/page.tsx`, `app/web/components/DemoBanner.tsx`, `app/web/components/SwRegister.tsx`, `app/web/components/LangProvider.tsx`
+- Create: `app/web/package.json`, `app/web/next.config.ts`, `app/web/tsconfig.json`, `app/web/vitest.config.ts`, `app/web/app/layout.tsx`, `app/web/app/globals.css`, `app/web/app/manifest.ts`, `app/web/app/offline/page.tsx`, `app/web/components/navegación`, `app/web/components/SwRegister.tsx`, `app/web/components/LangProvider.tsx`
 - Create: `app/web/lib/i18n.ts`, `app/web/lib/api.ts`, `app/web/lib/format.ts`, `app/web/lib/whatsapp.ts`, `app/web/public/sw.js`, `app/web/public/sw-strategy.js`, `app/web/public/admin.webmanifest`, `app/web/public/icons/` (192, 512, maskable-512), `app/web/public/_headers`
 - Move: `app/public/img/*` → `app/web/public/img/`; borrar `app/public/`
 - Modify: `app/wrangler.jsonc` (`assets.directory: "./web/out"`), `app/package.json` (scripts `build:web`, `dev:web`, `deploy` compila antes), `app/vitest.config.ts` y `app/test/config.test.ts` si el directorio de assets falta en pruebas, `.gitignore` (`web/out`, `web/.next`)
@@ -154,7 +154,7 @@
 - `lib/api.ts`: `api.get(path)`, `api.post(path, body)`, `api.patch`, `api.put`, `api.del` → JSON, o lanza `ApiError {status, body}`; `ApiError.offline = true` si `fetch` falla por red.
 - `lib/whatsapp.ts`: `waLink(number, text)`, `buildOrderMessage(order)`, `buildReservationMessage(r)`, `buildTableReadyMessage(lang, code, name)` con los mismos tipos y el formato fijo de la versión anterior de este Task:
   ```
-  🧁 *Nuevo pedido — Candy Cake (demo)*
+  *Nuevo pedido — Candy Cake *
   Modo: Para llevar | A domicilio
   Cliente: <nombre> · <teléfono>
   Idioma del cliente: ES|EN
@@ -170,7 +170,7 @@
   ```
   `order = { mode: "pickup"|"delivery", items: [{name, variant?, qty, price, note?}], customer: {name, phone}, pickup_time?, cake_date?, address?, references?, maps_url?, pay_with?, notes?, lang }`; `buildTableReadyMessage` ES "¡Hola <nombre>! Tu mesa en Candy Cake está lista 🎂 Muestra tu código <code> al llegar." / EN "Hi <name>! Your table at Candy Cake is ready 🎂 Show your code <code> when you arrive.".
 - `public/sw-strategy.js` (script clásico, define `self.strategyFor`): `strategyFor(url: URL, method: string): "network-only"|"network-first"|"cache-first"|"stale-while-revalidate"` → no-GET o `/api/*` (salvo `/api/menu`, `/api/config`) `network-only`; `/api/menu`, `/api/config` `stale-while-revalidate`; `/_next/static/`, `/img/`, `/icons/` `cache-first`; navegación y demás `network-first` con respaldo a `/offline`. `sw.js` hace `importScripts("/sw-strategy.js")`, precachea `/`, `/reservar`, `/fila`, `/fila/estado`, `/offline`, borra cachés de versiones viejas en `activate`.
-- `layout.tsx`: `lang` del documento, metadata con `robots: noindex`, `manifest: "/manifest.webmanifest"`, `appleWebApp`, `themeColor #4E2C20`; fuentes Poppins 600/700 + Inter 400–600 con `next/font/google`; monta `DemoBanner` (franja ES/EN) y `SwRegister` (solo en producción).
+- `layout.tsx`: `lang` del documento, metadata con `robots: noindex`, `manifest: "/manifest.webmanifest"`, `appleWebApp`, `themeColor #4E2C20`; fuentes Poppins 600/700 + Inter 400–600 con `next/font/google`; monta `navegación` (franja ES/EN) y `SwRegister` (solo en producción).
 - `globals.css`: variables de la identidad, botones 44 px, foco visible, hoja inferior, chips.
 
 - [ ] **Step 1:** Crear el proyecto Next en `app/web` (sin plantilla de ejemplo), mover imágenes y `_headers`, apuntar `wrangler.jsonc` a `./web/out`. `npm run build:web` produce `web/out/index.html`; `npm test` en `app/` sigue verde (si el Worker de pruebas exige el directorio de assets, resolverlo sin depender de un build — ruling).
@@ -273,5 +273,5 @@
 - [ ] **Step 2:** Con `npm run build:web && npx wrangler dev`, recorrer en ancho 390 px: menú → agregar con variante → bolsa para llevar → WhatsApp; bolsa a domicilio con pastel (pide fecha); reservación; fila. En 1024 px: panel completo. Revisar tema y textos en EN. PWA: en DevTools → Application, los dos manifiestos sin errores, service worker activo, instalable `/` y `/admin`; con red cortada, `/` abre el menú desde caché y `/fila/estado` muestra el aviso sin conexión.
 - [ ] **Step 3:** El usuario corre `npx wrangler login` en su terminal. Verificar con `npx wrangler whoami`.
 - [ ] **Step 4:** `npx wrangler d1 create candycake-demo-db`, poner el id en `wrangler.jsonc`, `npx wrangler d1 migrations apply candycake-demo-db --remote`.
-- [ ] **Step 5:** `npx wrangler deploy`; abrir la URL `*.workers.dev`, confirmar `X-Robots-Tag`, franja de demo, menú, fila y entrada al panel.
+- [ ] **Step 5:** `npx wrangler deploy`; abrir la URL `*.workers.dev`, confirmar `X-Robots-Tag`, navegación, menú, fila y entrada al panel.
 - [ ] **Step 6: Commit** `chore: publicación en Cloudflare y README`.
