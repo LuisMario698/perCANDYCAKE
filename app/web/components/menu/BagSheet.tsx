@@ -17,8 +17,9 @@ import {
 import { buildOrderMessage, waLink } from "@/lib/whatsapp";
 import { localNow } from "@shared/time";
 import { Field } from "../Field";
-import { IconCheck, IconClose, IconMapPin, IconReceipt, IconStore, IconWhatsApp } from "../Icons";
+import { IconClose, IconMapPin, IconReceipt, IconStore, IconWhatsApp } from "../Icons";
 import { useLang } from "../LangProvider";
+import { GlassConfirmOrb } from "../LiquidGlassFeedback";
 import { Sheet, Stepper } from "../Sheet";
 import { Spinner } from "../Skeleton";
 
@@ -174,10 +175,8 @@ export function BagSheet({
   if (created) {
     return (
       <Sheet open={open} onClose={onClose} label={t("bag.sentTitle")}>
-        <div className="sent">
-          <span className="sent-badge" aria-hidden="true">
-            <IconCheck size={26} strokeWidth={2.3} />
-          </span>
+        <div className="sent glass-celebrate-card">
+          <GlassConfirmOrb size={62} />
           <p className="eyebrow">{t("ord.folio")}</p>
           <p className="sent-folio">{created.code}</p>
           <h2 className="h-sheet">{t("bag.sentTitle")}</h2>

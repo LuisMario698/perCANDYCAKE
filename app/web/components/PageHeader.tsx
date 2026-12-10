@@ -100,7 +100,7 @@ export function PageHeader({
   const shownOrder = activeOrderOverride !== undefined ? activeOrderOverride : activeOrder;
 
   return (
-    <header className="client-navbar liquid-glass-bar">
+    <header className={`client-navbar liquid-glass-bar${section === "menu" ? " is-menu-top" : ""}`}>
       <div className="client-navbar-in">
         <Link href="/" className="brand-link">
           <img src="/img/logo.png" alt="Candy Cake" width={800} height={143} className="logo logo-nav" />

@@ -26,8 +26,9 @@ import { usePoll } from "@/lib/use-poll";
 import { buildReservationMessage, waLink } from "@/lib/whatsapp";
 import { localNow } from "@shared/time";
 import { describe, Field } from "./Field";
-import { IconBanknote, IconCalendar, IconCheck, IconClock, IconWhatsApp } from "./Icons";
+import { IconBanknote, IconCalendar, IconClock, IconWhatsApp } from "./Icons";
 import { useLang } from "./LangProvider";
+import { GlassConfirmOrb } from "./LiquidGlassFeedback";
 import { PageHeader } from "./PageHeader";
 import { ReservationTicketSkeleton, Spinner } from "./Skeleton";
 
@@ -208,10 +209,8 @@ export function ReservationPage() {
           {checkingSaved && !created ? (
             <ReservationTicketSkeleton />
           ) : created ? (
-            <div className="done is-flush">
-              <span className="sent-badge" aria-hidden="true">
-                <IconCheck size={24} strokeWidth={2.4} />
-              </span>
+            <div className="done is-flush glass-celebrate-card">
+              <GlassConfirmOrb size={58} />
               <p className="eyebrow">{created.code}</p>
               <h2 className="h-section">{t("res.sentTitle")}</h2>
               <span className={`status-chip is-res-${created.status}`}>{t(`res.s.${created.status}` as Key)}</span>

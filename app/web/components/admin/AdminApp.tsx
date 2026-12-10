@@ -6,6 +6,7 @@ import { api, ApiError } from "@/lib/api";
 import { usePoll } from "@/lib/use-poll";
 import { ComandaBoard } from "../comandas/ComandaBoard";
 import { IconArrowRight, IconCalendar, IconExternal, IconReceipt, IconSettings, IconUsers, IconUtensils } from "../Icons";
+import { GlassActionToast } from "../LiquidGlassFeedback";
 import { useOnline } from "../OfflineNotice";
 import { AdminShellSkeleton } from "../Skeleton";
 import { Login } from "./Login";
@@ -46,8 +47,15 @@ export function AdminApp() {
   const [tab, setTab] = useState<Tab>("queue");
   const [summary, setSummary] = useState<Summary | null>(null);
   const [netDown, setNetDown] = useState(false);
+  const [welcomeToast, setWelcomeToast] = useState<string | null>(null);
   const online = useOnline();
   const offline = !online || netDown;
+
+  useEffect(() => {
+    if (!welcomeToast) return;
+    const timer = setTimeout(() => setWelcomeToast(null), 2800);
+    return () => clearTimeout(timer);
+  }, [welcomeToast]);
 
   useEffect(() => {
     api
@@ -96,7 +104,17 @@ export function AdminApp() {
   usePoll(loadSummary, 6000, Boolean(email) && !offline);
 
   if (email === undefined) return <AdminShellSkeleton mode="admin" />;
-  if (email === null) return <Login offline={offline} onIn={(e) => { setNetDown(false); setEmail(e); }} />;
+  if (email === null)
+    return (
+      <Login
+        offline={offline}
+        onIn={(e) => {
+          setNetDown(false);
+          setEmail(e);
+          setWelcomeToast(e);
+        }}
+      />
+    );
 
   const tabBadge = (id: Tab) => {
     if (!summary) return 0;
@@ -108,6 +126,7 @@ export function AdminApp() {
 
   return (
     <div className="admin-shell">
+      {welcomeToast && <GlassActionToast position="top" title="Sesión iniciada" subtitle={welcomeToast} />}
       <aside className="admin-sidebar" aria-label="Navegación principal">
         <div className="admin-side-brand">
           <img src="/img/logo-on-brown.png" alt="Candy Cake" width={144} height={32} className="admin-logo" />

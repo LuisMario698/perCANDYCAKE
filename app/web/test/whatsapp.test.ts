@@ -24,6 +24,7 @@ describe("buildOrderMessage", () => {
     expect(msg).toContain("Recoger a las: 13:30");
     expect(msg).toContain("Idioma del cliente: ES");
     expect(msg).toContain("Pago: efectivo, paga con $1,000 (cambio $345)");
+    expect(msg).not.toMatch(/demo|vibe/i);
   });
 
   it("a domicilio incluye dirección, referencias y ubicación", () => {

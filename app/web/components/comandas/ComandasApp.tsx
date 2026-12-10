@@ -7,6 +7,7 @@ import { usePoll } from "@/lib/use-poll";
 import { Login } from "../admin/Login";
 import type { Guard } from "../admin/AdminApp";
 import { IconExternal, IconSettings, IconUsers } from "../Icons";
+import { GlassActionToast } from "../LiquidGlassFeedback";
 import { useOnline } from "../OfflineNotice";
 import { AdminShellSkeleton } from "../Skeleton";
 import { ComandaBoard } from "./ComandaBoard";
@@ -14,8 +15,15 @@ import { ComandaBoard } from "./ComandaBoard";
 export function ComandasApp() {
   const [email, setEmail] = useState<string | null | undefined>(undefined);
   const [netDown, setNetDown] = useState(false);
+  const [welcomeToast, setWelcomeToast] = useState<string | null>(null);
   const online = useOnline();
   const offline = !online || netDown;
+
+  useEffect(() => {
+    if (!welcomeToast) return;
+    const timer = setTimeout(() => setWelcomeToast(null), 2800);
+    return () => clearTimeout(timer);
+  }, [welcomeToast]);
 
   useEffect(() => {
     api
@@ -64,12 +72,14 @@ export function ComandasApp() {
         onIn={(e) => {
           setNetDown(false);
           setEmail(e);
+          setWelcomeToast(e);
         }}
       />
     );
 
   return (
     <div className="kds-shell">
+      {welcomeToast && <GlassActionToast position="top" title="Monitor de comandas activo" subtitle={welcomeToast} />}
       <header className="kds-topbar liquid-glass-dark">
         <div className="kds-topbar-brand">
           <img src="/img/logo-on-brown.png" alt="Candy Cake" width={136} height={31} className="admin-logo" />

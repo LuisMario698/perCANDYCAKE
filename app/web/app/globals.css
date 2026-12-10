@@ -243,7 +243,12 @@ textarea {
   border-bottom: 1px solid var(--line);
 }
 
-@media (min-width: 960px) {
+.client-navbar:not(.is-menu-top) {
+  position: sticky;
+  top: 0;
+}
+
+@media (min-width: 720px) {
   .client-navbar {
     position: sticky;
     top: 0;
@@ -1209,9 +1214,10 @@ textarea {
   top: 0;
   z-index: 22;
   border-bottom: 1px solid var(--line);
+  scroll-margin-top: 64px;
 }
 
-@media (min-width: 960px) {
+@media (min-width: 720px) {
   .menu-sticky {
     top: 62px;
   }
@@ -5318,6 +5324,527 @@ fieldset.field[data-invalid="true"] .option {
 .skel-field-group {
   display: grid;
   gap: 8px;
+}
+
+/* ── Landing Representativo del Establecimiento (Menú /) ── */
+.venue-landing {
+  position: relative;
+  background:
+    radial-gradient(ellipse 68% 360px at 14% 0%, rgba(179, 43, 89, 0.06), transparent),
+    linear-gradient(180deg, var(--surface) 0%, #f8f3ec 100%);
+  border-bottom: 1px solid var(--line);
+  overflow: hidden;
+}
+
+.venue-landing-in {
+  width: min(100%, 1320px);
+  margin: 0 auto;
+  padding: 14px var(--pad) 20px;
+  display: grid;
+  gap: 16px;
+}
+
+@media (min-width: 960px) {
+  .venue-landing-in {
+    grid-template-columns: minmax(0, 1.04fr) minmax(0, 0.96fr);
+    align-items: center;
+    gap: 34px;
+    padding-block: 24px 28px;
+  }
+  .venue-content {
+    order: 1;
+  }
+  .venue-visual {
+    order: 2;
+  }
+}
+
+.venue-visual {
+  position: relative;
+  border-radius: var(--radius-l);
+  overflow: hidden;
+  aspect-ratio: 16 / 9;
+  max-height: 224px;
+  width: 100%;
+  background: var(--surface-3);
+  border: 1px solid rgba(255, 255, 255, 0.72);
+  box-shadow: var(--shadow-m);
+  animation: glass-stage-reveal 560ms var(--ease-out) both;
+}
+
+@media (min-width: 640px) {
+  .venue-visual {
+    max-height: 268px;
+  }
+}
+
+@media (min-width: 960px) {
+  .venue-visual {
+    max-height: 312px;
+    aspect-ratio: 16 / 9.4;
+  }
+}
+
+.venue-photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 48%;
+  transform-origin: center;
+  animation: venue-photo-settle 1.15s var(--ease-out) both;
+}
+
+.venue-photo-scrim {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(180deg, rgba(24, 13, 9, 0.22) 0%, rgba(24, 13, 9, 0.04) 38%, rgba(24, 13, 9, 0.64) 100%);
+  pointer-events: none;
+}
+
+.venue-top-badges {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  right: 12px;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.venue-open-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 30px;
+  padding: 0 12px;
+  border-radius: 999px;
+  font-family: var(--font-display);
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--ink);
+  animation: glass-chip-drop 520ms 120ms var(--ease-spring) both;
+}
+
+.venue-float-card {
+  position: absolute;
+  left: 10px;
+  right: 10px;
+  bottom: 10px;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 11px;
+  border-radius: 15px;
+  color: var(--white);
+  animation: glass-float-up 560ms 160ms var(--ease-out) both;
+}
+
+@media (min-width: 520px) {
+  .venue-float-card {
+    left: 14px;
+    right: 14px;
+    bottom: 14px;
+    padding: 10px 13px;
+  }
+}
+
+.venue-float-ico {
+  flex: none;
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  display: grid;
+  place-items: center;
+  background: rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.venue-float-copy {
+  flex: 1;
+  min-width: 0;
+  display: grid;
+  gap: 1px;
+}
+
+.venue-float-copy strong {
+  font-family: var(--font-display);
+  font-size: 0.84rem;
+  font-weight: 600;
+  line-height: 1.22;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.venue-float-copy span {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.74rem;
+  color: rgba(255, 255, 255, 0.8);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.venue-explore-chip {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  min-height: 30px;
+  padding: 0 11px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.16);
+  border: 1px solid rgba(255, 255, 255, 0.26);
+  color: var(--white);
+  font-family: var(--font-display);
+  font-size: 0.74rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background-color 160ms, transform 150ms var(--ease-spring);
+}
+
+.venue-explore-chip:hover {
+  background: rgba(255, 255, 255, 0.26);
+}
+
+.venue-explore-chip:active {
+  transform: scale(0.96);
+}
+
+@media (max-width: 380px) {
+  .venue-explore-chip {
+    display: none;
+  }
+}
+
+.venue-content {
+  display: grid;
+  gap: 16px;
+  animation: glass-stage-reveal 520ms 80ms var(--ease-out) both;
+}
+
+.venue-subline {
+  font-size: 0.92rem;
+  line-height: 1.5;
+  color: var(--ink-2);
+  max-width: 54ch;
+}
+
+/* ── Coreografía Liquid Glass (apertura y acciones) ──── */
+.glass-sheen-surface {
+  position: relative;
+}
+
+.glass-sheen-surface::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  background: linear-gradient(
+    112deg,
+    transparent 24%,
+    rgba(255, 255, 255, 0.34) 46%,
+    rgba(255, 255, 255, 0.08) 54%,
+    transparent 72%
+  );
+  transform: translateX(-120%);
+  animation: glass-sheen-sweep 1.35s 240ms var(--ease-out) forwards;
+  pointer-events: none;
+}
+
+.glass-sheen-hover {
+  position: relative;
+  overflow: hidden;
+}
+
+.glass-sheen-hover::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    112deg,
+    transparent 20%,
+    rgba(255, 255, 255, 0.28) 50%,
+    transparent 80%
+  );
+  transform: translateX(-130%);
+  transition: transform 540ms var(--ease-out);
+  pointer-events: none;
+}
+
+@media (hover: hover) {
+  .glass-sheen-hover:hover::after {
+    transform: translateX(130%);
+  }
+}
+
+.glass-bar-reveal {
+  animation: fade-down 420ms 110ms var(--ease-out) both;
+}
+
+.featured-block {
+  animation: glass-stage-reveal 480ms 140ms var(--ease-out) both;
+}
+
+.menu-section {
+  animation: glass-stage-reveal 440ms var(--ease-out) both;
+}
+
+/* Orbe Liquid Glass de confirmación (pedidos, reservas) */
+.glass-confirm-orb {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  border-radius: 50%;
+  margin-bottom: 2px;
+}
+
+.glass-orb-halo {
+  position: absolute;
+  inset: -7px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(22, 121, 58, 0.2) 0%, rgba(179, 43, 89, 0.08) 58%, transparent 76%);
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.9),
+    0 10px 24px -8px rgba(22, 121, 58, 0.3);
+  animation: glass-halo-pulse 1.9s var(--ease-out) infinite;
+}
+
+.glass-orb-core {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(145deg, rgba(22, 121, 58, 0.94) 0%, rgba(17, 94, 44, 0.88) 100%);
+  -webkit-backdrop-filter: blur(16px) saturate(180%);
+  backdrop-filter: blur(16px) saturate(180%);
+  color: var(--white);
+  border: 1px solid rgba(255, 255, 255, 0.55);
+  box-shadow:
+    inset 0 1.5px 1px rgba(255, 255, 255, 0.45),
+    0 12px 26px -8px rgba(17, 94, 44, 0.48);
+  overflow: hidden;
+  animation: glass-orb-pop 460ms var(--ease-spring) both;
+}
+
+.glass-orb-core::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(125deg, transparent 20%, rgba(255, 255, 255, 0.42) 50%, transparent 78%);
+  transform: translateX(-120%);
+  animation: glass-sheen-sweep 950ms 180ms var(--ease-out) forwards;
+  pointer-events: none;
+}
+
+.glass-celebrate-card {
+  animation: glass-stage-reveal 380ms var(--ease-out) both;
+}
+
+/* Píldora flotante Liquid Glass (inicio de sesión, agregar producto, acciones) */
+.glass-action-toast {
+  position: fixed;
+  left: 50%;
+  z-index: 60;
+  transform: translateX(-50%);
+  display: inline-flex;
+  align-items: center;
+  gap: 11px;
+  max-width: calc(100vw - 28px);
+  padding: 10px 16px 10px 11px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, rgba(35, 20, 14, 0.84) 0%, rgba(58, 32, 23, 0.76) 100%);
+  -webkit-backdrop-filter: blur(26px) saturate(195%);
+  backdrop-filter: blur(26px) saturate(195%);
+  color: var(--white);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.34),
+    0 18px 42px -10px rgba(20, 10, 6, 0.46);
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.glass-action-toast::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(112deg, transparent 22%, rgba(255, 255, 255, 0.26) 50%, transparent 78%);
+  transform: translateX(-120%);
+  animation: glass-sheen-sweep 1.05s 120ms var(--ease-out) forwards;
+  pointer-events: none;
+}
+
+.glass-action-toast.is-top {
+  top: calc(16px + var(--safe-top));
+  animation: glass-toast-top-in 420ms var(--ease-spring) both;
+}
+
+.glass-action-toast.is-bottom {
+  bottom: calc(22px + var(--safe-bottom));
+  animation: glass-toast-bottom-in 400ms var(--ease-spring) both;
+}
+
+.glass-action-toast.is-bottom.above-bag {
+  bottom: calc(86px + var(--safe-bottom));
+}
+
+@media (min-width: 1080px) {
+  .glass-action-toast.is-bottom.above-bag {
+    bottom: 26px;
+  }
+}
+
+.glass-toast-orb {
+  flex: none;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(145deg, #22c55e 0%, #16793a 100%);
+  color: var(--white);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.5),
+    0 4px 10px rgba(22, 121, 58, 0.45);
+  animation: glass-orb-pop 380ms 70ms var(--ease-spring) both;
+}
+
+.glass-toast-copy {
+  display: grid;
+  line-height: 1.22;
+  min-width: 0;
+}
+
+.glass-toast-copy strong {
+  font-family: var(--font-display);
+  font-size: 0.82rem;
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.glass-toast-copy small {
+  font-size: 0.74rem;
+  color: rgba(255, 255, 255, 0.78);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .glass-action-toast {
+    background: var(--ink);
+  }
+}
+
+@keyframes glass-stage-reveal {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.99);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes venue-photo-settle {
+  from {
+    transform: scale(1.06);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+
+@keyframes glass-chip-drop {
+  from {
+    opacity: 0;
+    transform: translateY(-8px) scale(0.94);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes glass-float-up {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes glass-sheen-sweep {
+  from {
+    transform: translateX(-125%);
+  }
+  to {
+    transform: translateX(135%);
+  }
+}
+
+@keyframes glass-orb-pop {
+  0% {
+    opacity: 0;
+    transform: scale(0.55);
+  }
+  70% {
+    opacity: 1;
+    transform: scale(1.08);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes glass-halo-pulse {
+  0%,
+  100% {
+    transform: scale(0.96);
+    opacity: 0.72;
+  }
+  50% {
+    transform: scale(1.08);
+    opacity: 1;
+  }
+}
+
+@keyframes glass-toast-top-in {
+  from {
+    opacity: 0;
+    transform: translate(-50%, -18px) scale(0.92);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, 0) scale(1);
+  }
+}
+
+@keyframes glass-toast-bottom-in {
+  from {
+    opacity: 0;
+    transform: translate(-50%, 18px) scale(0.92);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, 0) scale(1);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

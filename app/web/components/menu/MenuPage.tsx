@@ -8,6 +8,7 @@ import { money } from "@/lib/format";
 import { pick } from "@/lib/i18n";
 import { matches, orderable, type MenuCategory, type MenuItem } from "@/lib/menu-types";
 import { isOrderClosed, ORDER_TOKEN_KEY, type PublicOrderState } from "@/lib/orders-ui";
+import { localNow } from "@shared/time";
 import { DishPhoto } from "../DishPhoto";
 import {
   IconArrowRight,
@@ -16,11 +17,14 @@ import {
   IconCalendar,
   IconClock,
   IconClose,
+  IconMapPin,
   IconReceipt,
   IconSearch,
+  IconStore,
   IconUsers,
 } from "../Icons";
 import { useLang } from "../LangProvider";
+import { GlassActionToast } from "../LiquidGlassFeedback";
 import { PageHeader } from "../PageHeader";
 import { Stepper } from "../Sheet";
 import { BagSheet } from "./BagSheet";
@@ -63,8 +67,9 @@ export function MenuPage() {
   const [bagOpen, setBagOpen] = useState(false);
   const [lines, setLinesState] = useState<CartLine[]>([]);
   const [bump, setBump] = useState(0);
-  const [toast, setToast] = useState<string | null>(null);
+  const [toast, setToast] = useState<{ title: string; subtitle?: string } | null>(null);
   const [showTop, setShowTop] = useState(false);
+  const [isOpenNow, setIsOpenNow] = useState(true);
   const [activeOrder, setActiveOrder] = useState<{ token: string; code: string } | null>(null);
   const navRef = useRef<HTMLDivElement>(null);
   const toastTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -109,6 +114,8 @@ export function MenuPage() {
     load();
     setLinesState(loadCart());
     refreshActiveOrder();
+    const { hm } = localNow();
+    setIsOpenNow(hm >= "07:30" && hm < "21:00");
   }, [load, refreshActiveOrder]);
 
   useEffect(() => {
@@ -177,10 +184,10 @@ export function MenuPage() {
     if (chip && rail) rail.scrollTo({ left: chip.offsetLeft - rail.clientWidth / 2 + chip.clientWidth / 2, behavior: "smooth" });
   }, [active]);
 
-  const showAddedToast = (label: string) => {
-    setToast(label);
+  const showAddedToast = (title: string, subtitle?: string) => {
+    setToast({ title, subtitle });
     if (toastTimer.current) clearTimeout(toastTimer.current);
-    toastTimer.current = setTimeout(() => setToast(null), 2200);
+    toastTimer.current = setTimeout(() => setToast(null), 2400);
   };
 
   const openProduct = (item: MenuItem, categorySlug: string) => setSelected({ item, categorySlug, isCake: categorySlug === "pasteles" });
@@ -192,47 +199,84 @@ export function MenuPage() {
     <>
       <PageHeader current="menu" activeOrderOverride={activeOrder} />
 
-      <section className="editorial-header" aria-label="Candy Cake">
-        <div className="editorial-header-in">
-          <div className="editorial-intro">
-            <p className="eyebrow">{t("menu.eyebrow")}</p>
-            <h1 className="editorial-headline">{t("menu.headline")}</h1>
-            {config && (
-              <p className="editorial-hours">
-                <IconClock size={14} />
-                <span>{pick(config, "hours_text", lang)}</span>
-              </p>
-            )}
+      <section className="venue-landing" aria-label="Candy Cake">
+        <div className="venue-landing-in">
+          <div className="venue-visual glass-sheen-surface">
+            <img
+              src="/img/hero-establecimiento.jpg"
+              alt={t("menu.venueAlt")}
+              width={1280}
+              height={720}
+              fetchPriority="high"
+              decoding="async"
+              className="venue-photo"
+            />
+            <div className="venue-photo-scrim" aria-hidden="true" />
+
+            <div className="venue-top-badges">
+              <span className="venue-open-pill liquid-glass-pill">
+                {isOpenNow && <span className="live-dot" aria-hidden="true" />}
+                <span>{isOpenNow ? t("menu.openNow") : t("menu.hoursShort")}</span>
+              </span>
+            </div>
+
+            <div className="venue-float-card liquid-glass-dark">
+              <span className="venue-float-ico" aria-hidden="true">
+                <IconStore size={17} />
+              </span>
+              <div className="venue-float-copy">
+                <strong>{t("menu.venueCaption")}</strong>
+                <span>
+                  <IconMapPin size={12} />
+                  {t("menu.locationTag")}
+                </span>
+              </div>
+              <a href="#menu-catalog-bar" className="venue-explore-chip">
+                <span>{t("menu.exploreMenu")}</span>
+              </a>
+            </div>
           </div>
 
-          <nav className="service-cards" aria-label="Servicios rápidos">
-            <Link href="/fila" className="service-card is-primary">
-              <span className="service-icon">
-                <IconUsers size={18} />
-                {config?.queue_open && <span className="live-dot" aria-hidden="true" />}
-              </span>
-              <span className="service-copy">
-                <strong>{t("menu.queueCta")}</strong>
-                <small>{t("menu.queueSub")}</small>
-              </span>
-              <IconArrowRight size={15} className="service-arrow" />
-            </Link>
+          <div className="venue-content">
+            <div className="editorial-intro">
+              <p className="eyebrow">{t("menu.eyebrow")}</p>
+              <h1 className="editorial-headline">{t("menu.headline")}</h1>
+              <p className="venue-subline">{t("menu.subline")}</p>
+              <p className="editorial-hours">
+                <IconClock size={14} />
+                <span>{config ? pick(config, "hours_text", lang) : t("menu.hoursShort")}</span>
+              </p>
+            </div>
 
-            <Link href="/reservar" className="service-card">
-              <span className="service-icon">
-                <IconCalendar size={18} />
-              </span>
-              <span className="service-copy">
-                <strong>{t("menu.reserveCta")}</strong>
-                <small>{t("menu.reserveSub")}</small>
-              </span>
-              <IconArrowRight size={15} className="service-arrow" />
-            </Link>
-          </nav>
+            <nav className="service-cards" aria-label="Servicios rápidos">
+              <Link href="/fila" className="service-card is-primary glass-sheen-hover">
+                <span className="service-icon">
+                  <IconUsers size={18} />
+                  {config?.queue_open && <span className="live-dot" aria-hidden="true" />}
+                </span>
+                <span className="service-copy">
+                  <strong>{t("menu.queueCta")}</strong>
+                  <small>{t("menu.queueSub")}</small>
+                </span>
+                <IconArrowRight size={15} className="service-arrow" />
+              </Link>
+
+              <Link href="/reservar" className="service-card glass-sheen-hover">
+                <span className="service-icon">
+                  <IconCalendar size={18} />
+                </span>
+                <span className="service-copy">
+                  <strong>{t("menu.reserveCta")}</strong>
+                  <small>{t("menu.reserveSub")}</small>
+                </span>
+                <IconArrowRight size={15} className="service-arrow" />
+              </Link>
+            </nav>
+          </div>
         </div>
       </section>
 
-      <div className="menu-sticky liquid-glass-bar">
+      <div id="menu-catalog-bar" className="menu-sticky liquid-glass-bar glass-bar-reveal">
         <div className="menu-sticky-in">
           <div className="search-wrap">
             <label className="search">
@@ -435,12 +479,7 @@ export function MenuPage() {
         </aside>
       </div>
 
-      {toast && (
-        <div className={`toast-pill liquid-glass-dark${n > 0 ? " above-bag" : ""}`} role="status" aria-live="polite">
-          <span className="toast-dot" aria-hidden="true" />
-          <span>{toast}</span>
-        </div>
-      )}
+      {toast && <GlassActionToast title={toast.title} subtitle={toast.subtitle} aboveBag={n > 0} />}
 
       {showTop && (
         <button
@@ -471,7 +510,7 @@ export function MenuPage() {
           setLines(addLine(lines, line));
           setSelected(null);
           setBump((b) => b + 1);
-          showAddedToast(`${t("menu.addedToast")} · ${pick(line, "name", lang)}`);
+          showAddedToast(t("menu.addedToast"), pick(line, "name", lang));
         }}
       />
 

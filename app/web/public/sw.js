@@ -1,7 +1,7 @@
 // Service worker de Candy Cake (clientes y staff). Las reglas viven en sw-strategy.js (probadas con Vitest).
 importScripts("/sw-strategy.js");
 
-var VERSION = "cc-v5";
+var VERSION = "cc-v6";
 var PAGES = VERSION + "-pages";
 var ASSETS = VERSION + "-assets";
 var DATA = VERSION + "-data";

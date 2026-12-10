@@ -4,7 +4,7 @@ Sitio desplegado: https://candycake-demo.luismario698g.workers.dev
 (no se indexa en buscadores: `X-Robots-Tag: noindex`).
 
 - **Clientes (`/`):**
-  - Menú digital editorial con fotografía en los 106 platillos y **tarjeta desplegable en línea** para seleccionar variantes, tamaños, cantidad y notas de cocina.
+  - Menú digital editorial con landing del establecimiento, fotografía en los 106 platillos y **Bottom Sheet nativo** (con cierre por arrastre) para seleccionar variantes, tamaños, cantidad y notas de cocina.
   - Envío directo de pedidos a cocina (`/api/orders`) con seguimiento en tiempo real en `/pedido` (`Recibido` → `En cocina` → `Listo`), manteniendo WhatsApp como canal complementario opcional.
   - Reservación directa en `/reservar` con folio y seguimiento de confirmación (más opción de WhatsApp).
   - Fila virtual matutina en `/fila` y `/fila/estado`.
