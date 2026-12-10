@@ -87,7 +87,7 @@ export function QueueTab({ guard, offline }: { guard: Guard; offline: boolean })
 
   return (
     <section className="admin-section" aria-labelledby="queue-title">
-      <div className="admin-head-row">
+      <div className="admin-head-row sticky-bar">
         <h1 id="queue-title" className="admin-title">
           Fila de hoy <span className="admin-count">{active.length}</span>
         </h1>

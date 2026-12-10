@@ -367,7 +367,7 @@ export function ComandaBoard({ guard, offline }: { guard: Guard; offline: boolea
         </button>
       </div>
 
-      <div className="kds-filters-bar">
+      <div className="kds-filters-bar sticky-bar">
         <label className="search kds-search">
           <span className="sr-only">Buscar comanda</span>
           <IconSearch size={16} className="search-icon" />

@@ -7,7 +7,7 @@ import { money } from "@/lib/format";
 import { fold, type AdminCategory, type AdminItem } from "@/lib/menu-types";
 import { DishPhoto } from "../DishPhoto";
 import { describe, Field } from "../Field";
-import { IconArrowUp, IconClose, IconPlus, IconSearch } from "../Icons";
+import { IconArrowUp, IconChevron, IconClose, IconPlus, IconSearch } from "../Icons";
 import { Sheet } from "../Sheet";
 import { MenuTabSkeleton, Spinner } from "../Skeleton";
 import type { Guard } from "./AdminApp";
@@ -33,6 +33,15 @@ export function MenuTab({ guard, offline }: { guard: Guard; offline: boolean }) 
   const [editing, setEditing] = useState<Editing>(null);
   const [notice, setNotice] = useState<{ catId: number; text: string } | null>(null);
   const [confirmCat, setConfirmCat] = useState<number | null>(null);
+  // Acordeón: las categorías inician cerradas y solo se muestra la que el personal abre.
+  const [openId, setOpenId] = useState<number | null>(null);
+
+  const toggleCat = (id: number) => {
+    setConfirmCat(null);
+    setNotice(null);
+    setOpenId((cur) => (cur === id ? null : id));
+    requestAnimationFrame(() => document.getElementById(`admin-cat-${id}`)?.scrollIntoView?.({ behavior: "smooth", block: "start" }));
+  };
 
   const load = useCallback(async () => {
     try {
@@ -139,121 +148,130 @@ export function MenuTab({ guard, offline }: { guard: Guard; offline: boolean }) 
         </button>
       </div>
 
-      <div className="admin-controls-card admin-menu-controls">
-        <label className="search admin-search-box">
-          <span className="sr-only">Buscar platillo</span>
-          <IconSearch size={17} className="search-icon" />
-          <input className="input" type="search" placeholder="Buscar platillo…" aria-label="Buscar platillo" value={q} onChange={(e) => setQ(e.target.value)} />
-          {q && (
-            <button type="button" className="search-clear" onClick={() => setQ("")} aria-label="Limpiar búsqueda">
-              <IconClose size={14} />
-            </button>
-          )}
-        </label>
+      <div className="sticky-bar">
+        <div className="admin-controls-card admin-menu-controls">
+          <label className="search admin-search-box">
+            <span className="sr-only">Buscar platillo</span>
+            <IconSearch size={17} className="search-icon" />
+            <input className="input" type="search" placeholder="Buscar platillo…" aria-label="Buscar platillo" value={q} onChange={(e) => setQ(e.target.value)} />
+            {q && (
+              <button type="button" className="search-clear" onClick={() => setQ("")} aria-label="Limpiar búsqueda">
+                <IconClose size={14} />
+              </button>
+            )}
+          </label>
 
-        <div className="filter-pills" role="group" aria-label="Filtrar platillos">
-          <button type="button" className={`filter-pill${filter === "all" ? " is-active" : ""}`} onClick={() => setFilter("all")}>
-            Todos ({stats.total})
-          </button>
-          <button type="button" className={`filter-pill${filter === "soldout" ? " is-active" : ""}`} onClick={() => setFilter("soldout")}>
-            Agotados ({stats.soldOut})
-          </button>
-          <button type="button" className={`filter-pill${filter === "hidden" ? " is-active" : ""}`} onClick={() => setFilter("hidden")}>
-            Ocultos ({stats.hidden})
-          </button>
+          <div className="filter-pills" role="group" aria-label="Filtrar platillos">
+            <button type="button" className={`filter-pill${filter === "all" ? " is-active" : ""}`} onClick={() => setFilter("all")}>
+              Todos ({stats.total})
+            </button>
+            <button type="button" className={`filter-pill${filter === "soldout" ? " is-active" : ""}`} onClick={() => setFilter("soldout")}>
+              Agotados ({stats.soldOut})
+            </button>
+            <button type="button" className={`filter-pill${filter === "hidden" ? " is-active" : ""}`} onClick={() => setFilter("hidden")}>
+              Ocultos ({stats.hidden})
+            </button>
+          </div>
         </div>
       </div>
 
-      {!filtering && cats.length > 0 && (
-        <div className="admin-cat-jump" role="navigation" aria-label="Ir a categoría">
-          {cats.map((c) => (
-            <a key={c.id} href={`#admin-cat-${c.id}`} className="jump-chip">
-              {c.name_es}
-            </a>
-          ))}
-        </div>
-      )}
-
-      {shown.map((c, ci) =>
-        filtering && c.items.length === 0 ? null : (
-          <section key={c.id} id={`admin-cat-${c.id}`} className="admin-cat" aria-labelledby={`cat-${c.id}`}>
+      {shown.map((c, ci) => {
+        if (filtering && c.items.length === 0) return null;
+        // Al buscar o filtrar se abren las categorías con resultados; sin filtro solo la elegida.
+        const expanded = filtering || openId === c.id;
+        return (
+          <section key={c.id} id={`admin-cat-${c.id}`} className={`admin-cat${expanded ? " is-open" : ""}`} aria-labelledby={`cat-${c.id}`}>
             <header className="admin-cat-head">
-              <div className="admin-cat-title">
-                <h2 id={`cat-${c.id}`}>
-                  {c.name_es}
-                </h2>
-                <span className="section-count">{c.items.length}</span>
-                {!c.visible && <span className="status-chip is-cancelled">Oculta</span>}
-              </div>
-              <div className="row-gap">
-                <button type="button" className="btn btn-ghost btn-sm icon-sq" aria-label={`Subir ${c.name_es}`} disabled={offline || ci === 0} onClick={() => moveCat(c.id, "up")}>
-                  <IconArrowUp size={15} />
-                </button>
-                <button type="button" className="btn btn-ghost btn-sm icon-sq" aria-label={`Bajar ${c.name_es}`} disabled={offline || ci === cats.length - 1} onClick={() => moveCat(c.id, "down")}>
-                  <IconArrowUp size={15} style={{ transform: "rotate(180deg)" }} />
-                </button>
-                <button type="button" className="btn btn-ghost btn-sm" disabled={offline} onClick={() => setEditing({ kind: "category", category: c })}>
-                  Editar
-                </button>
-                {confirmCat === c.id ? (
-                  <span className="confirm-inline" role="alertdialog" aria-label={`Confirmar eliminar ${c.name_es}`}>
-                    ¿Eliminar?
-                    <button type="button" className="btn btn-danger btn-sm" onClick={() => deleteCat(c)} disabled={offline}>
-                      Sí
-                    </button>
-                    <button type="button" className="btn btn-ghost btn-sm" onClick={() => setConfirmCat(null)} autoFocus>
-                      No
-                    </button>
+              <h2 id={`cat-${c.id}`} className="admin-cat-h">
+                <button
+                  type="button"
+                  className="admin-cat-toggle"
+                  aria-expanded={expanded}
+                  aria-controls={`cat-panel-${c.id}`}
+                  onClick={() => !filtering && toggleCat(c.id)}
+                >
+                  <span className="admin-cat-chevron" aria-hidden="true">
+                    <IconChevron size={16} />
                   </span>
-                ) : (
-                  <button type="button" className="btn btn-ghost btn-sm" disabled={offline} onClick={() => { setNotice(null); setConfirmCat(c.id); }}>
-                    Eliminar
-                  </button>
-                )}
-              </div>
-            </header>
-            {notice?.catId === c.id && (
-              <p className="field-error admin-notice" role="alert">
-                {notice.text}
-              </p>
-            )}
-            <ul className="admin-items">
-              {c.items.map((i) => (
-                <li key={i.id} className={`admin-item${i.visible ? "" : " is-hidden"}${i.sold_out ? " is-soldout" : ""}`}>
-                  <button type="button" className="admin-item-main" onClick={() => setEditing({ kind: "item", item: i, categoryId: c.id })}>
-                    <DishPhoto src={i.image} categorySlug={c.slug} className="admin-item-thumb" />
-                    <span className="admin-item-info">
-                      <span className="admin-item-name">{i.name_es}</span>
-                      {i.desc_es && <span className="admin-item-desc">{i.desc_es}</span>}
-                    </span>
-                    <span className="admin-item-price">{priceText(i)}</span>
-                  </button>
-                  <div className="admin-item-switches">
-                    <label className="switch switch-sm">
-                      <input type="checkbox" role="switch" checked={i.visible} disabled={offline} onChange={() => toggle(i, "visible")} aria-label={`Visible: ${i.name_es}`} />
-                      <span className="switch-track" aria-hidden="true" />
-                      <span aria-hidden="true">Visible</span>
-                    </label>
-                    <label className="switch switch-sm switch-warn">
-                      <input type="checkbox" role="switch" checked={i.sold_out} disabled={offline} onChange={() => toggle(i, "sold_out")} aria-label={`Agotado: ${i.name_es}`} />
-                      <span className="switch-track" aria-hidden="true" />
-                      <span aria-hidden="true">Agotado</span>
-                    </label>
-                  </div>
-                </li>
-              ))}
-            </ul>
-            {!filtering && (
-              <div className="admin-cat-foot">
-                <button type="button" className="btn btn-ghost btn-sm admin-add-item" disabled={offline} onClick={() => setEditing({ kind: "item", categoryId: c.id })}>
-                  <IconPlus size={15} />
-                  <span>Agregar platillo a {c.name_es}</span>
+                  <span className="admin-cat-name">{c.name_es}</span>
+                  <span className="section-count">{c.items.length}</span>
+                  {!c.visible && <span className="status-chip is-cancelled">Oculta</span>}
                 </button>
+              </h2>
+            </header>
+
+            {expanded && (
+              <div id={`cat-panel-${c.id}`} className="admin-cat-panel">
+                <div className="admin-cat-tools row-gap">
+                  <button type="button" className="btn btn-ghost btn-sm icon-sq" aria-label={`Subir ${c.name_es}`} disabled={offline || ci === 0} onClick={() => moveCat(c.id, "up")}>
+                    <IconArrowUp size={15} />
+                  </button>
+                  <button type="button" className="btn btn-ghost btn-sm icon-sq" aria-label={`Bajar ${c.name_es}`} disabled={offline || ci === cats.length - 1} onClick={() => moveCat(c.id, "down")}>
+                    <IconArrowUp size={15} style={{ transform: "rotate(180deg)" }} />
+                  </button>
+                  <button type="button" className="btn btn-ghost btn-sm" disabled={offline} onClick={() => setEditing({ kind: "category", category: c })}>
+                    Editar
+                  </button>
+                  {confirmCat === c.id ? (
+                    <span className="confirm-inline" role="alertdialog" aria-label={`Confirmar eliminar ${c.name_es}`}>
+                      ¿Eliminar?
+                      <button type="button" className="btn btn-danger btn-sm" onClick={() => deleteCat(c)} disabled={offline}>
+                        Sí
+                      </button>
+                      <button type="button" className="btn btn-ghost btn-sm" onClick={() => setConfirmCat(null)} autoFocus>
+                        No
+                      </button>
+                    </span>
+                  ) : (
+                    <button type="button" className="btn btn-ghost btn-sm" disabled={offline} onClick={() => { setNotice(null); setConfirmCat(c.id); }}>
+                      Eliminar
+                    </button>
+                  )}
+                </div>
+                {notice?.catId === c.id && (
+                  <p className="field-error admin-notice" role="alert">
+                    {notice.text}
+                  </p>
+                )}
+                <ul className="admin-items">
+                  {c.items.map((i) => (
+                    <li key={i.id} className={`admin-item${i.visible ? "" : " is-hidden"}${i.sold_out ? " is-soldout" : ""}`}>
+                      <button type="button" className="admin-item-main" onClick={() => setEditing({ kind: "item", item: i, categoryId: c.id })}>
+                        <DishPhoto src={i.image} categorySlug={c.slug} className="admin-item-thumb" />
+                        <span className="admin-item-info">
+                          <span className="admin-item-name">{i.name_es}</span>
+                          {i.desc_es && <span className="admin-item-desc">{i.desc_es}</span>}
+                        </span>
+                        <span className="admin-item-price">{priceText(i)}</span>
+                      </button>
+                      <div className="admin-item-switches">
+                        <label className="switch switch-sm">
+                          <input type="checkbox" role="switch" checked={i.visible} disabled={offline} onChange={() => toggle(i, "visible")} aria-label={`Visible: ${i.name_es}`} />
+                          <span className="switch-track" aria-hidden="true" />
+                          <span aria-hidden="true">Visible</span>
+                        </label>
+                        <label className="switch switch-sm switch-warn">
+                          <input type="checkbox" role="switch" checked={i.sold_out} disabled={offline} onChange={() => toggle(i, "sold_out")} aria-label={`Agotado: ${i.name_es}`} />
+                          <span className="switch-track" aria-hidden="true" />
+                          <span aria-hidden="true">Agotado</span>
+                        </label>
+                      </div>
+                    </li>
+                  ))}
+                </ul>
+                {!filtering && (
+                  <div className="admin-cat-foot">
+                    <button type="button" className="btn btn-ghost btn-sm admin-add-item" disabled={offline} onClick={() => setEditing({ kind: "item", categoryId: c.id })}>
+                      <IconPlus size={15} />
+                      <span>Agregar platillo a {c.name_es}</span>
+                    </button>
+                  </div>
+                )}
               </div>
             )}
           </section>
-        ),
-      )}
+        );
+      })}
 
       <Sheet open={editing?.kind === "item"} onClose={close} label={editing?.kind === "item" && editing.item ? `Editar ${editing.item.name_es}` : "Nuevo platillo"}>
         {editing?.kind === "item" && (

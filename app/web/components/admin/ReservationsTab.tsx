@@ -63,7 +63,7 @@ export function ReservationsTab({ guard, offline }: { guard: Guard; offline: boo
 
   return (
     <section className="admin-section" aria-labelledby="res-admin-title">
-      <div className="admin-head-row">
+      <div className="admin-head-row sticky-bar">
         <h1 id="res-admin-title" className="admin-title">
           Reservaciones <span className="admin-count">{active.length}</span>
         </h1>
