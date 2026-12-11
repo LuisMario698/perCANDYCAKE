@@ -34,6 +34,34 @@ export const api = {
   del: <T>(path: string) => request<T>("DELETE", path, {}),
 };
 
+/** Purga la caché de datos del Service Worker y avisa a pestañas abiertas cuando cambia el menú o ajustes. */
+export function notifyPublicDataChanged(): void {
+  if (typeof window === "undefined") return;
+  try {
+    if ("caches" in window) {
+      caches
+        .keys()
+        .then((keys) => Promise.all(keys.filter((k) => k.endsWith("-data")).map((k) => caches.delete(k))))
+        .catch(() => {});
+    }
+    if (typeof BroadcastChannel !== "undefined") {
+      const ch = new BroadcastChannel("cc_public_data");
+      ch.postMessage({ ts: Date.now() });
+      ch.close();
+    }
+  } catch {}
+}
+
+/** Avisa a otras pestañas abiertas (cliente / comandas / admin) para sincronizar estado de inmediato. */
+export function notifyLiveSync(): void {
+  if (typeof window === "undefined" || typeof BroadcastChannel === "undefined") return;
+  try {
+    const ch = new BroadcastChannel("cc_live_sync");
+    ch.postMessage({ ts: Date.now() });
+    ch.close();
+  } catch {}
+}
+
 export type Config = {
   whatsapp_number: string;
   queue_open: boolean;

@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
-import { api, type Config } from "@/lib/api";
+import { api, notifyLiveSync, type Config } from "@/lib/api";
 import { total as cartTotal, hasCake as cartHasCake, setQty, type CartLine } from "@/lib/cart";
 import { money } from "@/lib/format";
 import { pick } from "@/lib/i18n";
@@ -198,6 +198,7 @@ export function BagSheet({
         ready_at: null,
       });
       saveHeaderBadge("order", res.token, { token: res.token, code: res.code });
+      notifyLiveSync();
       onOrderCreated?.({ token: res.token, code: res.code });
       setLines([]);
       setForm((f) => ({ ...emptyOrderForm, name: f.name, phone: f.phone }));

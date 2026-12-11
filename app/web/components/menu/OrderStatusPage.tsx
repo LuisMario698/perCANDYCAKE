@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { useCallback, useEffect, useState } from "react";
-import { api, ApiError, type Config } from "@/lib/api";
+import { api, ApiError, notifyLiveSync, type Config } from "@/lib/api";
 import { money } from "@/lib/format";
 import { pick, type Key } from "@/lib/i18n";
 import {
@@ -81,13 +81,14 @@ export function OrderStatusPage() {
     }
   }, [token, lang]);
 
-  usePoll(load, 6000, Boolean(token) && !notFound && (!state || !isOrderClosed(state.status)));
+  usePoll(load, 2800, Boolean(token) && !notFound && (!state || !isOrderClosed(state.status)));
 
   const cancelOrder = async () => {
     setConfirmCancel(false);
     setCancelling(true);
     try {
       await api.post("/api/orders/cancel", { t: token });
+      notifyLiveSync();
       await load();
     } catch (e) {
       if (e instanceof ApiError && e.status === 409) setCancelLocked(true);

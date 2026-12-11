@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
-import { api, ApiError } from "@/lib/api";
+import { api, ApiError, notifyLiveSync } from "@/lib/api";
 import type { Key } from "@/lib/i18n";
 import { isClosed, TOKEN_KEY, type QueueState } from "@/lib/queue-ui";
 import { saveHeaderBadge } from "@/lib/orders-ui";
@@ -66,6 +66,7 @@ export function QueueJoinPage() {
       const r = await api.post<{ code: string; token: string }>("/api/queue", { name, phone, party_size: party, lang });
       localStorage.setItem(TOKEN_KEY, r.token);
       saveHeaderBadge("queue", r.token, { token: r.token, code: r.code });
+      notifyLiveSync();
       localStorage.setItem("cc_customer", JSON.stringify({ name: name.trim(), phone: phone.trim() }));
       router.push(`/fila/estado?t=${encodeURIComponent(r.token)}`);
     } catch (err) {

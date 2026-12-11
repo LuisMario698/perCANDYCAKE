@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { useCallback, useEffect, useState } from "react";
-import { api, ApiError } from "@/lib/api";
+import { api, ApiError, notifyLiveSync } from "@/lib/api";
 import type { Key } from "@/lib/i18n";
 import { isClosed, layersFor, TOKEN_KEY, type QueueState } from "@/lib/queue-ui";
 import { saveHeaderBadge } from "@/lib/orders-ui";
@@ -43,15 +43,13 @@ export function QueueStatusPage() {
     }
   }, [token]);
 
-  useEffect(() => {
-    refresh();
-  }, [refresh]);
-  usePoll(refresh, 10_000, !notFound && (!state || !isClosed(state.status)));
+  usePoll(refresh, 3500, !notFound && (!state || !isClosed(state.status)));
 
   const cancel = async () => {
     setCancelling(true);
     try {
       await api.post("/api/queue/cancel", { t: token });
+      notifyLiveSync();
       setConfirming(false);
       refresh();
     } catch {

@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { api, ApiError, type Config } from "@/lib/api";
+import { api, ApiError, notifyLiveSync, type Config } from "@/lib/api";
 import type { Key } from "@/lib/i18n";
 import {
   clearReservationSnapshot,
@@ -108,7 +108,7 @@ export function ReservationPage() {
     }
   }, [resToken, config?.whatsapp_number, lang]);
 
-  usePoll(pollReservation, 10000, Boolean(resToken));
+  usePoll(pollReservation, 3500, Boolean(resToken));
 
   const set = (k: keyof ReservationForm) => (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>) => {
     setForm((f) => ({ ...f, [k]: e.target.value }));
@@ -154,6 +154,7 @@ export function ReservationPage() {
       };
       localStorage.setItem(RES_TOKEN_KEY, r.token);
       saveReservationSnapshot(r.token, snap);
+      notifyLiveSync();
       setResToken(r.token);
       setCreated(snap);
     } catch {
